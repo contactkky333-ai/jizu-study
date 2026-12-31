@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v32-figs-mobile" />
+    <meta name="build-version" content="v33-back-fab" />
     <link rel="icon" href="data:," />
     <title>计组复习</title>
     <style>
@@ -1926,6 +1926,72 @@ body.fig-open .v32-tools{display:none!important}
   .fig-hint{display:none}
 }
 </style>
+    <style id="v33-back">
+      /* v33：手机右下角小返回按钮——深色胶囊 + 主色箭头圆点，拇指区常驻；
+         阅读工具浮条上移一格，两者右对齐叠成一列；桌面不显示（顶部面包屑够用） */
+      .back-fab{display:none}
+      @media (max-width:640px){
+        .back-fab{position:fixed;right:12px;z-index:9001;
+          bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+          display:inline-flex;align-items:center;gap:8px;min-height:46px;
+          padding:9px 18px 9px 10px;border-radius:999px;
+          border:1px solid color-mix(in srgb,var(--ink) 80%,transparent);
+          background:var(--ink);color:var(--bg);
+          font:inherit;font-size:14.5px;font-weight:700;line-height:1;letter-spacing:.02em;
+          box-shadow:0 14px 30px -12px rgba(9,9,11,.5),0 2px 8px rgba(9,9,11,.2);
+          cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        .back-fab .bf-arrow{flex:none;width:24px;height:24px;border-radius:50%;
+          background:var(--accent);color:#fff;display:grid;place-items:center;
+          font-size:14px;font-weight:800;line-height:1}
+        .back-fab:active{transform:scale(.95)}
+        .back-fab[hidden]{display:none!important}
+        body.sheet-lock .back-fab,body.fig-open .back-fab{display:none!important}
+        /* 阅读工具浮条坐在返回按钮正上方，间距 8px，右边缘对齐 */
+        .v32-tools{right:12px;
+          bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+        /* 子页面底部多留一截，滑到底时最后一行不被两个浮钮压住 */
+        body.in-subpage .wrap{
+          padding-bottom:calc(134px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+        @media (prefers-reduced-motion:no-preference){
+          .back-fab{animation:backFabIn .32s cubic-bezier(.2,.9,.25,1)}
+          @keyframes backFabIn{from{opacity:0;transform:translateY(10px) scale(.94)}}
+        }
+      }
+      /* 首页菜单层级：大题章（2/6/7）金底 + 实心金标签突出，其余弱化；
+         去掉点线，标签固定宽度右对齐成一列，不再随标题长度漂移 */
+      .ny-menu{padding-bottom:22px}
+      .ny-list{row-gap:6px}
+      .ny-item{border:1px solid transparent;border-bottom-color:#20202a;border-radius:12px;
+        align-items:center;padding:13px 12px}
+      .ny-dots{display:none}
+      .ny-no{color:#6f7280}
+      .ny-name{flex:1 1 auto;min-width:0;width:auto;max-width:none;
+        color:#b9b9c6;font-size:15.5px;font-weight:550}
+      .ny-name small{color:#747784}
+      .ny-tag{margin-left:auto;min-width:110px;text-align:center;
+        color:#8b8d98;border-color:#26262f}
+      .ny-item.star-item{background:rgba(217,164,65,.08);
+        border-color:rgba(217,164,65,.34);padding:17px 12px}
+      .ny-item.star-item:hover{background:rgba(217,164,65,.13)}
+      .ny-item.star-item .ny-no{width:30px;height:30px;border-radius:50%;
+        background:#d9a441;color:#1a1408;display:grid;place-items:center;font-size:12.5px}
+      .ny-item.star-item .ny-name{color:#fff;font-size:17.5px;font-weight:750}
+      .ny-item.star-item:hover .ny-name{color:#fff}
+      .ny-item.star-item .ny-name small{color:#c9c2ae;font-size:13px}
+      .ny-item.star-item .ny-tag{background:#d9a441;border-color:#d9a441;
+        color:#1a1408;font-weight:800}
+      @media (max-width:640px){
+        .ny-menu{padding-bottom:16px}
+        .ny-item{min-height:58px;padding:11px 10px;gap:9px}
+        .ny-item.star-item{min-height:74px;padding:14px 10px}
+        .ny-no{width:22px}
+        .ny-item.star-item .ny-no{width:28px;height:28px}
+        .ny-name{font-size:15px}
+        .ny-item.star-item .ny-name{font-size:16px}
+        .ny-tag{min-width:92px;font-size:11px;padding:4px 5px}
+      }
+      @media print{.back-fab{display:none!important}}
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -1936,6 +2002,7 @@ body.fig-open .v32-tools{display:none!important}
         <span class="crumb-sep">/</span>
         <span class="crumb-now" id="crumbNow"></span>
       </nav>
+      <button type="button" class="back-fab" id="backFab" hidden aria-label="返回上一页"><span class="bf-arrow" aria-hidden="true">←</span>返回</button>
 
       <!-- ============ 对话首页 ============ -->
       <div id="homeWrap">
@@ -1947,15 +2014,14 @@ body.fig-open .v32-tools{display:none!important}
           </div>
           <hr class="ny-rule" />
           <div class="ny-list">
-            <button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">第1章 · 概论<small>存储程序、五大部件、名词先行</small></span><span class="ny-dots"></span><span class="ny-tag">选择＋名词＋问答</span></button>
-            <button class="ny-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">第2章 · 信息表示与运算<small>补码加减、移位、乘除、浮点、CRC</small></span><span class="ny-dots"></span><span class="ny-tag star">★ 计算大题</span></button>
-            <button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">第3章 · CPU 怎么工作<small>拿外卖单、看外卖单、照着做＝取指→译码→执行七步</small></span><span class="ny-dots"></span><span class="ny-tag">问答＋选择</span></button>
-            <button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">第4章 · 指令系统<small>指令格式、寻址算 EA、分段地址</small></span><span class="ny-dots"></span><span class="ny-tag">认读＋计算</span></button>
-            <button class="ny-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">第6章 · 存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-dots"></span><span class="ny-tag star">★ 连接大题</span></button>
-            <button class="ny-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">第7章 · I/O 系统<small>总线必背、仲裁必考、屏蔽字</small></span><span class="ny-dots"></span><span class="ny-tag star">★ IO 大题</span></button>
-            <button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>餐后甜点：CRC · 除法 · BCD · 移位</small></span><span class="ny-dots"></span><span class="ny-tag">随开随算</span></button>
+            <button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">概论<small>存储程序、五大部件</small></span><span class="ny-tag">选择·名词·问答</span></button>
+            <button class="ny-item star-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">信息表示与运算<small>补码、移位、乘除、CRC</small></span><span class="ny-tag star">计算大题</span></button>
+            <button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">CPU 怎么工作<small>取指→译码→执行七步</small></span><span class="ny-tag">问答·选择</span></button>
+            <button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">指令系统<small>指令格式、寻址、分段</small></span><span class="ny-tag">认读·计算</span></button>
+            <button class="ny-item star-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-tag star">连接大题</span></button>
+            <button class="ny-item star-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">I/O 系统<small>总线必背、仲裁、屏蔽字</small></span><span class="ny-tag star">IO 大题</span></button>
+            <button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>CRC · 除法 · BCD · 移位</small></span><span class="ny-tag">随开随算</span></button>
           </div>
-          <p class="ny-foot">每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 速记</b>，精简版可能考＋变式共310道折在对应小节后面，学完一节就点开那节的题。第5章汇编语言层老师明确整章不考——<b>这道菜不上桌</b>。</p>
         </section>
 
         <section class="home-hero">
@@ -3801,7 +3867,6 @@ body.fig-open .v32-tools{display:none!important}
 
       </div><!-- /calcWrap -->
 
-      <footer>分步演示思路参考开源模拟器（<a href="https://github.com/Scriptim/crc-calculator" target="_blank" rel="noopener">crc-calculator</a>、<a href="https://github.com/cvut/qtrvsim" target="_blank" rel="noopener">qtrvsim</a> 等），只学思路，代码自写。</footer>
     </div>
 
     <script>
@@ -4331,7 +4396,6 @@ body.fig-open .v32-tools{display:none!important}
         var mode = state.mode;
         $("homeWrap").hidden = mode !== "home";
         $("toolsWrap").hidden = mode !== "tools";
-        document.querySelector("footer").hidden = mode === "home" || mode === "tools";
         var inTool = mode === "crc" || mode === "normal" || mode === "bcd" || mode === "shift";
         $("crumb").hidden = mode === "home";
         $("crumbMid").hidden = !inTool;
@@ -5511,15 +5575,39 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
       renderShift();
 
       /* ================= 对话首页：问一句，跳到对应分界面 ================= */
+      /* 返回上一页：记下每次换页前的界面和滚动位置，右下角小按钮按栈往回走 */
+      var navStack = [];
+      function syncBackBtn() {
+        var b = $("backFab");
+        if (b) b.hidden = navStack.length === 0;
+        document.body.classList.toggle("in-subpage", state.mode !== "home");
+      }
       function goTo(mode, anchor) {
+        if (mode !== state.mode) {
+          navStack.push({ mode: state.mode, y: window.scrollY || 0 });
+          if (navStack.length > 30) navStack.shift();
+        }
         state.mode = mode;
         render();
+        syncBackBtn();
         setTimeout(function () {
           var el = anchor ? $(anchor) : null;
           if (el) el.scrollIntoView({ block: "start" });
           else window.scrollTo({ top: 0 });
         }, 60);
       }
+      function goBack() {
+        var prev = navStack.pop();
+        if (!prev) return;
+        state.mode = prev.mode;
+        render();
+        syncBackBtn();
+        setTimeout(function () {
+          window.scrollTo({ top: prev.y || 0, behavior: "instant" });
+        }, 60);
+      }
+      $("backFab").addEventListener("click", goBack);
+      syncBackBtn();
       $("crumbHome").addEventListener("click", function () { goTo("home"); });
       $("crumbMid").addEventListener("click", function () { goTo("tools"); });
       document.querySelectorAll("[data-go]").forEach(function (card) {
