@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v30-polish" />
+    <meta name="build-version" content="v31-fireworks-menu" />
     <link rel="icon" href="data:," />
     <title>计组复习</title>
     <style>
@@ -1781,6 +1781,39 @@ button:active{transform:scale(.98)}
         .card{padding:19px 14px}
       }
     </style>
+    <style id="v31-fireworks-menu">
+      /* v31：顶部只留 Happy 2027（点一下放烟花），菜单替换下面重复的章节卡，
+         菜单就是唯一入口，题型标签留在每道菜右边 */
+      .ny-head{justify-content:center;text-align:center}
+      .ny-fire{display:block;margin:0 auto;background:transparent;border:0;color:inherit;
+        font:inherit;cursor:pointer;padding:6px 18px;border-radius:16px;min-height:44px;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .ny-fire .ny-title{display:block;margin:0;transition:transform .18s ease,text-shadow .25s ease}
+      .ny-fire:hover .ny-title,.ny-fire:focus-visible .ny-title{
+        text-shadow:0 0 26px rgba(217,164,65,.55),0 0 64px rgba(185,58,43,.35)}
+      .ny-fire:active .ny-title{transform:scale(.97)}
+      .ny-fire:focus-visible{outline:2px solid #d9a441;outline-offset:4px}
+      .ny-menu .ny-rule{margin-top:20px}
+      .ny-item{min-width:0}
+      .ny-name{flex:0 1 auto;min-width:0;width:max-content;max-width:232px}
+      .ny-name small{overflow-wrap:anywhere}
+      .ny-dots{flex:1 1 8px;min-width:8px}
+      .ny-list{column-gap:32px}
+      .ny-tag{flex:none}
+      .fireworks-canvas{position:fixed;inset:0;width:100%;height:100%;
+        pointer-events:none;z-index:10000}
+      .home-hero{margin-top:40px}
+      @media (max-width:640px){
+        .ny-name{width:auto;max-width:none}
+        .ny-fire{padding:4px 10px}
+        .ny-menu .ny-rule{margin-top:14px}
+        .home-hero{margin-top:32px}
+      }
+      @media (prefers-reduced-motion:no-preference){
+        .ny-fire.pop .ny-title{animation:nyPop .45s cubic-bezier(.2,.9,.3,1.4)}
+        @keyframes nyPop{35%{transform:scale(1.06)}}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -1796,24 +1829,21 @@ button:active{transform:scale(.98)}
       <div id="homeWrap">
         <section class="ny-menu" aria-label="Happy 2027 新年菜单">
           <div class="ny-head">
-            <div>
-              <div class="ny-kicker">新年菜单 · 二〇二七</div>
-              <h2 class="ny-title">Happy <span class="ny-year">2027</span></h2>
-              <p class="ny-sub">新年第一单：把计组六章吃透。<b>点一道菜，直接上桌</b>——每道都是对应章节，学完一节就做那节折着的题。</p>
-            </div>
-            <div class="ny-seal" aria-hidden="true">新年<br />快乐</div>
+            <button type="button" class="ny-fire" id="nyFire" aria-label="Happy 2027，点一下放烟花" title="点一下放烟花">
+              <span class="ny-title">Happy <span class="ny-year">2027</span></span>
+            </button>
           </div>
           <hr class="ny-rule" />
           <div class="ny-list">
-            <button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">第1章 · 概论<small>开胃小菜，名词先行</small></span><span class="ny-dots"></span><span class="ny-tag">选择＋名词</span></button>
-            <button class="ny-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">第2章 · 信息表示与运算<small>补码加减、移位乘除、CRC</small></span><span class="ny-dots"></span><span class="ny-tag star">★ 计算大题</span></button>
-            <button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">第3章 · CPU 怎么工作<small>招牌菜，取指→译码→执行七步</small></span><span class="ny-dots"></span><span class="ny-tag">问答＋选择</span></button>
-            <button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">第4章 · 指令系统<small>寻址方式算 EA、分段物理地址</small></span><span class="ny-dots"></span><span class="ny-tag">认读＋计算</span></button>
+            <button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">第1章 · 概论<small>存储程序、五大部件、名词先行</small></span><span class="ny-dots"></span><span class="ny-tag">选择＋名词＋问答</span></button>
+            <button class="ny-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">第2章 · 信息表示与运算<small>补码加减、移位、乘除、浮点、CRC</small></span><span class="ny-dots"></span><span class="ny-tag star">★ 计算大题</span></button>
+            <button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">第3章 · CPU 怎么工作<small>拿外卖单、看外卖单、照着做＝取指→译码→执行七步</small></span><span class="ny-dots"></span><span class="ny-tag">问答＋选择</span></button>
+            <button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">第4章 · 指令系统<small>指令格式、寻址算 EA、分段地址</small></span><span class="ny-dots"></span><span class="ny-tag">认读＋计算</span></button>
             <button class="ny-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">第6章 · 存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-dots"></span><span class="ny-tag star">★ 连接大题</span></button>
             <button class="ny-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">第7章 · I/O 系统<small>总线必背、仲裁必考、屏蔽字</small></span><span class="ny-dots"></span><span class="ny-tag star">★ IO 大题</span></button>
             <button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>餐后甜点：CRC · 除法 · BCD · 移位</small></span><span class="ny-dots"></span><span class="ny-tag">随开随算</span></button>
           </div>
-          <p class="ny-foot">第5章汇编语言层老师明确整章不考——<b>这道菜不上桌</b>，把胃口留给上面六章。</p>
+          <p class="ny-foot">每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 速记</b>，精简版可能考＋变式共310道折在对应小节后面，学完一节就点开那节的题。第5章汇编语言层老师明确整章不考——<b>这道菜不上桌</b>。</p>
         </section>
 
         <section class="home-hero">
@@ -1825,22 +1855,6 @@ button:active{transform:scale(.98)}
           </form>
         </section>
 
-        <h2 class="guess-title">计组全章 · 按精简版走</h2>
-        <p class="goal">每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 速记</b>。精简版<b>可能考＋变式共310道</b>直接折在对应考点小节后面，学完一节就点开那节的题（先可能考、后变式，答案也折叠，先做再点开）；带 ★ 的必看必做；第5章老师明确不考，不用看。</p>
-        <div class="chap-list">
-          <button class="chap-card" data-go="ch1"><span class="chap-num">1</span><span class="c-body"><b>第1章 · 计算机系统概论</b><small>存储程序、五大部件、层次结构、机器字长/主频/运算速度——选择 + 名词 + 问答</small></span><span class="c-arrow">→</span></button>
-          <button class="chap-card" data-go="ch2"><span class="chap-num">2</span><span class="c-body"><b>第2章 · 信息表示与运算 ★大题章</b><small>补码加减、移位、乘除、浮点、CRC——第2章计算大题出在这里</small></span><span class="c-arrow">→</span></button>
-          <button class="chap-card" data-go="ch3"><span class="chap-num">3</span><span class="c-body"><b>第3章 · CPU 怎么工作</b><small>拿外卖单、看外卖单、照着做＝取指→译码→执行，七步走完</small></span><span class="c-arrow">→</span></button>
-          <button class="chap-card" data-go="ch4"><span class="chap-num">4</span><span class="c-body"><b>第4章 · 指令系统</b><small>指令格式、寻址方式算 EA、分段物理地址——具体指令不考，考认读与计算</small></span><span class="c-arrow">→</span></button>
-          <button class="chap-card" data-go="ch6"><span class="chap-num">6</span><span class="c-body"><b>第6章 · 存储系统 ★大题章</b><small>芯片扩展连线（往年题14）、地址范围、Cache/虚拟存储器名词——连接大题出在这里</small></span><span class="c-arrow">→</span></button>
-          <button class="chap-card" data-go="ch7"><span class="chap-num">7</span><span class="c-body"><b>第7章 · I/O 系统 ★大题章</b><small>总线必背、仲裁必考、中断屏蔽字、DMA——IO 大题出在这里</small></span><span class="c-arrow">→</span></button>
-        </div>
-        <p class="chap-skip">第5章 汇编语言层：老师复习课明确<b>整章不考</b>，直接跳过，把时间给上面六章。</p>
-
-        <button class="tools-entry" data-go="tools" style="margin-top:36px">
-          <span><b>算式工具</b><small>CRC 模2除法 · 正常二进制除法 · BCD 加法校正 · 移位——不在第3章路线里，用到哪样开哪样。</small></span>
-          <span class="tools-arrow">→</span>
-        </button>
       </div>
 
       <!-- ============ 算式工具子目录 ============ -->
@@ -5484,6 +5498,123 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
         document.addEventListener("mousemove", function (e) {
           if (e.clientY < 16) document.body.classList.remove("nav-hidden");
         }, { passive: true });
+      })();
+    </script>
+
+    <script>
+      /* v31：点 Happy 2027 放烟花——全屏画布只画粒子，不挡点击，连点连放 */
+      (function () {
+        var btn = document.getElementById("nyFire");
+        if (!btn) return;
+        var COLORS = ["#d9a441", "#f2c14e", "#e4573d", "#b93a2b", "#5fd4de", "#7ee2a8", "#ffffff", "#b9a7f5"];
+        var canvas = null, ctx = null, particles = [], raf = null, last = 0;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function ensureCanvas() {
+          if (canvas) return;
+          canvas = document.createElement("canvas");
+          canvas.className = "fireworks-canvas";
+          canvas.setAttribute("aria-hidden", "true");
+          document.body.appendChild(canvas);
+          ctx = canvas.getContext("2d");
+          resize();
+          window.addEventListener("resize", resize, { passive: true });
+        }
+        function resize() {
+          if (!canvas) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(window.innerWidth * dpr);
+          canvas.height = Math.round(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function burst(x, y, scale) {
+          var n = Math.round((reduced ? 36 : 90) * scale);
+          var base = COLORS[Math.floor(Math.random() * COLORS.length)];
+          for (var i = 0; i < n; i++) {
+            var a = (Math.PI * 2 * i) / n + Math.random() * 0.12;
+            var sp = (1.6 + Math.random() * 4.6) * scale * (0.55 + Math.random() * 0.7);
+            particles.push({
+              x: x, y: y,
+              vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.6,
+              life: 0, ttl: 55 + Math.random() * 55,
+              r: 1.4 + Math.random() * 2.1,
+              color: Math.random() < 0.62 ? base : COLORS[Math.floor(Math.random() * COLORS.length)],
+              trail: []
+            });
+          }
+          /* 中心闪光 */
+          particles.push({ x: x, y: y, vx: 0, vy: 0, life: 0, ttl: 14, r: 26 * scale, color: "#fff6dd", flash: true, trail: [] });
+        }
+        function frame(t) {
+          var dt = Math.min(32, t - last || 16) / 16.7;
+          last = t;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          particles = particles.filter(function (p) { return p.life < p.ttl; });
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.life += dt;
+            var k = 1 - p.life / p.ttl;
+            if (p.flash) {
+              ctx.globalAlpha = k * 0.75;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * (1.6 - k), 0, Math.PI * 2);
+              ctx.fill();
+              continue;
+            }
+            p.trail.push({ x: p.x, y: p.y });
+            if (p.trail.length > 7) p.trail.shift();
+            p.vx *= Math.pow(0.985, dt);
+            p.vy = p.vy * Math.pow(0.99, dt) + 0.055 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            ctx.globalAlpha = Math.max(0, k) * 0.55;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.r * 0.8;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            for (var j = 0; j < p.trail.length; j++) {
+              if (j === 0) ctx.moveTo(p.trail[j].x, p.trail[j].y);
+              else ctx.lineTo(p.trail[j].x, p.trail[j].y);
+            }
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            ctx.globalAlpha = Math.max(0, k);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * (0.5 + k * 0.6), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (particles.length) {
+            raf = window.requestAnimationFrame(frame);
+          } else {
+            raf = null;
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+        function launch() {
+          ensureCanvas();
+          var rect = btn.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = Math.max(70, rect.top + rect.height / 2);
+          var W = window.innerWidth;
+          burst(cx, cy, 1.15);
+          var shots = reduced ? 1 : 4;
+          for (var i = 0; i < shots; i++) {
+            (function (i) {
+              window.setTimeout(function () {
+                burst(W * (0.14 + Math.random() * 0.72), 70 + Math.random() * window.innerHeight * 0.38, 0.75 + Math.random() * 0.55);
+                if (!raf) { last = 0; raf = window.requestAnimationFrame(frame); }
+              }, 160 + i * 210 + Math.random() * 120);
+            })(i);
+          }
+          if (!raf) { last = 0; raf = window.requestAnimationFrame(frame); }
+          btn.classList.remove("pop");
+          void btn.offsetWidth;
+          btn.classList.add("pop");
+        }
+        btn.addEventListener("click", launch);
       })();
     </script>
   </body>
