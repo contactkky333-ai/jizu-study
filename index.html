@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="build-version" content="v29-concept-sheet" />
     <link rel="icon" href="data:," />
     <title>计组复习</title>
     <style>
@@ -1473,24 +1474,57 @@ button:active{transform:scale(.98)}
       .scene-st small.state{color:var(--accent);font-weight:700}
     </style>
 
-    <style id="v28-sheet-mobile-anim">
-      /* v28：手机动画可见性 + 第3章名词讲解底部弹层 */
-      .beat-token text{font-size:15.5px}
-      .sheet-backdrop{position:fixed;inset:0;background:rgba(9,9,11,.48);z-index:90}
-      .sheet-backdrop[hidden],.part-sheet[hidden]{display:none}
-      .part-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;max-width:760px;margin:0 auto;
-        max-height:min(80dvh,720px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    <style id="v29-concept-sheet">
+      /* v29：手机点概念必弹层——图块/名词卡/文中概念词/动画站点统一底部弹层；
+         弹层由 JS 移到 body 末尾，fixed 不再被卡片的层叠/变换困住 */
+      html{-webkit-tap-highlight-color:transparent}
+      body.sheet-lock{overflow:hidden}
+      .svg-node,.term,mark.kw,.scene-st{touch-action:manipulation}
+      .beat-path{pointer-events:none}
+      .svg-node{cursor:pointer}
+      .svg-node:active rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.6}
+      mark.kw{cursor:pointer;text-decoration:underline dotted currentColor 1.5px;
+        text-underline-offset:3px;border-radius:5px}
+      mark.kw:active{background:var(--accent);color:#fff}
+      .term{position:relative;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+      .term h3{max-width:calc(100% - 84px)}
+      .term::after{content:"点开看 ›";position:absolute;top:14px;right:14px;
+        font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+        border-radius:999px;padding:3px 9px;pointer-events:none}
+      .term:hover{border-color:var(--accent)}
+      .term:active{transform:scale(.992);background:var(--accent-soft)}
+      .scene-st{cursor:pointer}
+      .scene-st:active{border-color:var(--accent);background:var(--accent-soft)}
+      .concept-hint{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);
+        background:var(--accent-soft);border-radius:999px;padding:3px 10px;vertical-align:2px}
+      .sheet-backdrop{position:fixed;inset:0;background:rgba(9,9,15,.52);z-index:9998;
+        backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+      .sheet-backdrop[hidden],.part-sheet[hidden]{display:none!important}
+      .part-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;max-width:760px;margin:0 auto;
+        max-height:min(86dvh,760px);overflow-y:auto;overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
         background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;
-        border-radius:20px 20px 0 0;box-shadow:0 -14px 44px rgba(9,9,11,.28);
-        padding:10px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-      .sheet-grip{width:44px;height:5px;border-radius:999px;background:var(--line);margin:2px auto 10px}
-      .sheet-close{position:sticky;top:0;float:right;border:1.5px solid var(--line);background:var(--panel);
-        color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14.5px;font-weight:700;
-        cursor:pointer;min-height:44px;z-index:1}
-      .part-sheet .part-detail{margin-top:0;background:transparent;padding:2px 2px 6px;font-size:15.5px}
+        border-radius:24px 24px 0 0;box-shadow:0 -18px 54px rgba(9,9,15,.34);
+        padding:8px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .sheet-grip{width:48px;height:6px;border-radius:999px;background:var(--line);
+        margin:4px auto 12px;touch-action:none;cursor:grab}
+      .sheet-close{position:sticky;top:0;float:right;border:0;background:var(--accent-soft);
+        color:var(--accent);border-radius:999px;padding:8px 16px;font:inherit;font-size:14.5px;
+        font-weight:800;cursor:pointer;min-height:44px;z-index:2}
+      .sheet-close:active{background:var(--accent);color:#fff}
+      .sheet-kicker{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);margin:2px 0 4px}
+      .sheet-title{font-size:23px;line-height:1.3;margin:0 96px 8px 0;letter-spacing:-.01em}
+      .sheet-sub{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+      .part-sheet .part-detail{margin-top:0;background:transparent;border-top:0;
+        padding:2px 2px 6px;font-size:15.5px;line-height:1.75}
+      .part-sheet .part-detail p{margin:8px 0}
+      .part-sheet .say{background:var(--chip-bg);border-radius:10px;padding:11px 14px}
+      .sheet-context{background:var(--chip-bg);border-radius:12px;padding:13px 16px;margin-top:10px}
       @media (prefers-reduced-motion:no-preference){
-        .part-sheet{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
-        @keyframes sheetUp{from{transform:translateY(36px);opacity:.4}}
+        .part-sheet{animation:sheetUp .34s cubic-bezier(.2,.9,.25,1)}
+        .sheet-backdrop{animation:sheetFade .25s ease}
+        @keyframes sheetUp{from{transform:translateY(56px);opacity:.35}}
+        @keyframes sheetFade{from{opacity:0}}
       }
       @media (max-width:560px){
         .beat-bar{display:flex;flex-direction:column}
@@ -1499,7 +1533,9 @@ button:active{transform:scale(.98)}
         .scene-head{order:0}.scene-stage{order:1}
         .scene .beat-ctrl{order:2;margin:10px 0 2px}
         .scene-cap{order:3}.scene .anim-judge{order:4}.scene .anim-prog{order:5}
-        .part-sheet{padding-left:16px;padding-right:16px}
+        .part-sheet{padding-left:17px;padding-right:17px;border-radius:22px 22px 0 0}
+        .sheet-title{font-size:21px}
+        .term::after{top:16px;right:2px}
       }
     </style>
 </head>
@@ -1628,7 +1664,7 @@ button:active{transform:scale(.98)}
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>先认人：<mark class="kw">寄存器组</mark>暂存（货架格子）、<mark class="kw">ALU</mark> 算（加工台）、<mark class="kw">控制器</mark>指挥（店长）、<mark class="kw">内部总线</mark>传送（传送带）——这就是 CPU 的四部分。</div>
           <p class="goal">学完你能：<b>说出 CPU 四部分（暂存、算、指挥、传送）</b>，并分清 <mark class="kw">PC / IR</mark>、<mark class="kw">MAR / MDR</mark>。粗分 CPU＝运算器＋控制器，细分为四部分，问答按四部分写全，两种分法不矛盾（寄存器组＋ALU 归入运算器）。</p>
-          <p><b>先看动画走完一单，再点任意一块名词</b>看它像什么、干什么、考试怎么考——讲解从底部弹出，不用上下滑。图里是小店，考试写的是正名——类比只帮记，答题写定义。</p>
+          <p><b>先看动画走完一单，再点任意一块名词</b>看它像什么、干什么、考试怎么考——讲解从底部弹出，不用上下滑。文中带点线的概念词、名词卡也都能点。 <span class="concept-hint">新版 v29 · 点概念弹层</span><br>图里是小店，考试写的是正名——类比只帮记，答题写定义。</p>
           <div class="svg-wrap">
           <svg viewBox="0 0 540 440" role="img" aria-label="CPU组件类比图：CPU小楼内有PC、IR、MAR、MDR、内部总线、寄存器组、ALU、控制器，楼外是主存和控制存储器">
             <rect class="svg-frame" x="8" y="28" width="368" height="392" rx="18"></rect>
@@ -1675,7 +1711,7 @@ button:active{transform:scale(.98)}
           <div class="exam-row trap"><span class="exam-k">易错点</span><p>粗分「运算器 + 控制器」和细分为四部分<b>不矛盾</b>，问四部分就写四部分；<mark class="kw">内部总线 ≠ 系统总线</mark>；三态门管「上不上总线」、译码器管「选谁」，别选反；PC / IR、MAR / MDR 写反即错。</p></div>
           </div></div>
 <div class="sheet-backdrop" id="partSheetBackdrop" hidden></div>
-          <div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="部件讲解" hidden>
+          <div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="概念讲解" hidden>
             <div class="sheet-grip" aria-hidden="true"></div>
             <button class="sheet-close" id="partSheetClose" type="button" aria-label="关闭讲解">✕ 关闭</button>
             <div class="part-detail" id="partDetail"></div>
@@ -4046,58 +4082,177 @@ button:active{transform:scale(.98)}
       function badgeHTML(list) {
         return list.map(function (b) { return '<span class="badge ' + b[0] + '">' + b[1] + "</span>"; }).join("");
       }
-      var sheetOpen = false, lastPartNode = null;
+      /* v29 概念弹层：先把弹层搬到 body 末尾——原来它嵌在章节卡片里，
+         fixed 定位会被祖先的层叠/滚动困住，手机上看起来就像没弹出来；
+         触发也不再只认图块 click：图块、名词卡、文中概念词、动画站点
+         统一走委托，touchend 兜底（防 iOS 对 SVG 的 click 吞掉），去重防双开。 */
+      document.body.appendChild($("partSheetBackdrop"));
+      document.body.appendChild($("partSheet"));
+      var sheetOpen = false, lastTrigger = null, lastOpenAt = 0, lastOpenKey = "";
+      function esc(t){return String(t).replace(/[&<>"']/g,function(c){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+      function focusNoScroll(el){
+        if(!el||!el.focus)return;
+        try{el.focus({preventScroll:true});}catch(e){el.focus();}
+      }
       function closePartSheet() {
         if (!sheetOpen) return;
         sheetOpen = false;
         $("partSheet").hidden = true;
         $("partSheetBackdrop").hidden = true;
+        $("partSheet").style.transform = "";
+        document.body.classList.remove("sheet-lock");
         document.documentElement.style.overflow = "";
-        if (lastPartNode && lastPartNode.focus) lastPartNode.focus();
+        focusNoScroll(lastTrigger);
       }
-      function openPartSheet() {
+      function openSheetHTML(html, trigger, key) {
+        var now = Date.now();
+        if (sheetOpen && key === lastOpenKey && now - lastOpenAt < 500) return;
+        lastOpenAt = now; lastOpenKey = key || "";
+        lastTrigger = trigger || null;
+        $("partDetail").innerHTML = html;
         sheetOpen = true;
-        $("partSheet").hidden = false;
         $("partSheetBackdrop").hidden = false;
+        $("partSheet").hidden = false;
         $("partSheet").scrollTop = 0;
+        document.body.classList.add("sheet-lock");
         document.documentElement.style.overflow = "hidden";
         var pb = $("beatPlay");
         if (pb && pb.textContent.indexOf("暂停") >= 0) pb.click();
-        $("partSheetClose").focus();
+        focusNoScroll($("partSheetClose"));
       }
       $("partSheetClose").addEventListener("click", closePartSheet);
       $("partSheetBackdrop").addEventListener("click", closePartSheet);
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") closePartSheet();
       });
-      function showPart(p, open) {
-        $("partDetail").innerHTML =
-          "<div><b>" + p.name + "——" + p.verb.split(" · ")[0] + "。</b>" + p.text + "</div>" +
+      /* 下滑把手关弹层 */
+      (function(){
+        var grip = document.querySelector(".sheet-grip"), y0 = null;
+        if (!grip) return;
+        grip.addEventListener("pointerdown", function(e){ y0 = e.clientY; grip.setPointerCapture(e.pointerId); });
+        grip.addEventListener("pointermove", function(e){
+          if (y0 === null) return;
+          var dy = Math.max(0, e.clientY - y0);
+          $("partSheet").style.transform = "translateY(" + dy + "px)";
+        });
+        function end(e){
+          if (y0 === null) return;
+          var dy = e.clientY - y0; y0 = null;
+          $("partSheet").style.transform = "";
+          if (dy > 72) closePartSheet();
+        }
+        grip.addEventListener("pointerup", end);
+        grip.addEventListener("pointercancel", end);
+      })();
+      function partHTML(p) {
+        return '<div class="sheet-kicker">概念讲解</div>' +
+          '<h3 class="sheet-title">' + esc(p.name) + '</h3>' +
+          '<p class="sheet-sub">' + esc(p.verb) + '</p>' +
+          "<div>" + p.text + "</div>" +
           '<div class="pd-row"><span class="pd-k">像什么：</span>' + p.analogy + "</div>" +
-          '<div class="pd-exam"><div class="exam-head"><b>★ 考试怎么考</b><span>' + p.name + '</span></div><div class="exam-rows">' +
+          '<div class="pd-exam"><div class="exam-head"><b>★ 考试怎么考</b><span>' + esc(p.name) + '</span></div><div class="exam-rows">' +
           p.exam.map(function (r) {
             return '<div class="exam-row' + (r[0] === "易错点" ? " trap" : "") + '"><span class="exam-k">' + r[0] + "</span><p>" + r[1] + "</p></div>";
           }).join("") + "</div></div>";
+      }
+      function showPart(p, trigger) {
         document.querySelectorAll(".svg-node").forEach(function (g) {
           g.classList.toggle("on", g.dataset.part === p.id);
         });
-        if (open) openPartSheet();
+        openSheetHTML(partHTML(p), trigger, "part:" + p.id);
       }
-      document.querySelectorAll(".svg-node").forEach(function (g) {
-        var p0 = PARTS.filter(function (x) { return x.id === g.dataset.part; })[0];
-        g.setAttribute("tabindex", "0");
-        g.setAttribute("role", "button");
-        if (p0) g.setAttribute("aria-label", p0.name + "，点开讲解");
-        function openIt() {
-          var p = PARTS.filter(function (x) { return x.id === g.dataset.part; })[0];
-          if (p) { lastPartNode = g; showPart(p, true); }
-        }
-        g.addEventListener("click", openIt);
-        g.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); }
+      function termHTML(term) {
+        var h = term.querySelector("h3");
+        var title = h ? h.textContent.trim() : "名词讲解";
+        var body = Array.prototype.slice.call(term.children).filter(function(c){return c!==h;})
+          .map(function(c){return c.outerHTML;}).join("");
+        return '<div class="sheet-kicker">名词讲解</div><h3 class="sheet-title">' +
+          esc(title) + "</h3>" + (body || "<p>" + esc(term.textContent.trim()) + "</p>");
+      }
+      function kwHTML(kw) {
+        var text = kw.textContent.trim();
+        /* 概念词对上部件（如 PC / IR、寄存器组、内部总线）→ 直接给部件讲解 */
+        var hits = PARTS.filter(function(p){
+          return text.indexOf(p.name) >= 0 || p.name.indexOf(text) >= 0;
         });
+        if (hits.length) return hits.map(partHTML).join('<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">');
+        /* 对上名词卡标题 → 给那张卡 */
+        var terms = document.querySelectorAll(".term");
+        for (var i = 0; i < terms.length; i++) {
+          var h = terms[i].querySelector("h3");
+          if (h && (h.textContent.trim() === text || h.textContent.indexOf(text) >= 0)) return termHTML(terms[i]);
+        }
+        /* 其余概念词：把原句整句弹出来，不用上下滑找上下文 */
+        var ctx = kw.closest("p,li,td,.oneline,.must,.exam-row,.goal,.mnemonic");
+        var ctxHTML = ctx ? ctx.innerHTML : esc(text);
+        var trap = kw.closest(".exam-row.trap");
+        return '<div class="sheet-kicker">' + (trap ? "易错点" : "概念讲解") + '</div>' +
+          '<h3 class="sheet-title">' + esc(text) + '</h3>' +
+          '<div class="sheet-context">' + ctxHTML + "</div>";
+      }
+      function stationHTML(st) {
+        var b = st.querySelector("b"), sm = st.querySelector("small");
+        var scene = st.closest(".scene");
+        var cap = scene ? scene.querySelector(".scene-cap") : null;
+        return '<div class="sheet-kicker">概念讲解</div><h3 class="sheet-title">' +
+          esc(b ? b.textContent.trim() : st.textContent.trim()) + "</h3>" +
+          (sm ? '<p class="sheet-sub">' + esc(sm.textContent.trim()) + "</p>" : "") +
+          (cap && cap.textContent.trim() ? '<div class="sheet-context">' + cap.innerHTML + "</div>" : "");
+      }
+      function conceptTarget(node) {
+        if (!node || !node.closest) return null;
+        if (node.closest("#partSheet,button,a,summary,input,textarea,select,.ex,.beat-ctrl")) return null;
+        return node.closest(".svg-node") || node.closest(".term") ||
+               node.closest("mark.kw") || node.closest(".scene-st");
+      }
+      function openConcept(el) {
+        if (el.classList.contains("svg-node")) {
+          var p = PARTS.filter(function (x) { return x.id === el.dataset.part; })[0];
+          if (p) showPart(p, el);
+        } else if (el.classList.contains("term")) {
+          openSheetHTML(termHTML(el), el, "term:" + el.textContent.slice(0, 24));
+        } else if (el.classList.contains("scene-st")) {
+          openSheetHTML(stationHTML(el), el, "st:" + el.textContent.slice(0, 24));
+        } else {
+          openSheetHTML(kwHTML(el), el, "kw:" + el.textContent.trim());
+        }
+      }
+      document.addEventListener("click", function (e) {
+        var el = conceptTarget(e.target);
+        if (el) openConcept(el);
       });
-      showPart(PARTS[0], false);
+      /* 手机兜底：轻点（没滑动）就弹，不等 click；preventDefault 防合成 click 双开 */
+      var touch0 = null;
+      document.addEventListener("touchstart", function (e) {
+        var t = e.changedTouches[0];
+        touch0 = { x: t.clientX, y: t.clientY, at: Date.now() };
+      }, { passive: true });
+      document.addEventListener("touchend", function (e) {
+        if (!touch0 || Date.now() - touch0.at > 600) return;
+        var t = e.changedTouches[0];
+        var moved = Math.hypot(t.clientX - touch0.x, t.clientY - touch0.y);
+        touch0 = null;
+        if (moved > 14) return;
+        var el = conceptTarget(e.target);
+        if (el) { e.preventDefault(); openConcept(el); }
+      }, { passive: false });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var el = conceptTarget(e.target);
+        if (el && el === e.target) { e.preventDefault(); openConcept(el); }
+      });
+      /* 可点概念给键盘/读屏入口 */
+      document.querySelectorAll(".svg-node,.term,mark.kw,.scene-st").forEach(function (el) {
+        if (!conceptTarget(el)) return;
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-haspopup", "dialog");
+        if (el.classList.contains("svg-node")) {
+          var p0 = PARTS.filter(function (x) { return x.id === el.dataset.part; })[0];
+          if (p0) el.setAttribute("aria-label", p0.name + "，点开讲解");
+        }
+      });
 
       /* 小楼流程动画：外卖单进楼 → 店长看 → 加工台做 → 货架放，一拍一条。
          路线走盒子之间的走廊（不压标签），圆角拐弯，落点在目标盒顶边；
