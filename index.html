@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v31-fireworks-menu" />
+    <meta name="build-version" content="v32-figs-mobile" />
     <link rel="icon" href="data:," />
     <title>计组复习</title>
     <style>
@@ -1814,6 +1814,118 @@ button:active{transform:scale(.98)}
         @keyframes nyPop{35%{transform:scale(1.06)}}
       }
     </style>
+<style id="v32-figs">
+/* v32：自绘 SVG 配图 + 手机端认真优化 + 独立优化（点图放大/字号/只刷题/回顶部/打印展开） */
+:root{--fig-warm:#b97a0c;--fig-warm-bg:#fdf3df;--fig-green:#177245;--read-scale:1}
+@media (prefers-color-scheme:dark){:root{--fig-warm:#f2b544;--fig-warm-bg:#2c2413;--fig-green:#7ee2a8}}
+.fig{margin:18px 0 6px}
+.fig-zoom{display:block;width:100%;padding:14px 10px 8px;background:var(--bg);border:1px solid var(--line);
+  border-radius:16px;cursor:zoom-in;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fig-zoom:active{border-color:var(--accent)}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:9px;padding:0 2px}
+.fig figcaption b{color:var(--ink)}
+.fig-hint{float:right;font-size:12px;color:var(--accent);font-weight:700;margin-left:10px;white-space:nowrap}
+.f-box{fill:var(--panel);stroke:var(--line);stroke-width:1.6}
+.f-frame{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 5}
+.f-acc{fill:var(--accent-soft);stroke:var(--accent)}
+.f-warm{fill:var(--fig-warm-bg);stroke:var(--fig-warm)}
+.f-dash{stroke-dasharray:6 4}
+.f-bit{fill:var(--panel);stroke:var(--line);stroke-width:1.4}
+.f-sign{fill:var(--fig-warm-bg);stroke:var(--fig-warm);stroke-width:2}
+.f-t{fill:var(--ink);font-size:17px;font-weight:600}
+.f-h{fill:var(--ink);font-size:19px;font-weight:800}
+.f-s{fill:var(--muted);font-size:15.5px}
+.f-lab{fill:var(--accent);font-size:16.5px;font-weight:700}
+.f-mono{fill:var(--ink);font-size:17px;font-weight:700;font-family:var(--mono)}
+.f-arr{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.f-arrowhead{fill:var(--accent)}
+.f-bar{fill:var(--accent)}
+.f-b1{opacity:1}.f-b2{opacity:.72}.f-b3{opacity:.48}.f-b4{opacity:.3}
+.f-bar-t{fill:#fff;font-size:15.5px;font-weight:600}
+
+/* 点图放大层 */
+.fig-light{position:fixed;inset:0;z-index:10001;background:rgba(8,8,12,.78);display:flex;
+  align-items:center;justify-content:center;padding:16px}
+.fig-light[hidden]{display:none}
+.fig-light-card{background:var(--panel);border-radius:18px;padding:18px 14px 14px;width:min(96vw,920px);
+  max-height:92dvh;overflow:auto}
+.fig-light-card svg{width:100%;height:auto;display:block}
+.fig-light-cap{font-size:15px;line-height:1.7;color:var(--muted);margin-top:10px}
+.fig-light-cap b{color:var(--ink)}
+.fig-light-close{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:15px;
+  cursor:pointer;min-height:46px;z-index:2}
+
+/* 悬浮工具：回顶部 / 字号 / 只刷题（拇指区，避开底部栏） */
+.v32-tools{position:fixed;right:14px;z-index:9000;display:none;gap:2px;padding:4px;
+  background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 12px 28px -12px rgba(9,9,11,.35);
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.fig-open .v32-tools{display:none!important}
+.v32-tools.show{display:flex}
+.v32-tools button{border:0;background:transparent;color:var(--ink);border-radius:999px;
+  padding:9px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.v32-tools button:active{transform:scale(.96)}
+.v32-tools button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.v32-tools{transition:none}}
+
+/* 字号三档：只放大正文阅读区 */
+.card p,.ex .q,.ex .a p,.oneline,.must,.mnemonic,.goal,.exam-row p,.term p,.fig figcaption,.beat-cap,.scene-cap{
+  font-size:calc(15.8px * var(--read-scale))}
+
+/* ---------- 手机端认真优化 ---------- */
+@media (max-width:640px){
+  .wrap{padding:10px 11px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .card{padding:19px 14px;border-radius:17px;scroll-margin-top:158px}
+  .card h2{font-size:20.5px;line-height:1.42}
+  .card p{line-height:1.82}
+  .ch-wrap,.ch3{gap:13px}
+  /* 粘性双栏不再重叠：面包屑在上、路线栏紧贴其下，都压矮 */
+  .crumb{top:6px;padding:5px 6px;border-radius:14px;
+    background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+  .crumb button{min-height:44px;font-size:14.5px;padding:7px 13px;border:0;background:transparent}
+  .crumb-now{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+  .route-nav{top:62px;padding:8px;border-radius:14px}
+  .route-nav .rn-top,.route-nav .rn-bar,.route-nav .rn-next{display:none}
+  .route-nav .rn-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .route-nav a{min-height:44px;padding:6px 1px;font-size:12.5px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+  body.nav-hidden .route-nav{transform:translateY(calc(-100% - 76px))}
+  .fig{margin:15px 0 4px}
+  .fig-zoom{padding:10px 4px 4px;border-radius:14px}
+  .fig figcaption{font-size:calc(14px * var(--read-scale))}
+  .exam-row{grid-template-columns:60px minmax(0,1fr);gap:9px;padding:11px 12px}
+  .ny-menu{padding:24px 16px 16px}
+  .ny-item{min-height:68px}
+  .home-title{font-size:23px}
+  .chat-form .go{padding:10px 18px}
+  .v32-tools{right:11px;gap:6px}
+  .v32-tools button{padding:9px 12px;font-size:13.5px}
+  /* 考试地图表在手机上改成逐行卡片，不再三列挤压 */
+  table.cmp.exam-map,table.cmp.exam-map tbody,table.cmp.exam-map tr,table.cmp.exam-map td{display:block;width:100%}
+  table.cmp.exam-map tr:first-child{display:none}
+  table.cmp.exam-map tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;background:var(--bg)}
+  table.cmp.exam-map td{border:0;padding:3px 0}
+  table.cmp.exam-map td:first-child{font-weight:800;color:var(--accent);font-size:15px}
+  table.cmp.exam-map td:last-child a{display:inline-flex;align-items:center;justify-content:center;
+    min-width:46px;min-height:44px;border:1px solid var(--line);border-radius:10px;margin:3px 4px 0 0;background:var(--panel)}
+}
+@media (max-width:380px){
+  .wrap{padding-left:9px;padding-right:9px}
+  .card{padding:17px 12px}
+  .route-nav a{font-size:12px}
+  .v32-tools button{padding:8px 10px;font-size:13px}
+}
+@media print{
+  .v32-tools,.fig-light,.crumb,.route-nav,.chat-form,.ny-fire{display:none!important}
+  .fig{break-inside:avoid}
+  .fig-hint{display:none}
+}
+</style>
 </head>
   <body>
     <div class="wrap">
@@ -2321,6 +2433,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>① 存储程序：外卖单先存进店里</h2></div>
           <div><span class="badge b-star">★ 必看</span><span class="badge b-teacher">老师复习课点名</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>程序和数据都以<b>二进制</b>存进主存，CPU 一条条自动取出来执行，人不用中途插手。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：存储程序示意图：主存中指令与数据同存，CPU循环取指执行"><svg viewBox="0 0 560 258" role="img" aria-label="存储程序示意图：主存中指令与数据同存，CPU循环取指执行"><defs><marker id="figArrow1" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-frame" x="18" y="26" width="216" height="196" rx="16"/><text class="f-h" x="126" y="56" text-anchor="middle">主存</text><rect class="f-box f-acc" x="38" y="70" width="176" height="30" rx="8"/><text class="f-t" x="126" y="91" text-anchor="middle">指令 1</text><rect class="f-box" x="38" y="108" width="176" height="30" rx="8"/><text class="f-t" x="126" y="129" text-anchor="middle">指令 2</text><rect class="f-box f-warm" x="38" y="146" width="176" height="30" rx="8"/><text class="f-t" x="126" y="167" text-anchor="middle">数据</text><rect class="f-box" x="38" y="184" width="176" height="30" rx="8"/><text class="f-t" x="126" y="205" text-anchor="middle">指令 3</text><rect class="f-frame" x="356" y="26" width="186" height="118" rx="16"/><text class="f-h" x="449" y="58" text-anchor="middle">CPU</text><text class="f-s" x="449" y="88" text-anchor="middle">PC 指下一条</text><text class="f-s" x="449" y="114" text-anchor="middle">IR 装当前条</text><path class="f-arr" d="M234 84 L348 84" marker-end="url(#figArrow1)"/><text class="f-lab" x="291" y="72" text-anchor="middle">取指</text><path class="f-arr" d="M449 144 L449 196 L242 196" marker-end="url(#figArrow1)"/><text class="f-s" x="360" y="188" text-anchor="middle">执行完 PC+1，再取下一条</text><text class="f-lab" x="280" y="246" text-anchor="middle">程序和数据都以二进制存在主存里</text></svg></button><figcaption><b>看图记：</b>程序和数据<b>同存主存</b>、都写成二进制；CPU 照 PC 自动一条条取指执行，人不用中途插手——这就是<b>存储程序</b>。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>问答骨架 + 选择判读</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>问答 + 选择</b>：问「存储程序原理 / 冯·诺依曼特点」；选择考指令与数据如何区分。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>精简版第1章判据题；复习课按本书口径定版（八点、层次1–5级）。</p></div>
@@ -2401,6 +2515,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>③ 层次结构：一层只看一层</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>从下往上1–5级：<b>微程序机器级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级</b>（本书图1.1口径），上层不用管下层细节。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：计算机层次结构五级图：由下往上微程序、一般机器、操作系统、汇编、高级语言"><svg viewBox="0 0 560 252" role="img" aria-label="计算机层次结构五级图：由下往上微程序、一般机器、操作系统、汇编、高级语言"><defs><marker id="figArrow2" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="130" y="18" width="300" height="38" rx="10"/><text class="f-t" x="280" y="44" text-anchor="middle">5 级 · 高级语言级</text><rect class="f-box" x="104" y="64" width="352" height="38" rx="10"/><text class="f-t" x="280" y="90" text-anchor="middle">4 级 · 汇编语言级</text><rect class="f-box" x="78" y="110" width="404" height="38" rx="10"/><text class="f-t" x="280" y="136" text-anchor="middle">3 级 · 操作系统级</text><rect class="f-box" x="52" y="156" width="456" height="38" rx="10"/><text class="f-t" x="280" y="182" text-anchor="middle">2 级 · 一般机器级</text><rect class="f-box f-acc" x="26" y="202" width="508" height="38" rx="10"/><text class="f-t" x="280" y="228" text-anchor="middle">1 级 · 微程序机器级</text><path class="f-arr" d="M540 238 L540 30" marker-end="url(#figArrow2)"/><text class="f-s" x="548" y="140" text-anchor="middle"></text></svg></button><figcaption><b>看图记：</b>本书口径<b>自下而上 1–5 级</b>：微程序 → 一般机器 → 操作系统 → 汇编 → 高级语言；上层只用下层提供的功能，不用管细节。第5章汇编层整章不考。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>选择排顺序、认透明</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>选择</b>：层次顺序、透明性、体系结构/组成/实现三概念区分。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>复习课定版：层次按本书图1.1的1–5级，不套别书分法。</p></div>
@@ -2538,6 +2654,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>① 原反补移：负数怎么写</h2></div>
           <div><span class="badge b-star">★ 必看</span><span class="badge b-teacher">老师复习课点名</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>正数四种码都一样；负数：<b>原码</b>符号位1+绝对值，<b>反码</b>逐位取反，<b>补码</b>反码+1，<b>移码</b>补码符号位取反。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：负数四种码转换链：以负45为例原码反码补码移码的8位表示"><svg viewBox="0 0 560 286" role="img" aria-label="负数四种码转换链：以负45为例原码反码补码移码的8位表示"><defs><marker id="figArrow3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-h" x="280" y="26" text-anchor="middle">x = −45（8 位）：一条链变四种码</text><text class="f-t" x="58" y="74" text-anchor="middle">原码</text><rect class="f-bit f-sign" x="104" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="120" y="71" text-anchor="middle">1</text><rect class="f-bit" x="140" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="156" y="71" text-anchor="middle">0</text><rect class="f-bit" x="176" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="192" y="71" text-anchor="middle">1</text><rect class="f-bit" x="212" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="228" y="71" text-anchor="middle">0</text><rect class="f-bit" x="248" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="264" y="71" text-anchor="middle">1</text><rect class="f-bit" x="284" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="300" y="71" text-anchor="middle">1</text><rect class="f-bit" x="320" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="336" y="71" text-anchor="middle">0</text><rect class="f-bit" x="356" y="44" width="32" height="38" rx="7"/><text class="f-mono" x="372" y="71" text-anchor="middle">1</text><path class="f-arr" d="M74 84 L74 96" marker-end="url(#figArrow3)"/><text class="f-t" x="58" y="128" text-anchor="middle">反码</text><rect class="f-bit f-sign" x="104" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="120" y="125" text-anchor="middle">1</text><rect class="f-bit" x="140" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="156" y="125" text-anchor="middle">1</text><rect class="f-bit" x="176" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="192" y="125" text-anchor="middle">0</text><rect class="f-bit" x="212" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="228" y="125" text-anchor="middle">1</text><rect class="f-bit" x="248" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="264" y="125" text-anchor="middle">0</text><rect class="f-bit" x="284" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="300" y="125" text-anchor="middle">0</text><rect class="f-bit" x="320" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="336" y="125" text-anchor="middle">1</text><rect class="f-bit" x="356" y="98" width="32" height="38" rx="7"/><text class="f-mono" x="372" y="125" text-anchor="middle">0</text><path class="f-arr" d="M74 138 L74 150" marker-end="url(#figArrow3)"/><text class="f-t" x="58" y="182" text-anchor="middle">补码</text><rect class="f-bit f-sign" x="104" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="120" y="179" text-anchor="middle">1</text><rect class="f-bit f-acc" x="140" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="156" y="179" text-anchor="middle">1</text><rect class="f-bit f-acc" x="176" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="192" y="179" text-anchor="middle">0</text><rect class="f-bit f-acc" x="212" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="228" y="179" text-anchor="middle">1</text><rect class="f-bit f-acc" x="248" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="264" y="179" text-anchor="middle">0</text><rect class="f-bit f-acc" x="284" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="300" y="179" text-anchor="middle">0</text><rect class="f-bit f-acc" x="320" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="336" y="179" text-anchor="middle">1</text><rect class="f-bit f-acc" x="356" y="152" width="32" height="38" rx="7"/><text class="f-mono" x="372" y="179" text-anchor="middle">1</text><path class="f-arr" d="M74 192 L74 204" marker-end="url(#figArrow3)"/><text class="f-t" x="58" y="236" text-anchor="middle">移码</text><rect class="f-bit f-sign" x="104" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="120" y="233" text-anchor="middle">0</text><rect class="f-bit" x="140" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="156" y="233" text-anchor="middle">1</text><rect class="f-bit" x="176" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="192" y="233" text-anchor="middle">0</text><rect class="f-bit" x="212" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="228" y="233" text-anchor="middle">1</text><rect class="f-bit" x="248" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="264" y="233" text-anchor="middle">0</text><rect class="f-bit" x="284" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="300" y="233" text-anchor="middle">0</text><rect class="f-bit" x="320" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="336" y="233" text-anchor="middle">1</text><rect class="f-bit" x="356" y="206" width="32" height="38" rx="7"/><text class="f-mono" x="372" y="233" text-anchor="middle">1</text><text class="f-lab" x="280" y="272" text-anchor="middle">符号位标色：补码 10000000 是 −128，不是 −0</text><text class="f-s" x="406" y="74" text-anchor="start">符号位 1 + 45</text><text class="f-s" x="406" y="128" text-anchor="start">数值位取反</text><text class="f-s" x="406" y="182" text-anchor="start">反码 +1 ★</text><text class="f-s" x="406" y="236" text-anchor="start">翻符号位</text></svg></button><figcaption><b>看图记：</b>负数按链走：<b>原 → 反（取反）→ 补（+1）→ 移（翻符号位）</b>；正数四码相同。补码零唯一，还多表示一个 <b>−128</b>。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>例2.1 范围 + 转换计算</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>选择 + 计算</b>：8位字长各码真值范围（例2.1）、真值↔机器数互转。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>教材例2.1；大题必练顺序里排第三（例6.1→例4.2→例2.1）。</p></div>
@@ -2688,6 +2806,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>④ 定点与浮点：小数点放哪</h2></div>
           <div><span class="badge b-var">变式</span><span class="badge b-ins">保险</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>定点小数点<b>位置固定</b>（纯小数/纯整数）；浮点 = <b>阶码（管大小）+ 尾数（管精度）</b>，像科学计数法。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：IEEE754单精度格式图：负13点5的符号阶码尾数三段拼接"><svg viewBox="0 0 560 238" role="img" aria-label="IEEE754单精度格式图：负13点5的符号阶码尾数三段拼接"><defs><marker id="figArrow4" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-h" x="280" y="30" text-anchor="middle">−13.5 = −1.1011 × 2³</text><rect class="f-box f-warm" x="18" y="52" width="74" height="58" rx="10"/><text class="f-mono" x="55" y="88" text-anchor="middle">1</text><text class="f-t" x="55" y="134" text-anchor="middle">符号</text><text class="f-s" x="55" y="158" text-anchor="middle">1 位</text><rect class="f-box f-acc" x="92" y="52" width="196" height="58" rx="10"/><text class="f-mono" x="190" y="88" text-anchor="middle">10000010</text><text class="f-t" x="190" y="134" text-anchor="middle">阶码</text><text class="f-s" x="190" y="158" text-anchor="middle">8 位 · 3+127</text><rect class="f-box" x="288" y="52" width="254" height="58" rx="10"/><text class="f-mono" x="415" y="88" text-anchor="middle">1011000…</text><text class="f-t" x="415" y="134" text-anchor="middle">尾数</text><text class="f-s" x="415" y="158" text-anchor="middle">23 位 · 隐藏 1</text><text class="f-h" x="280" y="196" text-anchor="middle">拼起来 = C1580000H</text><text class="f-lab" x="280" y="224" text-anchor="middle">阶码管范围，尾数管精度（段宽为示意）</text></svg></button><figcaption><b>看图记：</b>手算四步：写二进制 → 规格化 <b>1.xxxx×2<sup>e</sup></b> → 阶码 <b>e+127</b> → 拼三段；尾数只写小数点后，整数位 1 隐藏。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>表示认读 + 一道手算保险</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>选择 + 保险计算</b>：IEEE754 条件可略，但备一道表示手算；定点/浮点比较问答。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>复习课口径：IEEE754 条件可略（非不考）。</p></div>
@@ -2836,6 +2956,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>① 指令格式：外卖单的格子</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>一条指令 = <b>操作码</b>（做什么）+ <b>地址码</b>（对谁做）；地址码个数越少，指令越短但步骤越多。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：指令格式图：三地址二地址一地址零地址指令的格子构成"><svg viewBox="0 0 560 314" role="img" aria-label="指令格式图：三地址二地址一地址零地址指令的格子构成"><defs><marker id="figArrow5" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-t" x="56" y="44" text-anchor="middle">三地址</text><rect class="f-box f-acc" x="112" y="14" width="64" height="42" rx="9"/><text class="f-mono" x="144" y="43" text-anchor="middle">OP</text><rect class="f-box" x="182" y="14" width="72" height="42" rx="9"/><text class="f-mono" x="218" y="43" text-anchor="middle">A1</text><rect class="f-box" x="260" y="14" width="72" height="42" rx="9"/><text class="f-mono" x="296" y="43" text-anchor="middle">A2</text><rect class="f-box" x="338" y="14" width="72" height="42" rx="9"/><text class="f-mono" x="374" y="43" text-anchor="middle">A3</text><text class="f-s" x="112" y="76" text-anchor="start">结果、两操作数都写明</text><text class="f-t" x="56" y="112" text-anchor="middle">二地址</text><rect class="f-box f-acc" x="112" y="82" width="64" height="42" rx="9"/><text class="f-mono" x="144" y="111" text-anchor="middle">OP</text><rect class="f-box" x="182" y="82" width="72" height="42" rx="9"/><text class="f-mono" x="218" y="111" text-anchor="middle">A1</text><rect class="f-box" x="260" y="82" width="72" height="42" rx="9"/><text class="f-mono" x="296" y="111" text-anchor="middle">A2</text><text class="f-s" x="112" y="144" text-anchor="start">结果存回 A1，省一格</text><text class="f-t" x="56" y="180" text-anchor="middle">一地址</text><rect class="f-box f-acc" x="112" y="150" width="64" height="42" rx="9"/><text class="f-mono" x="144" y="179" text-anchor="middle">OP</text><rect class="f-box" x="182" y="150" width="72" height="42" rx="9"/><text class="f-mono" x="218" y="179" text-anchor="middle">A</text><text class="f-s" x="112" y="212" text-anchor="start">另一操作数隐含在累加器</text><text class="f-t" x="56" y="248" text-anchor="middle">零地址</text><rect class="f-box f-acc" x="112" y="218" width="64" height="42" rx="9"/><text class="f-mono" x="144" y="247" text-anchor="middle">OP</text><text class="f-s" x="112" y="280" text-anchor="start">操作数全在堆栈顶</text><text class="f-lab" x="280" y="300" text-anchor="middle">地址码越少，指令越短、步骤越多</text></svg></button><figcaption><b>看图记：</b>一条指令 = <b>操作码 OP（做什么）+ 地址码（对谁做）</b>；OP 有 n 位就有 <b>2<sup>n</sup></b> 种操作，别和地址范围混。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>选择认格式，不考具体指令</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>选择</b>：操作码/地址码作用、零/一/二/三地址指令、定长与变长。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>复习课明确不考任何具体指令，只认格式与寻址。</p></div>
@@ -2906,6 +3028,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>③ 分段与寄存器：地址怎么拼</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>8086 用<b>段基址×16 + 偏移地址</b>拼出20位物理地址，16位寄存器也能管1MB 空间。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：分段地址拼接图：段基址左移4位加偏移得到物理地址"><svg viewBox="0 0 560 236" role="img" aria-label="分段地址拼接图：段基址左移4位加偏移得到物理地址"><defs><marker id="figArrow6" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="18" y="30" width="150" height="62" rx="12"/><text class="f-mono" x="93" y="58" text-anchor="middle">CS = 1200H</text><text class="f-s" x="93" y="82" text-anchor="middle">段基址</text><path class="f-arr" d="M168 61 L216 61" marker-end="url(#figArrow6)"/><text class="f-lab" x="192" y="48" text-anchor="middle">×16</text><rect class="f-box" x="218" y="30" width="150" height="62" rx="12"/><text class="f-mono" x="293" y="58" text-anchor="middle">12000H</text><text class="f-s" x="293" y="82" text-anchor="middle">末尾添一个 0</text><text class="f-h" x="388" y="70" text-anchor="middle">+</text><rect class="f-box f-warm" x="408" y="30" width="134" height="62" rx="12"/><text class="f-mono" x="475" y="58" text-anchor="middle">IP = 3400H</text><text class="f-s" x="475" y="82" text-anchor="middle">偏移地址</text><path class="f-arr" d="M280 92 L280 128" marker-end="url(#figArrow6)"/><rect class="f-box f-acc" x="130" y="132" width="300" height="58" rx="12"/><text class="f-h" x="280" y="158" text-anchor="middle">物理地址 15400H</text><text class="f-s" x="280" y="182" text-anchor="middle">20 位 · 寻址 1MB</text><text class="f-lab" x="280" y="222" text-anchor="middle">16 位寄存器拼出 20 位地址；段最大 64KB</text></svg></button><figcaption><b>看图记：</b>段值先<b>×16（末尾添 0）</b>再加偏移，写出中间式；<b>CS:IP</b> 是下一条指令，SS:SP 是栈顶，DS 是数据段。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>物理地址计算 + 寄存器认读</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>计算 + 选择</b>：物理地址、段寄存器分工、通用寄存器认读。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>例4.2 同型计算；寄存器只认读不考指令用法。</p></div>
@@ -3011,6 +3135,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>① 层次与分类：仓库分三层</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span><b>Cache—主存</b>解决速度，<b>主存—辅存</b>解决容量；RAM 断电丢、ROM 断电不丢。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：存储层次图：寄存器Cache主存辅存的速度容量关系"><svg viewBox="0 0 560 256" role="img" aria-label="存储层次图：寄存器Cache主存辅存的速度容量关系"><defs><marker id="figArrow7" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-dash" x="160" y="16" width="240" height="42" rx="10"/><text class="f-t" x="280" y="45" text-anchor="middle">寄存器（不算存储层次）</text><rect class="f-box f-acc" x="115" y="68" width="330" height="42" rx="10"/><text class="f-t" x="280" y="97" text-anchor="middle">Cache · SRAM 快而贵</text><rect class="f-box" x="65" y="120" width="430" height="42" rx="10"/><text class="f-t" x="280" y="149" text-anchor="middle">主存 · DRAM 需刷新</text><rect class="f-box f-warm" x="20" y="172" width="520" height="42" rx="10"/><text class="f-t" x="280" y="201" text-anchor="middle">辅存 · 大而慢</text><text class="f-lab" x="280" y="242" text-anchor="middle">越往上越快越小越贵，越往下越大越慢越便宜</text></svg></button><figcaption><b>看图记：</b><b>Cache—主存补速度，主存—辅存扩容量</b>；RAM 断电丢（易失），ROM 断电不丢（非易失）；SRAM 不刷新，DRAM 电容存储需刷新。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>选择判读为主</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>选择</b>：层次作用、RAM/ROM 易失性、SRAM/DRAM 区别与刷新。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>精简版第6章判据题；ROM 非易失为定版（老师口误句不背）。</p></div>
@@ -3061,6 +3187,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>② 芯片扩展：拼宽还是拼深 ★大题</h2></div>
           <div><span class="badge b-star">★ 必做</span><span class="badge b-teacher">老师复习课点名</span></div>
           <div class="oneline"><span class="ol-k">一句话</span><b>位扩展</b>拼数据宽度（地址线共用），<b>字扩展</b>拼容量深度（高位地址做片选），两个一起就是字位同时扩展——必考。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：芯片扩展连接图：1K乘4芯片组成2K乘8存储器的分组与片选"><svg viewBox="0 0 560 314" role="img" aria-label="芯片扩展连接图：1K乘4芯片组成2K乘8存储器的分组与片选"><defs><marker id="figArrow8" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-warm" x="18" y="14" width="150" height="44" rx="10"/><text class="f-t" x="93" y="34" text-anchor="middle">A10 组选</text><text class="f-s" x="93" y="52" text-anchor="middle">高位做片选</text><rect class="f-box f-acc" x="176" y="14" width="366" height="44" rx="10"/><text class="f-t" x="359" y="34" text-anchor="middle">A9 – A0 片内共用（10 根）</text><text class="f-s" x="359" y="52" text-anchor="middle">1K = 2¹⁰，两组共用</text><rect class="f-frame" x="18" y="84" width="250" height="158" rx="14"/><text class="f-h" x="143" y="112" text-anchor="middle">第 1 组 1K×8</text><text class="f-s" x="143" y="136" text-anchor="middle">A10=0 · 000H–3FFH</text><rect class="f-box" x="32" y="148" width="108" height="62" rx="10"/><text class="f-mono" x="86" y="176" text-anchor="middle">1K×4</text><text class="f-s" x="86" y="198" text-anchor="middle">D3–D0</text><rect class="f-box" x="150" y="148" width="108" height="62" rx="10"/><text class="f-mono" x="204" y="176" text-anchor="middle">1K×4</text><text class="f-s" x="204" y="198" text-anchor="middle">D7–D4</text><text class="f-lab" x="143" y="232" text-anchor="middle">CS# = A10</text><rect class="f-frame" x="292" y="84" width="250" height="158" rx="14"/><text class="f-h" x="417" y="112" text-anchor="middle">第 2 组 1K×8</text><text class="f-s" x="417" y="136" text-anchor="middle">A10=1 · 400H–7FFH</text><rect class="f-box" x="306" y="148" width="108" height="62" rx="10"/><text class="f-mono" x="360" y="176" text-anchor="middle">1K×4</text><text class="f-s" x="360" y="198" text-anchor="middle">D3–D0</text><rect class="f-box" x="424" y="148" width="108" height="62" rx="10"/><text class="f-mono" x="478" y="176" text-anchor="middle">1K×4</text><text class="f-s" x="478" y="198" text-anchor="middle">D7–D4</text><text class="f-lab" x="417" y="232" text-anchor="middle">CS# = ¬A10</text><path class="f-arr" d="M93 58 L93 78" marker-end="url(#figArrow8)"/><path class="f-arr" d="M467 58 L467 78" marker-end="url(#figArrow8)"/><text class="f-lab" x="280" y="272" text-anchor="middle">同组 2 片位扩展拼宽，同时选中；两组字扩展拼深，轮流选中</text><text class="f-h" x="280" y="298" text-anchor="middle">芯片数 = (2K×8) ÷ (1K×4) = 4 片</text></svg></button><figcaption><b>看图记：</b>往年题14读图：先看<b>数据线拼宽</b>（同组两片各管 4 位），再看<b>A10 分组</b>，最后按 A10 取值写范围 <b>000H–3FFH / 400H–7FFH</b>。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>往年题14 原型</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>连接大题</b>：算芯片数、画连接、写地址线分工与每组范围。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>往年题14：1K×4 组成 2K×8（前面几届都考）；课后题1/3/5/7/8/9 必做。</p></div>
@@ -3113,6 +3241,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>③ 连接大题：例6.1 框架 ★大题</h2></div>
           <div><span class="badge b-star">★ 必做</span><span class="badge b-write">要写</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>连接题固定四件套：<b>地址线分工、数据线连接、片选逻辑式、每组地址范围</b>，缺一件扣一件的分。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：地址范围求法图：片选位固定片内位全0得首地址全1得末地址"><svg viewBox="0 0 560 266" role="img" aria-label="地址范围求法图：片选位固定片内位全0得首地址全1得末地址"><defs><marker id="figArrow9" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-h" x="280" y="26" text-anchor="middle">片选高位固定 010，片内 A12–A0 先全 0 后全 1</text><rect class="f-bit f-warm" x="34" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="48" y="70" text-anchor="middle">0</text><rect class="f-bit f-warm" x="65" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="79" y="70" text-anchor="middle">1</text><rect class="f-bit f-warm" x="96" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="110" y="70" text-anchor="middle">0</text><rect class="f-bit" x="127" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="141" y="70" text-anchor="middle">x</text><rect class="f-bit" x="158" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="172" y="70" text-anchor="middle">x</text><rect class="f-bit" x="189" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="203" y="70" text-anchor="middle">x</text><rect class="f-bit" x="220" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="234" y="70" text-anchor="middle">x</text><rect class="f-bit" x="251" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="265" y="70" text-anchor="middle">x</text><rect class="f-bit" x="282" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="296" y="70" text-anchor="middle">x</text><rect class="f-bit" x="313" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="327" y="70" text-anchor="middle">x</text><rect class="f-bit" x="344" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="358" y="70" text-anchor="middle">x</text><rect class="f-bit" x="375" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="389" y="70" text-anchor="middle">x</text><rect class="f-bit" x="406" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="420" y="70" text-anchor="middle">x</text><rect class="f-bit" x="437" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="451" y="70" text-anchor="middle">x</text><rect class="f-bit" x="468" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="482" y="70" text-anchor="middle">x</text><rect class="f-bit" x="499" y="44" width="28" height="38" rx="6"/><text class="f-mono" x="513" y="70" text-anchor="middle">x</text><text class="f-s" x="80" y="104" text-anchor="middle">A15 A14 A13 片选</text><text class="f-s" x="350" y="104" text-anchor="middle">A12 – A0 片内（13 根，8K）</text><rect class="f-box f-acc" x="60" y="124" width="440" height="46" rx="10"/><text class="f-mono" x="280" y="153" text-anchor="middle">首地址 010 + 13 个 0 = 4000H</text><rect class="f-box" x="60" y="180" width="440" height="46" rx="10"/><text class="f-mono" x="280" y="209" text-anchor="middle">末地址 010 + 13 个 1 = 5FFFH</text><text class="f-lab" x="280" y="252" text-anchor="middle">G# = MREQ# OR A15：访存且 A15=0 才使能</text></svg></button><figcaption><b>看图记：</b>写范围固定动作：<b>高位抄下来，片内先全 0 得首地址、全 1 得末地址</b>；MREQ# 低电平有效，=1 不访存。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>第6章 CPU 连接大题</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>大题</b>：给地址范围与芯片，写连接方案与片选信号表达式。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>课件例6.1 连接例（两组 2000H–3FFFH / 4000H–5FFFH）；不是教材260页 Cache 例。</p></div>
@@ -3314,6 +3444,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>① 接口与端口：收货窗口和格子</h2></div>
           <div><span class="badge b-star">★ 必看</span><span class="badge b-write">要写</span></div>
           <div class="oneline"><span class="ol-k">一句话</span><b>I/O 接口</b>是 CPU 与外设之间的桥梁电路；<b>I/O 端口</b>是接口里能被 CPU 直接访问的寄存器。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：IO接口与端口示意图：CPU经系统总线连接口内三类端口再连外设"><svg viewBox="0 0 560 254" role="img" aria-label="IO接口与端口示意图：CPU经系统总线连接口内三类端口再连外设"><defs><marker id="figArrow10" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="14" y="74" width="104" height="96" rx="12"/><text class="f-h" x="66" y="116" text-anchor="middle">CPU</text><text class="f-s" x="66" y="142" text-anchor="middle">主机</text><rect class="f-box" x="140" y="40" width="64" height="164" rx="12"/><text class="f-t" x="172" y="116" text-anchor="middle">系统</text><text class="f-t" x="172" y="140" text-anchor="middle">总线</text><rect class="f-frame" x="226" y="30" width="196" height="184" rx="14"/><text class="f-h" x="324" y="58" text-anchor="middle">I/O 接口（桥梁）</text><rect class="f-box" x="244" y="72" width="160" height="38" rx="9"/><text class="f-t" x="324" y="90" text-anchor="middle">数据端口</text><text class="f-s" x="324" y="106" text-anchor="middle">传数据</text><rect class="f-box" x="244" y="118" width="160" height="38" rx="9"/><text class="f-t" x="324" y="136" text-anchor="middle">状态端口</text><text class="f-s" x="324" y="152" text-anchor="middle">就绪没</text><rect class="f-box" x="244" y="164" width="160" height="38" rx="9"/><text class="f-t" x="324" y="182" text-anchor="middle">控制端口</text><text class="f-s" x="324" y="198" text-anchor="middle">发命令</text><rect class="f-box f-warm" x="446" y="74" width="100" height="96" rx="12"/><text class="f-h" x="496" y="110" text-anchor="middle">外设</text><text class="f-s" x="496" y="136" text-anchor="middle">键盘·打印机</text><path class="f-arr" d="M118 110 L136 110" marker-end="url(#figArrow10)"/><path class="f-arr" d="M204 110 L222 110" marker-end="url(#figArrow10)"/><path class="f-arr" d="M422 110 L442 110" marker-end="url(#figArrow10)"/><text class="f-lab" x="280" y="240" text-anchor="middle">端口是接口里的寄存器，不是物理插口</text></svg></button><figcaption><b>看图记：</b><b>接口</b>是桥梁电路（缓冲、转换、状态/控制、译码），<b>端口</b>是接口里 CPU 能直接访问的寄存器，分数据 / 状态 / 控制三类。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>名词池两词 + 编址选择</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>名词解释 + 选择</b>：接口/端口范文；统一编址与独立编址区别。</p></div>
             <div class="exam-row"><span class="exam-k">原题出处</span><p>复习课名词池：I/O 接口、I/O 端口。</p></div>
@@ -3516,6 +3648,8 @@ button:active{transform:scale(.98)}
           <div class="sec-head"><h2>⑤ 四种传送方式对比</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>从 CPU 全程盯着到完全放手：<b>程序查询 → 程序中断 → DMA → 通道</b>，CPU 越来越省力。</div>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：四种传送方式对比图：查询中断DMA通道的CPU参与程度递减"><svg viewBox="0 0 560 252" role="img" aria-label="四种传送方式对比图：查询中断DMA通道的CPU参与程度递减"><defs><marker id="figArrow11" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-lab" x="280" y="22" text-anchor="middle">CPU 参与程度（条长为示意）</text><text class="f-t" x="86" y="60" text-anchor="end">程序查询</text><rect class="f-bar f-b1" x="98" y="34" width="470" height="36" rx="9"/><text class="f-bar-t" x="558" y="59" text-anchor="end">CPU 反复查、全程等</text><text class="f-t" x="86" y="112" text-anchor="end">程序中断</text><rect class="f-bar f-b2" x="98" y="86" width="320" height="36" rx="9"/><text class="f-bar-t" x="408" y="111" text-anchor="end">就绪才打断，逐字搬</text><text class="f-t" x="86" y="164" text-anchor="end">DMA</text><rect class="f-bar f-b3" x="98" y="138" width="150" height="36" rx="9"/><text class="f-s" x="548" y="164" text-anchor="end">成块直达，只管首尾</text><text class="f-t" x="86" y="216" text-anchor="end">通道</text><rect class="f-bar f-b4" x="98" y="190" width="70" height="36" rx="9"/><text class="f-s" x="548" y="216" text-anchor="end">只发命令，最省力</text></svg></button><figcaption><b>看图记：</b>一条线记四种：<b>查询 → 中断 → DMA → 通道</b>，CPU 越来越省力；查询效率最低（反复查、原地等），高速成块用 DMA。<span class="fig-hint">点图放大</span></figcaption></figure>
+
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>方式</th><th>谁主动</th><th>CPU 参与</th><th>适用</th></tr>
             <tr><td>程序查询</td><td>CPU 反复查状态</td><td>全程等待，效率最低</td><td>简单慢速</td></tr>
@@ -5617,5 +5751,63 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
         btn.addEventListener("click", launch);
       })();
     </script>
-  </body>
+  <script>
+(function(){
+  /* v32 独立优化：点图放大 / 回顶部 / 字号三档 / 只刷题折叠 / 打印自动展开 */
+  var light=document.createElement("div");
+  light.className="fig-light"; light.hidden=true;
+  light.setAttribute("role","dialog"); light.setAttribute("aria-modal","true"); light.setAttribute("aria-label","放大看图");
+  light.innerHTML='<div class="fig-light-card"><button type="button" class="fig-light-close">✕ 关闭</button><div class="fig-light-body"></div><div class="fig-light-cap"></div></div>';
+  document.body.appendChild(light);
+  var lastFocus=null;
+  function closeLight(){ light.hidden=true; document.body.style.overflow=""; document.body.classList.remove("fig-open");
+    if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  light.addEventListener("click",function(e){ if(e.target===light||e.target.closest(".fig-light-close")) closeLight(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!light.hidden) closeLight(); });
+  document.querySelectorAll(".fig-zoom").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var fig=btn.closest(".fig"), svg=btn.querySelector("svg"), cap=fig?fig.querySelector("figcaption"):null;
+      light.querySelector(".fig-light-body").innerHTML=svg?svg.outerHTML:"";
+      light.querySelector(".fig-light-cap").innerHTML=cap?cap.innerHTML.replace(/<span class="fig-hint">[\s\S]*?<\/span>/,""):"";
+      lastFocus=btn; light.hidden=false; document.body.style.overflow="hidden"; document.body.classList.add("fig-open");
+      light.querySelector(".fig-light-close").focus();
+    });
+  });
+
+  var tools=document.createElement("div");
+  tools.className="v32-tools"; tools.setAttribute("aria-label","阅读工具");
+  tools.innerHTML='<button type="button" id="v32Top">↑ 顶部</button>'+
+    '<button type="button" id="v32Font" aria-label="切换字号">字号</button>'+
+    '<button type="button" id="v32Drill">只刷题</button>';
+  document.body.appendChild(tools);
+  var ticking=false;
+  function onScroll(){ if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false;
+      var home=document.getElementById("homeWrap");
+      var inChapter=!(home&&!home.hidden);
+      tools.classList.toggle("show", window.scrollY>650 && inChapter);
+    }); }
+  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  tools.querySelector("#v32Top").addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
+  var scales=[1,1.13,1.26], si=0, fontBtn=tools.querySelector("#v32Font");
+  fontBtn.addEventListener("click",function(){ si=(si+1)%scales.length;
+    document.documentElement.style.setProperty("--read-scale",scales[si]);
+    fontBtn.textContent=si===0?"字号":"字号 "+["","大","特大"][si];
+    fontBtn.classList.toggle("on",si>0); });
+  var drill=false, drillBtn=tools.querySelector("#v32Drill");
+  drillBtn.addEventListener("click",function(){ drill=!drill;
+    document.querySelectorAll("details.deep,details.bank-fold,details.more").forEach(function(d){ d.open=!drill; });
+    drillBtn.textContent=drill?"展开深讲":"只刷题";
+    drillBtn.classList.toggle("on",drill); });
+
+  var printState=null;
+  window.addEventListener("beforeprint",function(){
+    printState=Array.prototype.map.call(document.querySelectorAll("details"),function(d){return d.open;});
+    document.querySelectorAll("details").forEach(function(d){ d.open=true; }); });
+  window.addEventListener("afterprint",function(){ if(!printState) return;
+    document.querySelectorAll("details").forEach(function(d,i){ d.open=!!printState[i]; }); printState=null; });
+})();
+</script>
+</body>
 </html>
