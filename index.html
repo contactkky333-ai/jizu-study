@@ -1815,7 +1815,7 @@ button:active{transform:scale(.98)}
       }
     </style>
 <style id="v32-figs">
-/* v32：自绘 SVG 配图 + 手机端认真优化 + 独立优化（点图放大/字号/只刷题/回顶部/打印展开） */
+/* v32：自绘 SVG 配图 + 手机端认真优化 + 独立优化（点图放大/字号/回顶部/打印展开） */
 :root{--fig-warm:#b97a0c;--fig-warm-bg:#fdf3df;--fig-green:#177245;--read-scale:1}
 @media (prefers-color-scheme:dark){:root{--fig-warm:#f2b544;--fig-warm-bg:#2c2413;--fig-green:#7ee2a8}}
 .fig{margin:18px 0 6px}
@@ -1857,7 +1857,7 @@ button:active{transform:scale(.98)}
   color:var(--ink);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:15px;
   cursor:pointer;min-height:46px;z-index:2}
 
-/* 悬浮工具：回顶部 / 字号 / 只刷题（拇指区，避开底部栏） */
+/* 悬浮工具：回顶部 / 字号（拇指区，避开底部栏） */
 .v32-tools{position:fixed;right:14px;z-index:9000;display:none;gap:2px;padding:4px;
   background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:999px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -5841,7 +5841,7 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
     </script>
   <script>
 (function(){
-  /* v32 独立优化：点图放大 / 回顶部 / 字号三档 / 只刷题折叠 / 打印自动展开 */
+  /* v32 独立优化：点图放大 / 回顶部 / 字号三档 / 打印自动展开 */
   var light=document.createElement("div");
   light.className="fig-light"; light.hidden=true;
   light.setAttribute("role","dialog"); light.setAttribute("aria-modal","true"); light.setAttribute("aria-label","放大看图");
@@ -5865,8 +5865,7 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
   var tools=document.createElement("div");
   tools.className="v32-tools"; tools.setAttribute("aria-label","阅读工具");
   tools.innerHTML='<button type="button" id="v32Top">↑ 顶部</button>'+
-    '<button type="button" id="v32Font" aria-label="切换字号">字号</button>'+
-    '<button type="button" id="v32Drill">只刷题</button>';
+    '<button type="button" id="v32Font" aria-label="切换字号">字号</button>';
   document.body.appendChild(tools);
   var ticking=false;
   function onScroll(){ if(ticking) return; ticking=true;
@@ -5883,11 +5882,6 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
     document.documentElement.style.setProperty("--read-scale",scales[si]);
     fontBtn.textContent=si===0?"字号":"字号 "+["","大","特大"][si];
     fontBtn.classList.toggle("on",si>0); });
-  var drill=false, drillBtn=tools.querySelector("#v32Drill");
-  drillBtn.addEventListener("click",function(){ drill=!drill;
-    document.querySelectorAll("details.deep,details.bank-fold,details.more").forEach(function(d){ d.open=!drill; });
-    drillBtn.textContent=drill?"展开深讲":"只刷题";
-    drillBtn.classList.toggle("on",drill); });
 
   var printState=null;
   window.addEventListener("beforeprint",function(){
