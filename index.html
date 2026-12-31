@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>算式工作区</title>
+    <title>计组复习</title>
     <style>
       button, input { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -1472,6 +1472,36 @@ button:active{transform:scale(.98)}
       .anim-judge b{color:var(--accent)}
       .scene-st small.state{color:var(--accent);font-weight:700}
     </style>
+
+    <style id="v28-sheet-mobile-anim">
+      /* v28：手机动画可见性 + 第3章名词讲解底部弹层 */
+      .beat-token text{font-size:15.5px}
+      .sheet-backdrop{position:fixed;inset:0;background:rgba(9,9,11,.48);z-index:90}
+      .sheet-backdrop[hidden],.part-sheet[hidden]{display:none}
+      .part-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;max-width:760px;margin:0 auto;
+        max-height:min(80dvh,720px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+        background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;
+        border-radius:20px 20px 0 0;box-shadow:0 -14px 44px rgba(9,9,11,.28);
+        padding:10px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .sheet-grip{width:44px;height:5px;border-radius:999px;background:var(--line);margin:2px auto 10px}
+      .sheet-close{position:sticky;top:0;float:right;border:1.5px solid var(--line);background:var(--panel);
+        color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14.5px;font-weight:700;
+        cursor:pointer;min-height:44px;z-index:1}
+      .part-sheet .part-detail{margin-top:0;background:transparent;padding:2px 2px 6px;font-size:15.5px}
+      @media (prefers-reduced-motion:no-preference){
+        .part-sheet{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
+        @keyframes sheetUp{from{transform:translateY(36px);opacity:.4}}
+      }
+      @media (max-width:560px){
+        .beat-bar{display:flex;flex-direction:column}
+        .beat-ctrl{order:-1;margin:2px 0 10px}
+        .scene{display:flex;flex-direction:column}
+        .scene-head{order:0}.scene-stage{order:1}
+        .scene .beat-ctrl{order:2;margin:10px 0 2px}
+        .scene-cap{order:3}.scene .anim-judge{order:4}.scene .anim-prog{order:5}
+        .part-sheet{padding-left:16px;padding-right:16px}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -1598,16 +1628,7 @@ button:active{transform:scale(.98)}
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>先认人：<mark class="kw">寄存器组</mark>暂存（货架格子）、<mark class="kw">ALU</mark> 算（加工台）、<mark class="kw">控制器</mark>指挥（店长）、<mark class="kw">内部总线</mark>传送（传送带）——这就是 CPU 的四部分。</div>
           <p class="goal">学完你能：<b>说出 CPU 四部分（暂存、算、指挥、传送）</b>，并分清 <mark class="kw">PC / IR</mark>、<mark class="kw">MAR / MDR</mark>。粗分 CPU＝运算器＋控制器，细分为四部分，问答按四部分写全，两种分法不矛盾（寄存器组＋ALU 归入运算器）。</p>
-          <div class="exam-box" aria-label="考试怎么考">
-          <div class="exam-head"><b>★ 考试怎么考</b><span>这一步先看清考法，再点图认人</span></div>
-          <div class="exam-rows">
-          <div class="exam-row"><span class="exam-k">题型</span><p><b>问答为主 + 选择</b>。问答直接问「典型 CPU 包括哪几部分？用四个动词概括」；选择考三态门、系统总线三组，MAR / MDR、PC / IR 成对辨认。</p></div>
-          <div class="exam-row"><span class="exam-k">原题出处</span><p>作业第3章<b>第1题</b>（CPU 四部分）、<b>第3题</b>（PC / IR）；小测原题：三态门、系统总线三组。对应本步练习<b>必做 11–14</b>，MAR / MDR 在变式组。</p></div>
-          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>选择题先圈<b>动词</b>再对部件：<mark class="kw">暂存</mark>→寄存器组、<mark class="kw">算</mark>→ALU、<mark class="kw">指挥 / 产生微命令</mark>→控制器、<mark class="kw">传送</mark>→内部总线；看到<mark class="kw">高阻态 / 避免冲突</mark>→三态门；<mark class="kw">地址 / 数据 / 控制</mark>三组→系统总线；<mark class="kw">下一条</mark>→PC、<mark class="kw">当前条</mark>→IR、存<mark class="kw">地址</mark>→MAR、存<mark class="kw">数据</mark>→MDR。</p></div>
-          <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>问答按「<b>存、算、指、传</b>」分四行写：每行「部件名 + 动词 + 一句作用」，最后补一句三态门防冲突，四部分的分就拿满。类比词（货架、店长、传送带）只帮记，<b>卷面写正名和定义</b>。</p></div>
-          <div class="exam-row trap"><span class="exam-k">易错点</span><p>粗分「运算器 + 控制器」和细分为四部分<b>不矛盾</b>，问四部分就写四部分；<mark class="kw">内部总线 ≠ 系统总线</mark>；三态门管「上不上总线」、译码器管「选谁」，别选反；PC / IR、MAR / MDR 写反即错。</p></div>
-          </div></div>
-          <p><b>先看动画走完一单，再点任意一块</b>看它像什么、干什么、考试怎么考。图里是小店，考试写的是正名——类比只帮记，答题写定义。</p>
+          <p><b>先看动画走完一单，再点任意一块名词</b>看它像什么、干什么、考试怎么考——讲解从底部弹出，不用上下滑。图里是小店，考试写的是正名——类比只帮记，答题写定义。</p>
           <div class="svg-wrap">
           <svg viewBox="0 0 540 440" role="img" aria-label="CPU组件类比图：CPU小楼内有PC、IR、MAR、MDR、内部总线、寄存器组、ALU、控制器，楼外是主存和控制存储器">
             <rect class="svg-frame" x="8" y="28" width="368" height="392" rx="18"></rect>
@@ -1628,7 +1649,7 @@ button:active{transform:scale(.98)}
             <g class="svg-node" data-part="cs"><rect x="396" y="316" width="132" height="84" rx="12"></rect><text class="nm" x="462" y="350" style="font-family:var(--sans);font-size:16px">控制存储器</text><text class="sb" x="462" y="374">菜谱柜 · 存微程序</text></g>
             <defs><marker id="beatArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"></path></marker></defs>
             <path class="beat-path" id="beatPath" d="" marker-end="url(#beatArrow)"></path>
-            <g class="beat-token" id="beatToken"><g class="tok-inner"><circle r="14"></circle><text id="beatTokenText">单</text></g></g>
+            <g class="beat-token" id="beatToken"><g class="tok-inner"><circle r="17"></circle><text id="beatTokenText">单</text></g></g>
           </svg>
           <div class="beat-bar">
             <div class="beat-cap" id="beatCap" aria-live="polite"><b>每拍一个考点，拍名就是考场要认的词。</b>点播放：取指 FT → 译码 → 执行 ET → 暂存，最后一拍判一题。</div>
@@ -1644,7 +1665,21 @@ button:active{transform:scale(.98)}
             </div>
           </div>
           </div>
-          <div class="part-detail" id="partDetail" aria-live="polite"></div>
+          <div class="exam-box" aria-label="考试怎么考">
+          <div class="exam-head"><b>★ 考试怎么考</b><span>这一步先看清考法，再点图认人</span></div>
+          <div class="exam-rows">
+          <div class="exam-row"><span class="exam-k">题型</span><p><b>问答为主 + 选择</b>。问答直接问「典型 CPU 包括哪几部分？用四个动词概括」；选择考三态门、系统总线三组，MAR / MDR、PC / IR 成对辨认。</p></div>
+          <div class="exam-row"><span class="exam-k">原题出处</span><p>作业第3章<b>第1题</b>（CPU 四部分）、<b>第3题</b>（PC / IR）；小测原题：三态门、系统总线三组。对应本步练习<b>必做 11–14</b>，MAR / MDR 在变式组。</p></div>
+          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>选择题先圈<b>动词</b>再对部件：<mark class="kw">暂存</mark>→寄存器组、<mark class="kw">算</mark>→ALU、<mark class="kw">指挥 / 产生微命令</mark>→控制器、<mark class="kw">传送</mark>→内部总线；看到<mark class="kw">高阻态 / 避免冲突</mark>→三态门；<mark class="kw">地址 / 数据 / 控制</mark>三组→系统总线；<mark class="kw">下一条</mark>→PC、<mark class="kw">当前条</mark>→IR、存<mark class="kw">地址</mark>→MAR、存<mark class="kw">数据</mark>→MDR。</p></div>
+          <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>问答按「<b>存、算、指、传</b>」分四行写：每行「部件名 + 动词 + 一句作用」，最后补一句三态门防冲突，四部分的分就拿满。类比词（货架、店长、传送带）只帮记，<b>卷面写正名和定义</b>。</p></div>
+          <div class="exam-row trap"><span class="exam-k">易错点</span><p>粗分「运算器 + 控制器」和细分为四部分<b>不矛盾</b>，问四部分就写四部分；<mark class="kw">内部总线 ≠ 系统总线</mark>；三态门管「上不上总线」、译码器管「选谁」，别选反；PC / IR、MAR / MDR 写反即错。</p></div>
+          </div></div>
+<div class="sheet-backdrop" id="partSheetBackdrop" hidden></div>
+          <div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="部件讲解" hidden>
+            <div class="sheet-grip" aria-hidden="true"></div>
+            <button class="sheet-close" id="partSheetClose" type="button" aria-label="关闭讲解">✕ 关闭</button>
+            <div class="part-detail" id="partDetail"></div>
+          </div>
           <p class="mnemonic"><b>口诀：存、算、指、传。</b>问答题「CPU 四部分」就按这四个字展开写。</p>
           <div class="must"><b><mark class="kw">三态门</mark>这句记住：</b>寄存器输出端接三态门，控制何时把信息送上总线；不送时呈<mark class="kw">高阻态</mark>（相当于断开、不输出），避免两个寄存器同时输出造成总线冲突。所以<b>每拍只开一个三态门</b>。三态门管「上不上总线」，译码器管「选谁」，别混。</div>
           <details class="deep" open><summary>深讲：为什么 · 走个例子 · 易混对照</summary><h4>为什么 / 怎么来的</h4><p>为什么 CPU 要拆成四部分？因为做一单外卖需要四种角色缺一不可：货架格子暂存（寄存器组）、加工台干活（ALU）、店长发号令（控制器）、传送带搬运（内部总线）。粗分说「运算器+控制器」，细分为四部分并不矛盾：寄存器组+ALU 归运算器。单总线一拍只能传一个数据，所以每个寄存器输出端要接三态门，轮到谁谁才上总线，避免撞车。</p><h4>走个例子</h4><p>走一遍取指：PC 把地址送上总线进 MAR（三态门只开 PC 的），主存把指令送回 MDR，再进 IR。每一拍总线上只有一个发送者，这就是三态门存在的理由：不送时呈高阻态，相当于从总线上断开。</p><h4>易混对照</h4><div class="vs"><div class="vs-row"><div class="vs-cell"><b>PC</b>：下一条指令的地址（书签）</div><div class="vs-cell"><b>IR</b>：当前正在执行的指令（手里的外卖单）</div></div><div class="vs-row"><div class="vs-cell"><b>MAR</b>：存要访问的地址</div><div class="vs-cell"><b>MDR</b>：存读出/要写入的数据</div></div></div><p class="selfcheck">自查：三态门和译码器谁管「上不上总线」、谁管「选谁」？（答：三态门管上不上，译码器管选谁。）</p></details><div class="practice" id="practice-parts" data-title="学完马上做 · 组件认人"></div>
@@ -4011,7 +4046,31 @@ button:active{transform:scale(.98)}
       function badgeHTML(list) {
         return list.map(function (b) { return '<span class="badge ' + b[0] + '">' + b[1] + "</span>"; }).join("");
       }
-      function showPart(p) {
+      var sheetOpen = false, lastPartNode = null;
+      function closePartSheet() {
+        if (!sheetOpen) return;
+        sheetOpen = false;
+        $("partSheet").hidden = true;
+        $("partSheetBackdrop").hidden = true;
+        document.documentElement.style.overflow = "";
+        if (lastPartNode && lastPartNode.focus) lastPartNode.focus();
+      }
+      function openPartSheet() {
+        sheetOpen = true;
+        $("partSheet").hidden = false;
+        $("partSheetBackdrop").hidden = false;
+        $("partSheet").scrollTop = 0;
+        document.documentElement.style.overflow = "hidden";
+        var pb = $("beatPlay");
+        if (pb && pb.textContent.indexOf("暂停") >= 0) pb.click();
+        $("partSheetClose").focus();
+      }
+      $("partSheetClose").addEventListener("click", closePartSheet);
+      $("partSheetBackdrop").addEventListener("click", closePartSheet);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closePartSheet();
+      });
+      function showPart(p, open) {
         $("partDetail").innerHTML =
           "<div><b>" + p.name + "——" + p.verb.split(" · ")[0] + "。</b>" + p.text + "</div>" +
           '<div class="pd-row"><span class="pd-k">像什么：</span>' + p.analogy + "</div>" +
@@ -4022,15 +4081,23 @@ button:active{transform:scale(.98)}
         document.querySelectorAll(".svg-node").forEach(function (g) {
           g.classList.toggle("on", g.dataset.part === p.id);
         });
-
+        if (open) openPartSheet();
       }
       document.querySelectorAll(".svg-node").forEach(function (g) {
-        g.addEventListener("click", function () {
+        var p0 = PARTS.filter(function (x) { return x.id === g.dataset.part; })[0];
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        if (p0) g.setAttribute("aria-label", p0.name + "，点开讲解");
+        function openIt() {
           var p = PARTS.filter(function (x) { return x.id === g.dataset.part; })[0];
-          if (p) showPart(p);
+          if (p) { lastPartNode = g; showPart(p, true); }
+        }
+        g.addEventListener("click", openIt);
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); }
         });
       });
-      showPart(PARTS[0]);
+      showPart(PARTS[0], false);
 
       /* 小楼流程动画：外卖单进楼 → 店长看 → 加工台做 → 货架放，一拍一条。
          路线走盒子之间的走廊（不压标签），圆角拐弯，落点在目标盒顶边；
@@ -4063,7 +4130,7 @@ button:active{transform:scale(.98)}
             progEl = $("beatProg"), wrap = pathEl.closest(".svg-wrap"),
             chips = Array.prototype.slice.call(document.querySelectorAll(".beat-chip")),
             reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-            cur = -1, playing = false, raf = 0, timer = 0, touched = false;
+            cur = -1, playing = false, raf = 0, timer = 0, touched = false, finished = false;
 
         function place(x, y) { token.setAttribute("transform", "translate(" + x + "," + y + ")"); }
         /* 折线 → 圆角路径，拐弯不硬折 */
@@ -4140,11 +4207,12 @@ button:active{transform:scale(.98)}
           playBtn.textContent = on ? "⏸ 暂停" : (cur >= 0 && cur < BEATS.length - 1 ? "▶ 继续播放" : "▶ 播放一遍");
         }
         function playFrom(i) {
+          if (i === 0) finished = false;
           setPlaying(true);
           runBeat(i, function () {
             if (!playing) return;
             if (i < BEATS.length - 1) playFrom(i + 1);
-            else { setPlaying(false); playBtn.textContent = "↻ 再看一遍"; }
+            else { finished = true; setPlaying(false); playBtn.textContent = "↻ 再看一遍"; }
           });
         }
         playBtn.addEventListener("click", function () {
@@ -4171,9 +4239,11 @@ button:active{transform:scale(.98)}
           if (!reduce) {
             var io = new IntersectionObserver(function (entries) {
               entries.forEach(function (e) {
-                if (e.isIntersecting && !touched && cur < 0) { playFrom(0); io.disconnect(); }
+                if (e.isIntersecting && !touched && !finished && !playing) {
+                  playFrom(cur < 0 ? 0 : cur);
+                }
               });
-            }, { threshold: 0.35 });
+            }, { threshold: 0.18 });
             io.observe(wrap);
           }
           var ioPause = new IntersectionObserver(function (entries) {
@@ -4349,7 +4419,7 @@ button:active{transform:scale(.98)}
               cap = root.querySelector(".scene-cap"), judge = root.querySelector(".anim-judge"), prog = root.querySelector(".anim-prog i"),
               playBtn = root.querySelector(".beat-play"),
               chips = Array.prototype.slice.call(root.querySelectorAll(".beat-chip")),
-              cur = -1, playing = false, timer = 0, raf = 0, touched = false, pos = null;
+              cur = -1, playing = false, timer = 0, raf = 0, touched = false, pos = null, finished = false;
 
           /* 落点：站点右上角徽章位，不压站名 */
           function badge(i) {
@@ -4438,13 +4508,14 @@ button:active{transform:scale(.98)}
           }
           function stopPlay() { clearTimeout(timer); cancelAnimationFrame(raf); }
           function playFrom(i) {
+            if (i === 0) finished = false;
             setPlaying(true);
             var travel = show(i);
             clearTimeout(timer);
             timer = setTimeout(function () {
               if (!playing) return;
               if (i < cfg.beats.length - 1) playFrom(i + 1);
-              else { setPlaying(false); playBtn.textContent = "↻ 再看一遍"; }
+              else { finished = true; setPlaying(false); playBtn.textContent = "↻ 再看一遍"; }
             }, reduce ? 2400 : travel + dwell(cfg.beats[i].cap + (cfg.beats[i].judge || "")));
           }
           playBtn.addEventListener("click", function () {
@@ -4467,9 +4538,11 @@ button:active{transform:scale(.98)}
             if (!reduce) {
               var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
-                  if (e.isIntersecting && !touched && cur < 0) { playFrom(0); io.disconnect(); }
+                  if (e.isIntersecting && !touched && !finished && !playing) {
+                    playFrom(cur < 0 ? 0 : cur);
+                  }
                 });
-              }, { threshold: 0.4 });
+              }, { threshold: 0.18 });
               io.observe(root);
             }
             var ioPause = new IntersectionObserver(function (entries) {
