@@ -15207,13 +15207,14 @@ return 0;
         text-decoration:underline dotted var(--accent,#0071e3) 1.5px;
         text-underline-offset:3px}
       mark.kw.noun-kw:active{background:var(--accent-soft,#e8f1fd)}
-      /* 侧边小人物：小、靠边、气泡限时，手机不挡内容 */
+      /* 小人物：默认右上角，可拖动；气泡限时，名词可点 */
       #mascotWrap{position:fixed;right:16px;z-index:8000;
-        bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        top:calc(74px + env(safe-area-inset-top,0px));
         width:48px;height:48px;-webkit-tap-highlight-color:transparent}
       #mascotBtn{width:48px;height:48px;min-height:0;border:0;padding:0;background:transparent;
-        cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.16));
-        transition:transform .45s cubic-bezier(.2,1.6,.36,1)}
+        cursor:grab;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.16));
+        transition:transform .5s cubic-bezier(.22,1.5,.36,1)}
+      #mascotWrap.dragging #mascotBtn{cursor:grabbing;transform:scale(1.07)}
       #mascotBtn:active{transform:scale(.88)}
       #mascotBtn svg{display:block;width:48px;height:48px;overflow:visible}
       .mascot-bob{animation:mascotBob 3.2s cubic-bezier(.45,0,.25,1) infinite;transform-origin:50% 90%}
@@ -15228,7 +15229,7 @@ return 0;
         border:0;border-radius:50%;background:#fff;color:#6e6e73;font-size:11px;
         line-height:1;padding:0;cursor:pointer;
         box-shadow:0 2px 8px rgba(0,0,0,.18)}
-      #mascotBubble{position:absolute;right:56px;bottom:14px;width:max-content;
+      #mascotBubble{position:absolute;right:56px;bottom:2px;width:max-content;
         max-width:min(300px,64vw);background:#fff;color:#1d1d1f;
         border-radius:18px;padding:11px 14px 12px;pointer-events:none;
         box-shadow:0 12px 34px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08);
@@ -15237,19 +15238,34 @@ return 0;
       #mascotBubble::after{content:"";position:absolute;right:-5px;bottom:16px;
         width:14px;height:14px;background:#fff;border-radius:3px;
         transform:rotate(45deg);box-shadow:3px -3px 6px rgba(0,0,0,.05)}
-      #mascotWrap.show-bubble #mascotBubble{opacity:1;transform:scale(1) translateY(0)}
+      #mascotWrap.show-bubble #mascotBubble{opacity:1;transform:scale(1) translateY(0);
+        pointer-events:auto}
+      /* 气泡翻边：拖到左边气泡开在右侧，靠上时气泡顶对齐不冲出屏幕 */
+      #mascotWrap.bubble-flip-x #mascotBubble{left:56px;right:auto;transform-origin:0 90%}
+      #mascotWrap.bubble-flip-x #mascotBubble::after{left:-5px;right:auto}
+      #mascotWrap.bubble-top #mascotBubble{top:2px;bottom:auto;transform-origin:100% 10%}
+      #mascotWrap.bubble-top #mascotBubble::after{top:16px;bottom:auto}
+      #mascotWrap.bubble-flip-x.bubble-top #mascotBubble{transform-origin:0 10%}
+      /* 气泡里的名词：点线可点/可悬停，弹同一份名词讲解 */
+      #mascotBubble mark.kw{background:transparent;color:var(--accent,#0071e3);
+        font-weight:750;padding:0 1px;border-radius:3px;cursor:pointer;
+        text-decoration:underline dotted var(--accent,#0071e3) 1.5px;
+        text-underline-offset:3px}
+      #mascotBubble mark.kw:active{background:var(--accent-soft,#e8f1fd)}
+      #mascotBubble .mb-k mark.kw{color:inherit}
       #mascotBubble .mb-k{display:block;font-size:11px;font-weight:700;
         letter-spacing:.04em;color:var(--accent,#0071e3);margin-bottom:3px}
       #mascotBubble .mb-t{font-size:14.5px;line-height:1.55;font-weight:560}
       #mascotTab{position:fixed;right:0;z-index:8000;display:none;
-        bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        top:calc(74px + env(safe-area-inset-top,0px));
         border:0;border-radius:999px 0 0 999px;background:#fff;color:#6e6e73;
         font-size:12px;font-weight:650;padding:8px 10px 8px 12px;cursor:pointer;
         box-shadow:0 6px 18px rgba(0,0,0,.14)}
       @media (min-width:900px){
-        #mascotWrap{right:24px;bottom:118px;width:56px;height:56px}
+        #mascotWrap{right:24px;top:84px;width:56px;height:56px}
         #mascotBtn,#mascotBtn svg{width:56px;height:56px}
         #mascotBubble{right:66px}
+        #mascotWrap.bubble-flip-x #mascotBubble{left:66px;right:auto}
       }
       @media (prefers-reduced-motion:reduce){
         .mascot-bob,.mascot-eye,#mascotWrap.wave .mascot-arm{animation:none}
@@ -15313,13 +15329,14 @@ return 0;
         }
         try { wrapNouns(); } catch (e) { /* 包名词失败不影响做题 */ }
 
-        /* ---------- 侧边小人物 ---------- */
+        /* ---------- 小人物：默认右上角，可拖动；滚到哪报哪的 point；
+           气泡里的名词点线可点/可悬停，走 QBank 同一份名词索引 ---------- */
         var wrap = document.createElement("div");
         wrap.id = "mascotWrap";
         wrap.innerHTML =
           '<div id="mascotBubble" role="status"><span class="mb-k"></span>' +
           '<span class="mb-t"></span></div>' +
-          '<button id="mascotBtn" type="button" aria-label="学习小助手，点一下看本节 point">' +
+          '<button id="mascotBtn" type="button" aria-label="学习小助手，点一下看当前位置 point，按住可拖动">' +
           '<svg viewBox="0 0 64 64" aria-hidden="true"><g class="mascot-bob">' +
           '<path d="M14 20 L20 8 L27 17 Z" fill="#dbeafe"/>' +
           '<path d="M50 20 L44 8 L37 17 Z" fill="#dbeafe"/>' +
@@ -15340,19 +15357,70 @@ return 0;
         document.body.appendChild(wrap);
         document.body.appendChild(tab);
 
+        var mascotBtn = wrap.querySelector("#mascotBtn");
         var bubbleK = wrap.querySelector(".mb-k");
         var bubbleT = wrap.querySelector(".mb-t");
-        var hideTimer = 0, userHidden = false, currentSec = null, bubbleOn = false;
+        var hideTimer = 0, pointTimer = 0, userHidden = false, bubbleOn = false;
+        var hovering = false, dragging = false, suppressClick = false;
+        var currentAnchor = null, currentPoint = null;
 
         function sheetOpen() {
           var p = document.getElementById("partSheet");
           var q = document.getElementById("qSheet");
-          return (p && !p.hidden) || (q && !q.hidden);
+          var f = document.querySelector(".fig-light");
+          return (p && !p.hidden) || (q && !q.hidden) || (f && !f.hidden);
+        }
+        function escHtml(t) {
+          return String(t).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        }
+        /* 气泡名词：只认 QBank 索引里有的名词，长词优先、不重叠，最多 8 个 */
+        var nounNames = null;
+        function wrapBubbleNouns(text) {
+          if (!window.QBank) return escHtml(text);
+          if (!nounNames) {
+            nounNames = Object.keys(QBank.nouns())
+              .filter(function (n) { return n.length >= 2; })
+              .sort(function (a, b) { return b.length - a.length; });
+          }
+          var out = "", i = 0, wrapped = 0;
+          while (i < text.length) {
+            var hit = null;
+            if (wrapped < 8) {
+              for (var j = 0; j < nounNames.length; j++) {
+                var n = nounNames[j];
+                if (text.substr(i, n.length) !== n) continue;
+                if (/^[A-Za-z0-9\/]+$/.test(n)) {
+                  var before = text.charAt(i - 1), after = text.charAt(i + n.length);
+                  if (/[A-Za-z0-9]/.test(before) || /[A-Za-z0-9]/.test(after)) continue;
+                }
+                hit = n; break;
+              }
+            }
+            if (hit) {
+              out += '<mark class="kw noun-kw" data-noun="' + escHtml(hit) +
+                '" tabindex="0" role="button" aria-haspopup="dialog">' +
+                escHtml(hit) + "</mark>";
+              i += hit.length; wrapped++;
+            } else {
+              out += escHtml(text.charAt(i)); i++;
+            }
+          }
+          return out;
+        }
+        function armHide(ms) {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(function () {
+            /* 正看着气泡/拖着/弹层开着时不收，稍后再查 */
+            if (hovering || dragging || sheetOpen()) { armHide(1400); return; }
+            hush();
+          }, ms);
         }
         function say(kicker, text, holdMs) {
           if (userHidden || sheetOpen()) return;
-          bubbleK.textContent = kicker;
-          bubbleT.textContent = text;
+          bubbleK.innerHTML = wrapBubbleNouns(kicker);
+          bubbleT.innerHTML = wrapBubbleNouns(text);
           wrap.classList.remove("show-bubble");
           void wrap.offsetWidth; /* 重播漫画气泡弹簧弹出 */
           wrap.classList.add("show-bubble");
@@ -15362,74 +15430,698 @@ return 0;
             void wrap.offsetWidth;
             wrap.classList.add("wave");
           }
-          clearTimeout(hideTimer);
-          hideTimer = setTimeout(hush, holdMs || 7000);
+          armHide(holdMs || 8000);
         }
         function hush() {
           wrap.classList.remove("show-bubble");
           bubbleOn = false;
           clearTimeout(hideTimer);
         }
-        function secPoint(sec) {
-          var h2 = sec.querySelector("h2");
-          var title = h2 ? h2.textContent.replace(/\s+/g, " ").trim()
+        function cleanText(el) {
+          if (!el) return "";
+          var c = el.cloneNode(true);
+          c.querySelectorAll(".badge,.fig-hint,button,svg").forEach(function (n) { n.remove(); });
+          return c.textContent.replace(/\s+/g, " ").trim();
+        }
+        function clip(t, n) {
+          t = String(t || "").replace(/\s+/g, " ").trim();
+          return t.length > n ? t.slice(0, n) + "…" : t;
+        }
+        function secTitle(sec) {
+          var h2 = sec && sec.querySelector("h2");
+          var t = h2 ? h2.textContent.replace(/\s+/g, " ").trim()
             .replace(/^[①-⑩]\s*/, "") : "本节";
-          var trunk = sec.querySelector(".teach-trunk");
-          var text = "";
+          return clip(t, 20);
+        }
+        function secPoint(sec) {
+          var trunk = sec.querySelector(".teach-trunk"), point = "";
           if (trunk) {
-            var c = trunk.cloneNode(true);
-            var sp = c.querySelector("span");
+            var c = trunk.cloneNode(true), sp = c.querySelector("span");
             if (sp) sp.remove();
-            text = c.textContent.replace(/\s+/g, " ").trim();
+            point = c.textContent.replace(/\s+/g, " ").trim();
           }
-          if (!text) {
+          if (!point) {
             var one = sec.querySelector(".oneline");
-            if (one) text = one.textContent.replace(/\s+/g, " ").trim();
+            if (one) point = one.textContent.replace(/\s+/g, " ").trim();
           }
-          if (text.length > 92) text = text.slice(0, 92) + "…";
-          return { title: title, text: text || "先看一句话，再做可能考题。" };
+          return { title: secTitle(sec),
+            text: clip(point || "先看一句话，再做可能考题。", 96) };
+        }
+        /* 每个位置的 point 都从它自己那块内容里取，不另编一套 */
+        function pointFor(el) {
+          var sec = el.closest("section.card");
+          var st = secTitle(sec);
+          if (el === sec) {
+            var sp = secPoint(sec);
+            return { kicker: sp.title + " · point", text: sp.text };
+          }
+          if (el.matches(".ex")) {
+            var q = el.querySelector(".q");
+            var badges = Array.prototype.map.call(
+              el.querySelectorAll(".q .badge"),
+              function (b) { return b.textContent.trim(); }).join(" · ");
+            return { kicker: "练题" + (badges ? " · " + badges : ""),
+              text: clip("先自己做：" + cleanText(q), 96) };
+          }
+          if (el.matches("figure.fig")) {
+            var cap = cleanText(el.querySelector("figcaption"))
+              .replace(/^看图记：/, "");
+            return { kicker: "看图记 · " + st, text: clip(cap, 96) };
+          }
+          if (el.matches(".term")) {
+            var th = el.querySelector("h3");
+            return { kicker: "名词 · " + clip(th ? th.textContent : "", 18),
+              text: clip(cleanText(el.querySelector("p")), 96) };
+          }
+          if (el.matches(".exam-box")) {
+            var row = el.querySelector(".exam-row.trap p") ||
+              el.querySelector(".exam-row p");
+            var k = row && row.parentElement.querySelector(".exam-k");
+            return { kicker: "考试怎么考 · " + st,
+              text: clip((k ? k.textContent.trim() + "：" : "") +
+                cleanText(row), 96) };
+          }
+          if (el.matches(".teach")) {
+            var trunk = el.querySelector(".teach-trunk");
+            var tt = trunk ? cleanText(trunk).replace(/^最后背主干\s*/, "") : "";
+            if (!tt) tt = cleanText(el.querySelector(".teach-h"));
+            return { kicker: "主干 · " + st, text: clip(tt, 96) };
+          }
+          if (el.matches(".must")) {
+            return { kicker: "要背 · " + st, text: clip(cleanText(el), 96) };
+          }
+          if (el.matches(".mnemonic")) {
+            return { kicker: "口诀 · " + st,
+              text: clip(cleanText(el).replace(/^口诀：/, ""), 96) };
+          }
+          if (el.matches(".mem")) {
+            return { kicker: "要背 · " + st, text: clip(cleanText(el), 96) };
+          }
+          if (el.matches(".intro-plain")) {
+            return { kicker: "先说人话 · " + st,
+              text: clip(cleanText(el).replace(/^先说人话\s*/, ""), 96) };
+          }
+          if (el.matches("details")) {
+            var sum = el.querySelector("summary");
+            var body = el.querySelector("p,li,.deep-a");
+            return { kicker: "细看 · " + st,
+              text: clip((sum ? sum.textContent.trim() : "") +
+                (body ? "：" + cleanText(body) : "（点开看）"), 96) };
+          }
+          if (el.matches("h3")) {
+            var sib = el.nextElementSibling, txt = "", hops = 0;
+            while (sib && hops < 3 && !txt) {
+              if (sib.matches("p,.must,.mnemonic,.intro-plain,li,ul,ol")) {
+                txt = cleanText(sib);
+              }
+              sib = sib.nextElementSibling; hops++;
+            }
+            return { kicker: st,
+              text: clip(el.textContent.trim() + (txt ? "：" + txt : ""), 96) };
+          }
+          return { kicker: st + " · point", text: clip(cleanText(el), 96) };
         }
         function sayCurrent() {
-          if (currentSec) {
-            var p = secPoint(currentSec);
-            say(p.title + " · point", p.text, 8000);
+          if (currentPoint) {
+            say(currentPoint.kicker, currentPoint.text, 9000);
           } else {
-            say("小助手", "点一科进去，滚到每节我报 point；题目里的点线名词都能点。", 8000);
+            say("小助手",
+              "点一科进去，滚到哪我报哪的 point；气泡里点线名词能点、悬停也能看讲解；按住我可以拖动。",
+              9000);
           }
         }
-        wrap.querySelector("#mascotBtn").addEventListener("click", function () {
+        mascotBtn.addEventListener("click", function () {
+          if (suppressClick) return; /* 刚拖完的那一下不算点 */
           if (bubbleOn) hush(); else sayCurrent();
         });
         wrap.querySelector("#mascotHide").addEventListener("click", function () {
           userHidden = true;
           hush();
+          var r = wrap.getBoundingClientRect();
           wrap.style.display = "none";
+          tab.style.top = Math.max(8, Math.min(r.top,
+            window.innerHeight - 56)) + "px";
           tab.style.display = "block";
         });
         tab.addEventListener("click", function () {
           userHidden = false;
           tab.style.display = "none";
           wrap.style.display = "";
+          updateBubbleSide();
           sayCurrent();
         });
+        /* 鼠标停在气泡上读/点名词时不收气泡，也不换 point */
+        wrap.addEventListener("mouseenter", function () {
+          hovering = true;
+          clearTimeout(hideTimer);
+        });
+        wrap.addEventListener("mouseleave", function () {
+          hovering = false;
+          if (bubbleOn) armHide(3600);
+          schedulePoint();
+        });
 
-        /* 滚到考点：章节小节进入屏幕上中部就报这一节的 point */
+        /* ---------- 拖动：按住移动，松手停在哪算哪（只记本页内） ---------- */
+        function clampPos(left, top) {
+          var w = wrap.offsetWidth || 48, h = wrap.offsetHeight || 48;
+          return {
+            left: Math.max(4, Math.min(left, window.innerWidth - w - 4)),
+            top: Math.max(4, Math.min(top, window.innerHeight - h - 12))
+          };
+        }
+        function setPos(left, top) {
+          var p = clampPos(left, top);
+          wrap.style.left = p.left + "px";
+          wrap.style.top = p.top + "px";
+          wrap.style.right = "auto";
+          wrap.style.bottom = "auto";
+          updateBubbleSide();
+        }
+        function updateBubbleSide() {
+          var r = wrap.getBoundingClientRect();
+          var spaceLeft = r.left, spaceRight = window.innerWidth - r.right;
+          wrap.classList.toggle("bubble-flip-x",
+            spaceLeft < 320 && spaceRight > spaceLeft);
+          wrap.classList.toggle("bubble-top",
+            r.top < window.innerHeight * 0.45);
+        }
+        var drag0 = null;
+        mascotBtn.addEventListener("pointerdown", function (e) {
+          if (e.button !== undefined && e.button > 0) return;
+          var r = wrap.getBoundingClientRect();
+          drag0 = { x: e.clientX, y: e.clientY, left: r.left, top: r.top,
+            id: e.pointerId, moved: false };
+          try { mascotBtn.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        mascotBtn.addEventListener("pointermove", function (e) {
+          if (!drag0 || e.pointerId !== drag0.id) return;
+          var dx = e.clientX - drag0.x, dy = e.clientY - drag0.y;
+          if (!drag0.moved && Math.hypot(dx, dy) < 7) return;
+          drag0.moved = true;
+          dragging = true;
+          wrap.classList.add("dragging");
+          setPos(drag0.left + dx, drag0.top + dy);
+        });
+        function endDrag(e) {
+          if (!drag0 || e.pointerId !== drag0.id) return;
+          var wasDrag = drag0.moved;
+          drag0 = null;
+          dragging = false;
+          wrap.classList.remove("dragging");
+          if (wasDrag) {
+            suppressClick = true;
+            setTimeout(function () { suppressClick = false; }, 400);
+            updateBubbleSide();
+            if (bubbleOn) armHide(6000);
+          }
+        }
+        mascotBtn.addEventListener("pointerup", endDrag);
+        mascotBtn.addEventListener("pointercancel", endDrag);
+        mascotBtn.addEventListener("click", function (e) {
+          if (!suppressClick) return;
+          suppressClick = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+        mascotBtn.addEventListener("keydown", function (e) {
+          var step = 18, r = wrap.getBoundingClientRect(), used = true;
+          if (e.key === "ArrowLeft") setPos(r.left - step, r.top);
+          else if (e.key === "ArrowRight") setPos(r.left + step, r.top);
+          else if (e.key === "ArrowUp") setPos(r.left, r.top - step);
+          else if (e.key === "ArrowDown") setPos(r.left, r.top + step);
+          else used = false;
+          if (used) e.preventDefault();
+        });
+        window.addEventListener("resize", function () {
+          if (wrap.style.left) {
+            var r = wrap.getBoundingClientRect();
+            setPos(r.left, r.top);
+          } else {
+            updateBubbleSide();
+          }
+        });
+        updateBubbleSide();
+
+        /* ---------- 逐位置 point：节内每个块进阅读带就换对应 point ---------- */
+        var anchorSel = "section.card[id], section.card h3, " +
+          "section.card .teach, section.card .exam-box, " +
+          "section.card .must, section.card .mnemonic, " +
+          "section.card .term, section.card figure.fig, " +
+          "section.card .ex, section.card details, " +
+          "section.card .mem, section.card .intro-plain";
+        var inBand = new Set();
+        function depthOf(el) {
+          var d = 0, n = el;
+          while (n && n !== document.body) { d++; n = n.parentElement; }
+          return d;
+        }
+        function pickAnchor() {
+          var line = window.innerHeight * 0.37, best = null, bestScore = null;
+          inBand.forEach(function (el) {
+            if (!el.isConnected || el.closest("[hidden]")) return;
+            var r = el.getBoundingClientRect();
+            if (r.height === 0 || r.bottom < 0 ||
+                r.top > window.innerHeight) return;
+            var contains = r.top <= line && r.bottom >= line;
+            var dist = contains ? 0 :
+              Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
+            /* 阅读线上的优先；同在带里取更具体（更深、更小）的块 */
+            var score = [contains ? 0 : 1, dist, -depthOf(el), r.height];
+            if (!bestScore) { best = el; bestScore = score; return; }
+            for (var i = 0; i < score.length; i++) {
+              if (score[i] < bestScore[i]) { best = el; bestScore = score; break; }
+              if (score[i] > bestScore[i]) break;
+            }
+          });
+          return best;
+        }
+        function schedulePoint() {
+          clearTimeout(pointTimer);
+          pointTimer = setTimeout(function () {
+            if (userHidden) return;
+            if (hovering || dragging || sheetOpen()) {
+              schedulePointRetry();
+              return;
+            }
+            var el = pickAnchor();
+            if (!el) return;
+            if (el === currentAnchor) {
+              if (bubbleOn) armHide(8000);
+              return;
+            }
+            currentAnchor = el;
+            currentPoint = pointFor(el);
+            say(currentPoint.kicker, currentPoint.text, 8000);
+          }, 300);
+        }
+        function schedulePointRetry() {
+          clearTimeout(pointTimer);
+          pointTimer = setTimeout(schedulePoint, 1000);
+        }
         if ("IntersectionObserver" in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-              if (!en.isIntersecting) return;
-              var sec = en.target;
-              if (sec.closest("[hidden]")) return;
-              if (sec === currentSec) return;
-              currentSec = sec;
-              var p = secPoint(sec);
-              say(p.title + " · point", p.text, 7000);
+              if (en.isIntersecting) inBand.add(en.target);
+              else inBand.delete(en.target);
             });
-          }, { rootMargin: "-30% 0px -58% 0px", threshold: 0 });
-          document.querySelectorAll("section.card[id]").forEach(function (sec) {
-            io.observe(sec);
+            schedulePoint();
+          }, { rootMargin: "-30% 0px -56% 0px", threshold: 0 });
+          document.querySelectorAll(anchorSel).forEach(function (el) {
+            if (el.closest("#partSheet,#qSheet,#mascotWrap")) return;
+            io.observe(el);
           });
         }
+      })();
+    </script>
+    <style id="v102-hover-spring">
+      /* v102 每个按钮苹果式弹簧：按下快缩、松手过冲回弹；
+         折叠标题/站点卡同款，名词按下有底色反馈 */
+      body button,body summary,body .scene-st{
+        transition:transform .55s cubic-bezier(.22,1.45,.36,1),
+          background-color .22s ease,color .22s ease,
+          border-color .22s ease,box-shadow .35s cubic-bezier(.32,.72,0,1),
+          opacity .22s ease}
+      body button:active{transform:scale(.96);
+        transition-duration:.09s;transition-timing-function:ease-out}
+      body button.fig-zoom:active,body button.ny-item:active,
+      body button.tool-card:active,body button.qb-entry:active{
+        transform:scale(.99)}
+      body #mascotBtn:active,body .rx-fab:active{transform:scale(.88)}
+      body #mascotWrap.dragging #mascotBtn{transform:scale(1.07)}
+      body summary:active{transform:scale(.99);transform-origin:left center;
+        transition-duration:.09s;transition-timing-function:ease-out}
+      body .scene-st:active{transform:scale(.97);
+        transition-duration:.09s;transition-timing-function:ease-out}
+      body button:disabled{transform:none}
+      @media (hover:hover) and (pointer:fine){
+        body .reveal:hover,body .qpop-btn:hover,body .qpop-low-btn:hover,
+        body .sheet-ex-reveal:hover,body .chip:hover,body .beat-chip:hover{
+          transform:translateY(-1px)}
+        body .reveal:active,body .qpop-btn:active,body .qpop-low-btn:active,
+        body .sheet-ex-reveal:active,body .chip:active,
+        body .beat-chip:active{transform:scale(.96)}
+      }
+      /* 悬停停留中：描边收拢提示「再停一下就自动打开」，移开即取消 */
+      .hover-dwell{outline:2px solid var(--accent,#0071e3);outline-offset:2px;
+        animation:hoverDwell .6s cubic-bezier(.32,.72,0,1)}
+      @keyframes hoverDwell{
+        from{outline-color:transparent;outline-offset:7px}
+        to{outline-color:var(--accent,#0071e3);outline-offset:2px}}
+      mark.kw.hover-dwell{background:var(--accent-soft,#e8f1fd);outline:none;
+        animation:hoverDwellKw .6s ease}
+      @keyframes hoverDwellKw{
+        from{background:transparent}to{background:var(--accent-soft,#e8f1fd)}}
+      .svg-node.hover-dwell{outline:none;animation:none}
+      .svg-node.hover-dwell rect{stroke:var(--accent,#0071e3);stroke-width:2.6}
+      @media (prefers-reduced-motion:reduce){
+        body button,body summary,body .scene-st{transition:none}
+        body button:active,body summary:active,body .scene-st:active{
+          transform:none}
+        .hover-dwell,mark.kw.hover-dwell{animation:none}
+      }
+      @media print{.hover-dwell{outline:none}}
+    </style>
+    <script>
+      /* v102 悬停预览（只认真鼠标/笔，手机保持点击）：
+         图 / 名词 / 展开类按钮停留约 600ms 自动打开，
+         移开触发处和展开面约半秒自动关闭；点开的算钉住、不自动关。
+         导航、做题选项、工具步进、发送/结束这类不自动触发，免误触。 */
+      (function () {
+        "use strict";
+        if (!window.matchMedia ||
+            !window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+          return;
+        }
+        var DWELL = 600;
+        var pending = null;          /* {el,type,timer} */
+        var sessions = [];           /* 悬停打开的预览，可嵌套 */
+        var suppressed = [];         /* 点过/关过后，离开前不再悬停重开 */
+        var synthetic = false;
+        var lastX = -9999, lastY = -9999, lastMoveAt = 0;
+        var armOnMove = null;        /* 布局滑动到静止鼠标下时，等真移动 */
+        var lastHoverClose = null;   /* 刚自动关闭的位置，防连环误触 */
+        var scrollEndTimer = 0;
+
+        function synthClick(el) {
+          if (!el) return;
+          synthetic = true;
+          try { el.click(); } finally { synthetic = false; }
+        }
+        function inRect(x, y, r, pad) {
+          return r && x >= r.left - pad && x <= r.right + pad &&
+            y >= r.top - pad && y <= r.bottom + pad;
+        }
+        function rectOf(el) {
+          return el && el.getBoundingClientRect ?
+            el.getBoundingClientRect() : null;
+        }
+        function triggerFrom(node) {
+          if (!node || !node.closest) return null;
+          if (node.closest("#mascotHide")) return null;
+          var el;
+          if (node.closest("#mascotBtn")) {
+            return { el: node.closest("#mascotBtn"), type: "mascot" };
+          }
+          el = node.closest(".fig-zoom");
+          if (el) return { el: el, type: "fig" };
+          el = node.closest(".sheet-ex-reveal");
+          if (el) return { el: el, type: "sheetEx" };
+          el = node.closest(".qpop-low-btn");
+          if (el) return { el: el, type: "low" };
+          el = node.closest(".qpop-btn");
+          if (el) return { el: el, type: "qpop" };
+          el = node.closest(".ex button.reveal");
+          if (el) return { el: el, type: "reveal" };
+          el = node.closest("summary");
+          if (el && el.parentElement &&
+              el.parentElement.tagName === "DETAILS") {
+            return { el: el, type: "summary" };
+          }
+          /* 名词/概念：与点击同一套排除规则（弹层内名词不重复弹） */
+          if (node.closest("#partSheet,#qSheet,button,a,summary," +
+              "input,textarea,select,.beat-ctrl")) return null;
+          el = node.closest(".svg-node");
+          if (el) return { el: el, type: "concept" };
+          el = node.closest(".scene-st");
+          if (el) return { el: el, type: "concept" };
+          var term = node.closest(".term");
+          if (term) {
+            /* 名词卡只认标题停留，正文上休息不弹 */
+            return node.closest("h3") ?
+              { el: term, type: "concept" } : null;
+          }
+          el = node.closest("mark.kw");
+          if (el) return { el: el, type: "concept" };
+          return null;
+        }
+        function isOpen(t) {
+          var el = t.el;
+          switch (t.type) {
+            case "reveal": {
+              var ex = el.closest(".ex");
+              return !!(ex && ex.classList.contains("open"));
+            }
+            case "sheetEx":
+            case "low":
+              return el.getAttribute("aria-expanded") === "true";
+            case "summary": {
+              var d = el.parentElement;
+              return !!(d && d.open && !d.dataset.v100closing);
+            }
+            case "fig": {
+              var light = document.querySelector(".fig-light");
+              return !!(light && !light.hidden);
+            }
+            case "concept": {
+              var sheet = document.getElementById("partSheet");
+              return !!(sheet && !sheet.hidden);
+            }
+            case "qpop": {
+              var q = document.getElementById("qSheet");
+              return !!(q && !q.hidden);
+            }
+            case "mascot": {
+              var w = document.getElementById("mascotWrap");
+              return !!(w && w.classList.contains("show-bubble"));
+            }
+          }
+          return false;
+        }
+        function surfaceFor(t) {
+          var el = t.el;
+          switch (t.type) {
+            case "reveal":
+              /* 整道题都算停留区：回头看题干不关答案 */
+              return el.closest(".ex");
+            case "sheetEx":
+              return el.closest(".sheet-ex");
+            case "low":
+              return document.getElementById(el.dataset.qlow);
+            case "summary":
+              return el.parentElement;
+            case "fig":
+              return document.querySelector(".fig-light-card");
+            case "concept":
+              return document.getElementById("partSheet");
+            case "qpop":
+              return document.getElementById("qSheet");
+            case "mascot":
+              return document.getElementById("mascotBubble");
+          }
+          return null;
+        }
+        function leaveDelay(type) {
+          return (type === "concept" || type === "qpop" ||
+            type === "fig") ? 750 : 480;
+        }
+        function sessionFor(el) {
+          for (var i = 0; i < sessions.length; i++) {
+            if (sessions[i].el === el) return sessions[i];
+          }
+          return null;
+        }
+        function dropSession(sess) {
+          clearTimeout(sess.closeTimer);
+          var i = sessions.indexOf(sess);
+          if (i >= 0) sessions.splice(i, 1);
+        }
+        function suppress(el) {
+          if (suppressed.indexOf(el) < 0) suppressed.push(el);
+        }
+        function closeSession(sess) {
+          dropSession(sess);
+          lastHoverClose = { at: Date.now(), x: lastX, y: lastY };
+          if (!isOpen(sess)) return;
+          switch (sess.type) {
+            case "fig":
+              synthClick(document.querySelector(".fig-light-close"));
+              break;
+            case "concept":
+              synthClick(document.getElementById("partSheetClose"));
+              break;
+            case "qpop":
+              synthClick(document.getElementById("qSheetClose"));
+              break;
+            default:
+              synthClick(sess.el);
+          }
+          suppress(sess.el);
+        }
+        function pointerInSession(sess, idx) {
+          if (inRect(lastX, lastY, rectOf(sess.el), 12)) return true;
+          if (inRect(lastX, lastY, rectOf(sess.surface), 16)) return true;
+          /* 后打开的嵌套预览里停着，外层不关 */
+          for (var i = idx + 1; i < sessions.length; i++) {
+            if (pointerInSession(sessions[i], i)) return true;
+          }
+          return false;
+        }
+        function checkSessions() {
+          sessions.slice().forEach(function (sess) {
+            var idx = sessions.indexOf(sess);
+            if (idx < 0) return;
+            if (!isOpen(sess)) { dropSession(sess); return; }
+            if (pointerInSession(sess, idx)) {
+              clearTimeout(sess.closeTimer);
+              sess.closeTimer = 0;
+            } else if (!sess.closeTimer) {
+              sess.closeTimer = setTimeout(function () {
+                closeSession(sess);
+              }, leaveDelay(sess.type));
+            }
+          });
+        }
+        function armPendingTimer() {
+          if (!pending) return;
+          clearTimeout(pending.timer);
+          pending.timer = setTimeout(function () {
+            var cur = pending;
+            pending = null;
+            if (!cur) return;
+            cur.el.classList.remove("hover-dwell");
+            if (suppressed.indexOf(cur.el) >= 0 || isOpen(cur)) return;
+            if (!inRect(lastX, lastY, rectOf(cur.el), 8)) return;
+            synthClick(cur.el);
+            if (!isOpen(cur)) return;
+            sessions.push({ el: cur.el, type: cur.type,
+              surface: surfaceFor(cur), closeTimer: 0 });
+            checkSessions();
+          }, DWELL);
+        }
+        function cancelPending() {
+          if (!pending) return;
+          clearTimeout(pending.timer);
+          pending.el.classList.remove("hover-dwell");
+          pending = null;
+        }
+        function startPending(t) {
+          if (pending && pending.el === t.el) return;
+          cancelPending();
+          if (sessionFor(t.el) || suppressed.indexOf(t.el) >= 0) return;
+          if (isOpen(t)) return;
+          t.el.classList.add("hover-dwell");
+          pending = { el: t.el, type: t.type, timer: 0 };
+          armPendingTimer();
+        }
+        function isMouse(e) {
+          return !e.pointerType || e.pointerType === "mouse" ||
+            e.pointerType === "pen";
+        }
+        document.addEventListener("pointerover", function (e) {
+          if (!isMouse(e)) return;
+          var t = triggerFrom(e.target);
+          if (!t) return;
+          /* 刚自动关闭、布局把新触发处滑到静止鼠标下：等真移动，
+             免得连环误开；正常滚动停稳后停留照常触发 */
+          var fresh = Date.now() - lastMoveAt < 200 ||
+            Math.hypot(e.clientX - lastX, e.clientY - lastY) > 3;
+          lastX = e.clientX; lastY = e.clientY;
+          if (!fresh && lastHoverClose &&
+              Date.now() - lastHoverClose.at < 1000 &&
+              Math.hypot(lastX - lastHoverClose.x,
+                lastY - lastHoverClose.y) < 10) {
+            armOnMove = t; return;
+          }
+          armOnMove = null;
+          startPending(t);
+        }, true);
+        document.addEventListener("pointermove", function (e) {
+          if (!isMouse(e)) return;
+          var moved = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          lastX = e.clientX; lastY = e.clientY;
+          lastMoveAt = Date.now();
+          for (var i = suppressed.length - 1; i >= 0; i--) {
+            if (!inRect(lastX, lastY, rectOf(suppressed[i]), 4)) {
+              suppressed.splice(i, 1);
+            }
+          }
+          if (pending &&
+              !inRect(lastX, lastY, rectOf(pending.el), 8)) {
+            cancelPending();
+          }
+          if (armOnMove && moved > 5) {
+            var under = document.elementFromPoint(lastX, lastY);
+            var t = triggerFrom(under);
+            armOnMove = null;
+            if (t) startPending(t);
+          }
+          checkSessions();
+        }, true);
+        document.addEventListener("pointerdown", function (e) {
+          if (!isMouse(e)) return;
+          lastX = e.clientX; lastY = e.clientY;
+          cancelPending();
+          armOnMove = null;
+          var t = triggerFrom(e.target);
+          if (t) suppress(t.el);
+        }, true);
+        document.addEventListener("click", function (e) {
+          if (synthetic) return;
+          /* 手动关弹层/点背景：预览会话结束，离开前不重开 */
+          var closer = e.target.closest && (e.target.closest(
+            "#partSheetClose,#partSheetBackdrop," +
+            "#qSheetClose,#qSheetBackdrop,.fig-light-close") ||
+            (e.target.classList &&
+             e.target.classList.contains("fig-light")));
+          if (closer) {
+            sessions.slice().forEach(function (sess) {
+              if (sess.type === "concept" || sess.type === "qpop" ||
+                  sess.type === "fig") {
+                dropSession(sess);
+                suppress(sess.el);
+              }
+            });
+            return;
+          }
+          var t = triggerFrom(e.target);
+          if (!t) return;
+          var sess = sessionFor(t.el);
+          if (!sess) return;
+          /* 悬停预览上再点一下：弹层/图算钉住，开关类按原样切换关闭 */
+          dropSession(sess);
+          suppress(t.el);
+        }, true);
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          sessions.slice().forEach(function (sess) {
+            if (sess.type === "concept" || sess.type === "qpop" ||
+                sess.type === "fig") {
+              dropSession(sess);
+              suppress(sess.el);
+            }
+          });
+        }, true);
+        window.addEventListener("scroll", function () {
+          if (pending &&
+              !inRect(lastX, lastY, rectOf(pending.el), 8)) {
+            cancelPending();
+          } else if (pending) {
+            armPendingTimer(); /* 还停在触发处：停稳后重新计停留 */
+          }
+          checkSessions();
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = setTimeout(function () {
+            if (pending || lastX < 0) return;
+            if (lastHoverClose &&
+                Date.now() - lastHoverClose.at < 1000 &&
+                Math.hypot(lastX - lastHoverClose.x,
+                  lastY - lastHoverClose.y) < 10) return;
+            var under = document.elementFromPoint(lastX, lastY);
+            var t = triggerFrom(under);
+            if (t) startPending(t);
+          }, 380);
+        }, { passive: true, capture: true });
+        document.documentElement.addEventListener("pointerleave",
+          function () {
+          cancelPending();
+          sessions.slice().forEach(function (sess) {
+            if (!sess.closeTimer) {
+              sess.closeTimer = setTimeout(function () {
+                closeSession(sess);
+              }, leaveDelay(sess.type));
+            }
+          });
+          });
       })();
     </script>
 </body>
