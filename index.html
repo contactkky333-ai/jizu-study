@@ -2324,6 +2324,114 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
 .sheet-ex-q table.cmp th,.sheet-ex-q table.cmp td{white-space:normal;overflow-wrap:anywhere}
 .scene-st:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
+    <style id="v54-ios-motion">
+      /* v54 苹果/iOS 动效：全站统一弹簧手感——
+         弹簧曲线（带一点过冲再落定）管入场/按压/到达，
+         滑行曲线（快起步、长减速）管位移/展开/进度；
+         弹层关闭不再瞬间消失，缩回去淡出；按压快、松手弹回。 */
+      :root{
+        --ios-spring:cubic-bezier(.3,1.28,.36,1);
+        --ios-glide:cubic-bezier(.32,.72,0,1);
+      }
+      @media (prefers-reduced-motion:no-preference){
+        /* 弹层：像 iOS 弹窗一样放大升起、轻轻过冲落定 */
+        .part-sheet{animation:iosSheetIn .52s var(--ios-spring)}
+        @keyframes iosSheetIn{
+          from{transform:translate(-50%,calc(-50% + 38px)) scale(.94);opacity:0}
+          55%{opacity:1}
+          to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+        .sheet-backdrop{animation:iosFade .38s ease-out}
+        @keyframes iosFade{from{opacity:0}to{opacity:1}}
+        /* 关闭：快速缩回淡出（JS 延迟 hidden 等它播完） */
+        .part-sheet.sheet-leaving{animation:iosSheetOut .26s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+        @keyframes iosSheetOut{
+          from{transform:translate(-50%,-50%) scale(1);opacity:1}
+          to{transform:translate(-50%,calc(-50% + 24px)) scale(.96);opacity:0}}
+        .part-sheet.sheet-pinned.sheet-leaving{animation:iosSheetOutPinned .26s cubic-bezier(.5,0,.75,0) forwards}
+        @keyframes iosSheetOutPinned{
+          from{transform:translate(-50%,0) scale(1);opacity:1}
+          to{transform:translate(-50%,24px) scale(.98);opacity:0}}
+        .sheet-backdrop.sheet-leaving{animation:iosFadeOut .26s ease-in forwards;pointer-events:none}
+        @keyframes iosFadeOut{from{opacity:1}to{opacity:0}}
+        .part-sheet.sheet-pinned{transition:height .55s var(--ios-glide)}
+        /* 放大看图：同样的弹窗弹簧 */
+        .fig-light{animation:iosFade .3s ease-out}
+        .fig-light-card{animation:iosPop .48s var(--ios-spring)}
+        @keyframes iosPop{from{transform:translateY(16px) scale(.92);opacity:0}
+          to{transform:translateY(0) scale(1);opacity:1}}
+        /* 首页/卡片入场：错峰弹簧上浮 */
+        .home-hero,.guess-title,.guess-card,.module-card,.ny-menu{
+          animation-duration:.64s;animation-timing-function:var(--ios-spring)}
+        @keyframes homeIn{from{opacity:0;transform:translateY(14px) scale(.99)}}
+        @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+        .guess-card:nth-child(2){animation-delay:.06s}
+        .guess-card:nth-child(3){animation-delay:.12s}
+        .guess-card:nth-child(4){animation-delay:.18s}
+        .guess-card:nth-child(5){animation-delay:.24s}
+        .guess-card:nth-child(6){animation-delay:.3s}
+        .guess-card:nth-child(7){animation-delay:.36s}
+        /* 折叠展开/答案：滑行淡入，不弹 */
+        @keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.995)}
+          to{opacity:1;transform:translateY(0) scale(1)}}
+        .exam-fold-panel:not([hidden]),.qpop-low-panel:not([hidden]),
+        .sheet-ex-a:not([hidden]){animation:panelIn .42s var(--ios-glide)}
+        .exam-fold-panel>.sheet-ex,.exam-direct>.sheet-ex{
+          animation:panelIn .46s var(--ios-glide) both}
+        /* 动画说明文字：带一点模糊的交叉淡入，像 iOS 文案切换 */
+        .cap-in{animation:capIn .45s var(--ios-glide) both}
+        @keyframes capIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}
+          to{opacity:1;transform:translateY(0);filter:blur(0)}}
+        /* 圆牌到达：过冲放大再落定；站点跟着轻轻一弹 */
+        .beat-token.arrive .tok-inner,.scene-tok.arrive .tok-in{
+          animation:tokPop .58s var(--ios-spring)}
+        @keyframes tokPop{0%{transform:scale(1)}42%{transform:scale(1.24)}
+          72%{transform:scale(.95)}100%{transform:scale(1)}}
+        .scene-st.arrive{animation:stPop .58s var(--ios-spring)}
+        @keyframes stPop{0%{transform:translateY(-2px) scale(1.02)}
+          42%{transform:translateY(-3px) scale(1.07)}
+          72%{transform:translateY(-2px) scale(1.005)}
+          100%{transform:translateY(-2px) scale(1.02)}}
+        .scene-st{transition:background .3s ease,border-color .3s ease,
+          opacity .4s var(--ios-glide),transform .48s var(--ios-spring),
+          box-shadow .35s var(--ios-glide)}
+        .scene-st.on{transform:translateY(-2px) scale(1.02)}
+        .svg-node{transition:opacity .42s var(--ios-glide)}
+        .svg-node rect{transition:fill .35s var(--ios-glide),stroke .35s var(--ios-glide)}
+        .svg-node.beat rect{animation-duration:1.8s}
+        .beat-path.show{animation-duration:1.05s}
+        .scene-route path.show{animation:routeDash 1s linear infinite,routeFade 1.8s var(--ios-glide) forwards}
+        .anim-prog i{transition:width .72s var(--ios-glide)}
+        .f-packet{animation-duration:2.1s;animation-timing-function:var(--ios-glide)}
+        .f-row{animation:rowIn .5s var(--ios-spring) both}
+        @keyframes rowIn{from{opacity:0;transform:translateY(8px) scale(.99)}}
+        /* 顶部菜单收起/回来：滑行 */
+        .crumb,.route-nav{transition:transform .52s var(--ios-glide),opacity .36s ease}
+        .back-fab{animation:backFabIn .52s var(--ios-spring)}
+        @keyframes backFabIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+        .ny-fire.pop .ny-title{animation:nyPop .55s var(--ios-spring)}
+        @keyframes nyPop{42%{transform:scale(1.07)}72%{transform:scale(.98)}}
+        .chat-form{transition:transform .48s var(--ios-spring),border-color .25s ease,box-shadow .35s var(--ios-glide)}
+        /* 按压手感：按下快、松开弹簧弹回（iOS 按钮的标志性手感） */
+        button{transition:transform .48s var(--ios-spring),background-color .2s ease,
+          color .2s ease,border-color .2s ease,box-shadow .32s var(--ios-glide)}
+        button:active{transform:scale(.96);transition-duration:.09s}
+        .guess-card,.module-card,.chap-card,.tools-entry,.tool-card,.ny-item,.term,.dp-event{
+          transition:transform .48s var(--ios-spring),border-color .22s ease,
+            background-color .22s ease,box-shadow .34s var(--ios-glide)}
+        .guess-card:active,.module-card:active,.chap-card:active,
+        .tools-entry:active,.tool-card:active,.ny-item:active,.dp-event:active{
+          transform:scale(.975);transition-duration:.09s}
+        .term:active{transform:scale(.985);transition-duration:.09s}
+        .beat-chip,.beat-play,.qpop-btn,.qpop-low-btn,.exam-fold-btn,
+        .sheet-ex-reveal,.sheet-ex-next,.sheet-close{
+          transition:transform .48s var(--ios-spring),background-color .2s ease,
+            color .2s ease,border-color .2s ease}
+        .beat-chip:active,.beat-play:active,.qpop-btn:active,.qpop-low-btn:active,
+        .exam-fold-btn:active,.sheet-ex-reveal:active,.sheet-ex-next:active,
+        .sheet-close:active{transform:scale(.95);transition-duration:.09s}
+        .back-fab:active{transform:scale(.93);transition-duration:.09s}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -6728,15 +6836,28 @@ void backtrack(int k) {
           sheet.scrollBy({ top: 230 - visible, behavior: reduce ? "auto" : "smooth" });
         }, 500);
       }
+      var partLeaveTimer = 0;
       function closePartSheet() {
         if (!sheetOpen) return;
         sheetOpen = false;
-        $("partSheet").hidden = true;
-        $("partSheetBackdrop").hidden = true;
-        unpinSheet($("partSheet"));
-        document.body.classList.remove("sheet-lock");
-        document.documentElement.style.overflow = "";
+        var sheet = $("partSheet"), bd = $("partSheetBackdrop");
+        var reduce = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function finish() {
+          sheet.hidden = true; bd.hidden = true;
+          sheet.classList.remove("sheet-leaving");
+          bd.classList.remove("sheet-leaving");
+          unpinSheet(sheet);
+          document.body.classList.remove("sheet-lock");
+          document.documentElement.style.overflow = "";
+        }
         focusNoScroll(lastTrigger);
+        if (reduce || sheet.hidden) { finish(); return; }
+        /* iOS 式关闭：先缩回淡出，播完才真正隐藏 */
+        sheet.classList.add("sheet-leaving");
+        bd.classList.add("sheet-leaving");
+        clearTimeout(partLeaveTimer);
+        partLeaveTimer = setTimeout(finish, 270);
       }
       function openSheetHTML(html, trigger, key) {
         var now = Date.now();
@@ -6745,6 +6866,14 @@ void backtrack(int k) {
         lastTrigger = trigger || null;
         $("partDetail").innerHTML = html;
         sheetOpen = true;
+        clearTimeout(partLeaveTimer);
+        if ($("partSheet").classList.contains("sheet-leaving")) {
+          $("partSheet").classList.remove("sheet-leaving");
+          $("partSheetBackdrop").classList.remove("sheet-leaving");
+          $("partSheet").style.animation = "none";
+          void $("partSheet").offsetWidth;
+          $("partSheet").style.animation = "";
+        }
         unpinSheet($("partSheet")); /* 新概念重新居中，不继承上一个的钉位 */
         $("partSheetBackdrop").hidden = false;
         $("partSheet").hidden = false;
@@ -6764,7 +6893,7 @@ void backtrack(int k) {
       (function(){
         var grip = document.querySelector(".sheet-grip"), y0 = null;
         if (!grip) return;
-        grip.addEventListener("pointerdown", function(e){ y0 = e.clientY; grip.setPointerCapture(e.pointerId); });
+        grip.addEventListener("pointerdown", function(e){ y0 = e.clientY; $("partSheet").style.transition = "none"; grip.setPointerCapture(e.pointerId); });
         grip.addEventListener("pointermove", function(e){
           if (y0 === null) return;
           var dy = Math.max(0, e.clientY - y0);
@@ -6775,8 +6904,15 @@ void backtrack(int k) {
         function end(e){
           if (y0 === null) return;
           var dy = e.clientY - y0; y0 = null;
-          $("partSheet").style.transform = "";
-          if (dy > 72) closePartSheet();
+          var sheet = $("partSheet");
+          if (dy > 72) {
+            sheet.style.transition = ""; sheet.style.transform = "";
+            closePartSheet(); return;
+          }
+          /* 没拖够：弹簧弹回原位，像 iOS 弹层松手回弹 */
+          sheet.style.transition = "transform .5s cubic-bezier(.3,1.28,.36,1)";
+          sheet.style.transform = "";
+          setTimeout(function(){ sheet.style.transition = ""; }, 520);
         }
         grip.addEventListener("pointerup", end);
         grip.addEventListener("pointercancel", end);
@@ -7132,17 +7268,29 @@ void backtrack(int k) {
         return html;
       }
       var qOpen = false, qTrigger = null;
+      var qLeaveTimer = 0;
       function closeQPop() {
         if (!qOpen) return;
         qOpen = false;
-        $("qSheet").hidden = true;
-        $("qSheetBackdrop").hidden = true;
-        unpinSheet($("qSheet"));
-        if ($("partSheet").hidden) {
-          document.body.classList.remove("sheet-lock");
-          document.documentElement.style.overflow = "";
+        var sheet = $("qSheet"), bd = $("qSheetBackdrop");
+        var reduce = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function finish() {
+          sheet.hidden = true; bd.hidden = true;
+          sheet.classList.remove("sheet-leaving");
+          bd.classList.remove("sheet-leaving");
+          unpinSheet(sheet);
+          if ($("partSheet").hidden) {
+            document.body.classList.remove("sheet-lock");
+            document.documentElement.style.overflow = "";
+          }
         }
         focusNoScroll(qTrigger);
+        if (reduce || sheet.hidden) { finish(); return; }
+        sheet.classList.add("sheet-leaving");
+        bd.classList.add("sheet-leaving");
+        clearTimeout(qLeaveTimer);
+        qLeaveTimer = setTimeout(finish, 270);
       }
       function openQPop(label, find, trigger) {
         var ex = findEx(find);
@@ -7163,6 +7311,14 @@ void backtrack(int k) {
         $("qDetail").innerHTML = '<div class="sheet-kicker">原题 · 点开就做</div>' +
           '<h3 class="sheet-title">' + esc(label) + "</h3>" + body;
         qOpen = true;
+        clearTimeout(qLeaveTimer);
+        if ($("qSheet").classList.contains("sheet-leaving")) {
+          $("qSheet").classList.remove("sheet-leaving");
+          $("qSheetBackdrop").classList.remove("sheet-leaving");
+          $("qSheet").style.animation = "none";
+          void $("qSheet").offsetWidth;
+          $("qSheet").style.animation = "";
+        }
         unpinSheet($("qSheet")); /* 新题重新居中 */
         $("qSheetBackdrop").hidden = false;
         $("qSheet").hidden = false;
@@ -7423,12 +7579,12 @@ void backtrack(int k) {
             return;
           }
           var len = pathEl.getTotalLength();
-          var dur = Math.max(820, Math.min(len * 3.4, 1450)), t0 = null;
+          var dur = Math.max(760, Math.min(len * 3.1, 1300)), t0 = null;
           var p0 = pathEl.getPointAtLength(0); place(p0.x, p0.y);
           function frame(ts) {
             if (t0 === null) t0 = ts;
             var t = Math.min((ts - t0) / dur, 1);
-            var ease = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            var ease = 1 - Math.pow(1 - t, 4); /* iOS 滑行：快起步、长减速落定 */
             var p = pathEl.getPointAtLength(ease * len);
             place(p.x, p.y);
             if (t < 1) { raf = requestAnimationFrame(frame); }
@@ -7843,12 +7999,12 @@ void backtrack(int k) {
             var from = { x: pos.x, y: pos.y }, ctrl = arcCtrl(from, dest);
             drawRoute(from, dest, ctrl);
             tok.classList.add("show");
-            var dur = ctrl.dist < 4 ? 560 : Math.max(540, Math.min(ctrl.dist * 2.4, 940));
+            var dur = ctrl.dist < 4 ? 520 : Math.max(500, Math.min(ctrl.dist * 2.2, 880));
             var t0 = null;
             function frame(ts) {
               if (t0 === null) t0 = ts;
               var t = Math.min((ts - t0) / dur, 1);
-              var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, u = 1 - e;
+              var e = 1 - Math.pow(1 - t, 4), u = 1 - e; /* iOS 滑行：快起步、长减速落定 */
               setPos({
                 x: u * u * from.x + 2 * u * e * ctrl.x + e * e * dest.x,
                 y: u * u * from.y + 2 * u * e * ctrl.y + e * e * dest.y
