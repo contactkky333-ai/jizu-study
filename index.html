@@ -2274,6 +2274,16 @@ body.fig-open .v32-tools{display:none!important}
 .ex .a .fig-zoom,.sheet-ex-a .fig-zoom{padding:10px 8px 6px;background:var(--bg)}
 .ex .a .fig figcaption,.sheet-ex-a .fig figcaption{font-size:14px;line-height:1.7}
 </style>
+<style id="v47-figsize">
+/* v47：图按 560 宽设计，宽屏版心 1140 会把图拉到近两倍、字异常大。
+   所有图统一封顶 660 并居中（约为设计稿 1.18 倍，字看得清即可）；
+   手机上仍占满宽度，点图放大层也收一档。动画舞台同理封顶。 */
+.fig,.ex .a .fig,.sheet-ex-a .fig{max-width:660px;margin-left:auto;margin-right:auto}
+.svg-wrap{max-width:660px;margin-left:auto;margin-right:auto}
+.scene{max-width:840px;margin-left:auto;margin-right:auto}
+.fig-light-card{width:min(96vw,860px)}
+@media print{.fig,.svg-wrap{max-width:660px}}
+</style>
 </head>
   <body>
     <div class="wrap">
@@ -2475,14 +2485,14 @@ body.fig-open .v32-tools{display:none!important}
             <svg viewBox="0 0 560 372" role="img" aria-label="内部总线图：控制器发微命令，同一时刻只允许一个发送者经三态门上内部总线；PC、MDR、通用寄存器可发送，IR接收指令供译码，MAR接收地址并送系统地址总线；运算时被减数先入暂存器A，另一操作数经总线送ALU，结果落暂存器C再写回">
               <defs><marker id="busArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs>
               <g class="svg-node" data-part="cu"><rect x="16" y="8" width="528" height="58" rx="12"></rect><text class="nm" x="280" y="34">控制器 CU · 发微命令</text><text class="sb" x="280" y="55">决定开哪个三态门：同一时刻只允许一个发送者，其余呈高阻态（断开）</text></g>
-              <path d="M64 66 L64 84 M388 66 L388 84 M496 66 L496 84" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;fill:none"/>
+              <path d="M64 66 L64 92 M388 66 L388 92 M496 66 L496 92" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;fill:none"/>
               <g class="svg-node" data-part="pc"><rect x="16" y="92" width="96" height="56" rx="10"></rect><text class="nm" x="64" y="118">PC</text><text class="sb" x="64" y="138">下一条地址</text></g>
               <path class="f-arr" style="stroke-width:2.2" d="M64 148 L64 158"/><rect class="f-box f-acc" x="38" y="158" width="52" height="22" rx="6"/><text class="f-s" x="64" y="173" text-anchor="middle" style="font-size:12.5px">三态门</text><path class="f-arr" style="stroke-width:2.2" d="M64 180 L64 196" marker-end="url(#busArr)"/>
               <g class="svg-node" data-part="ir"><rect x="124" y="92" width="96" height="56" rx="10"></rect><text class="nm" x="172" y="118">IR</text><text class="sb" x="172" y="138">当前指令</text></g>
-              <path class="f-arr" style="stroke-width:2.2" d="M172 196 L172 152" marker-end="url(#busArr)"/><text class="f-s" x="172" y="176" text-anchor="middle" style="font-size:12px">接收 · 供译码</text>
+              <path class="f-arr" style="stroke-width:2.2" d="M172 196 L172 152" marker-end="url(#busArr)"/><text class="f-s" x="172" y="176" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:5;stroke-linejoin:round">接收 · 供译码</text>
               <g class="svg-node" data-part="mar"><rect x="232" y="92" width="96" height="56" rx="10"></rect><text class="nm" x="280" y="118">MAR</text><text class="sb" x="280" y="138">存地址</text></g>
-              <path class="f-arr" style="stroke-width:2.2" d="M280 196 L280 152" marker-end="url(#busArr)"/><text class="f-s" x="280" y="176" text-anchor="middle" style="font-size:12px">接收地址</text>
-              <path class="f-arr" style="stroke-width:2" d="M328 112 L352 112" marker-end="url(#busArr)"/><text class="f-s" x="340" y="104" text-anchor="middle" style="font-size:11px">去系统地址总线</text>
+              <path class="f-arr" style="stroke-width:2.2" d="M280 196 L280 152" marker-end="url(#busArr)"/><text class="f-s" x="280" y="176" text-anchor="middle" style="font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:5;stroke-linejoin:round">接收地址</text>
+              <path class="f-arr" style="stroke-width:2" d="M316 92 L316 82 L538 82" marker-end="url(#busArr)"/><text class="f-s" x="427" y="76" text-anchor="middle" style="font-size:11.5px;paint-order:stroke;stroke:var(--panel);stroke-width:4;stroke-linejoin:round">MAR 把地址送系统地址总线（出 CPU）</text>
               <g class="svg-node" data-part="mdr"><rect x="340" y="92" width="96" height="56" rx="10"></rect><text class="nm" x="388" y="118">MDR</text><text class="sb" x="388" y="138">存数据</text></g>
               <path class="f-arr" style="stroke-width:2.2" d="M388 148 L388 158"/><rect class="f-box f-acc" x="362" y="158" width="52" height="22" rx="6"/><text class="f-s" x="388" y="173" text-anchor="middle" style="font-size:12.5px">三态门</text><path class="f-arr" style="stroke-width:2.2" d="M388 180 L388 196" marker-end="url(#busArr)"/>
               <g class="svg-node" data-part="regs"><rect x="448" y="92" width="96" height="56" rx="10"></rect><text class="nm" x="496" y="118" style="font-size:15px">通用寄存器 R</text><text class="sb" x="496" y="138">存操作数</text></g>
@@ -2498,7 +2508,7 @@ body.fig-open .v32-tools{display:none!important}
               <g><rect class="f-box" x="368" y="286" width="128" height="56" rx="10"/><text class="f-t" x="432" y="312" text-anchor="middle">暂存器 C</text><text class="f-s" x="432" y="332" text-anchor="middle" style="font-size:13px">存结果</text></g>
               <text class="f-s" x="280" y="362" text-anchor="middle" style="font-size:13px">PC / IR / MAR / MDR / 通用寄存器都是寄存器；箭头方向＝这一拍数据往哪走</text>
             </svg>
-            <figcaption><b>主干：</b>发送的寄存器 → <b>三态门</b>（同一时刻只开一个发送者）→ <b>内部总线</b>（一拍一个数据）；IR、MAR 在这张图里是接收方，MAR 再把地址送到系统地址总线。运算先入 A、算完落 C、再写回。内部总线 ≠ 系统总线（地址 / 数据 / 控制）。</figcaption>
+            <figcaption><b>主干：</b>发送的寄存器 → <b>三态门</b>（同一时刻只开一个发送者）→ <b>内部总线</b>（一拍一个数据）；IR、MAR 在这张图里是接收方，MAR 再把地址送到系统地址总线。运算先入 A、算完落 C、再写回。虚线只画了开三态门的控制信号，其余控制信号省略不画。内部总线 ≠ 系统总线（地址 / 数据 / 控制）。</figcaption>
           </figure>
           <div class="must"><b>判据（这里最容易绕晕，分清三件事）：</b>①<mark class="kw">三态门</mark>是寄存器输出端的开关，<b>控制器发控制信号决定开哪个</b>，开的那个上总线，关着的呈<mark class="kw">高阻态</mark>相当于断开；②<mark class="kw">指令译码器</mark>在<b>控制器里面</b>，认 IR 里的操作码（译码这一步），它<b>不暂存、不属于寄存器组、也不是四部分之外的第五部分</b>；③管「选谁」的是选寄存器/芯片的<b>选择译码器</b>（如第6章 74LS138 选片），和指令译码器是两种东西。问「输出端接什么」选三态门，问「谁对指令译码」选控制器。</div>
           <details class="deep"><summary>深讲：为什么 · 例子 · 易混对照（卡住再看）</summary><h4>为什么 / 怎么来的</h4><p>为什么 CPU 要拆成四部分？因为做一单外卖需要四种角色缺一不可：货架格子暂存（寄存器组）、加工台干活（ALU）、店长发号令（控制器）、传送带搬运（内部总线）。粗分说「运算器+控制器」，细分为四部分并不矛盾：服务运算的寄存器（通用寄存器、ACC、暂存器 A/C）与 ALU 在运算器一侧，PC/IR 是控制类寄存器、MAR/MDR 是访存接口，所以第3章干脆把所有寄存器单列为「寄存器组」，不硬塞进某一侧。单总线一拍只能传一个数据，所以每个寄存器输出端要接三态门，轮到谁谁才上总线，避免撞车。</p><h4>走个例子</h4><p>走一遍取指：PC 把地址送上总线进 MAR（三态门只开 PC 的），主存把指令送回 MDR，再进 IR。每一拍总线上只有一个发送者，这就是三态门存在的理由：不送时呈高阻态，相当于从总线上断开。</p><h4>易混对照</h4><div class="vs"><div class="vs-row"><div class="vs-cell"><b>PC</b>：下一条指令的地址（书签）</div><div class="vs-cell"><b>IR</b>：当前正在执行的指令（手里的外卖单）</div></div><div class="vs-row"><div class="vs-cell"><b>MAR</b>：存要访问的地址</div><div class="vs-cell"><b>MDR</b>：存读出/要写入的数据</div></div></div><p class="selfcheck">自查：指令译码器在哪、干什么？谁决定开哪个三态门？（答：指令译码器在控制器里面，认 IR 的操作码，不暂存、不属于寄存器组；开哪个三态门由控制器发的控制信号决定，选寄存器/芯片的是选择译码器。）</p></details>
@@ -2534,25 +2544,51 @@ body.fig-open .v32-tools{display:none!important}
 <text class="f-s" x="280" y="376" text-anchor="middle" style="font-size:14.5px;">实线走数据：寄存器 → 三态门 → 总线；同一时刻只开一个门</text>
 <text class="f-s" x="280" y="402" text-anchor="middle" style="font-size:14.5px;">译码器不在输出端当开关：指令译码器在控制器里认操作码</text>
 </svg></button><figcaption><b>看图记：</b>每个寄存器输出端接一个<b>三态门</b>（三角形开关）：控制器发信号<b>只开一个</b>，它的数据上总线；其余关着呈<b>高阻态</b>（相当于断开）。总线就是一排大家共用的线，所以必须防冲突——选 <b>D</b>。</figcaption></figure></div></div>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>练：【小测原题·第3-4章选择10】【选择2分】根据传送信息的种类不同，系统总线分为（　）。A.地址线和数据线　B.地址线和数据线和控制线　C.地址线和数据线和响应线　D.数据线和控制线</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：选B。系统总线三组：地址总线（单向，CPU发出）、数据总线（双向）、控制总线（传送控制信号）。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>练：【小测原题·第3-4章选择10】【选择2分】根据传送信息的种类不同，系统总线分为（　）。A.地址线和数据线　B.地址线和数据线和控制线　C.地址线和数据线和响应线　D.数据线和控制线</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：选B。系统总线三组：地址总线（单向，CPU发出）、数据总线（双向）、控制总线（传送控制信号）。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
           </div>
           <details class="more bank-fold" id="ch3-parts-bank-low">
             <summary>练思想·变式 1 道 · 可能考做完再练</summary>
@@ -3964,68 +4000,146 @@ body.fig-open .v32-tools{display:none!important}
             <tr><td>独立请求</td><td>每部件一对请求/批准线，仲裁器直接选</td><td>响应最快，线最多</td></tr>
           </table></div>
           <details class="deep"><summary>深讲：为什么 · 例子 · 易混对照（卡住再看）</summary><h4>为什么 / 怎么来的</h4><p>总线为什么必背、仲裁为什么必考？总线是多个部件共享的信息传送通路，一组公共信号线分地址（单向，CPU发出）、数据（双向）、控制三组。共享就必然抢：多个部件同时想用总线时，仲裁决定谁先用。链式查询简单但优先级固定、靠前占便宜；计数器定时查询优先级可变；独立请求响应最快但线最多。三者优缺点成组记。</p><h4>走个例子</h4><p>例子：DMA和CPU同时要访存，仲裁把总线判给DMA（它传送不能等），CPU让一拍。链式查询里排在前面的设备总先拿到授权，后面的可能长期等不到——这就是优先级固定的代价；独立请求每个设备一对请求/授权线，判得快但线多。</p><h4>易混对照</h4><div class="vs"><div class="vs-row"><div class="vs-cell"><b>链式查询</b>：简单、优先级固定</div><div class="vs-cell"><b>独立请求</b>：响应最快、线最多</div></div><div class="vs-row"><div class="vs-cell"><b>地址总线</b>：单向，CPU发出</div><div class="vs-cell"><b>数据总线</b>：双向，读写都走它</div></div></div><p class="selfcheck">自查：优先级可变的仲裁是哪种？（答：计数器定时查询。）</p></details><div class="drill"><h3>学完马上做</h3>
-            <div class="ex"><div class="q"><span class="badge b-star">★ 必做</span>默写总线定义与用途，并列三组线。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a">见必背范文；三组：<b>地址、数据、控制</b>。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>必背范文原样：总线是连接多个部件、为它们提供共享信息传送通路的一组公共信号线。用途：在各部件之间传送地址、数据和控制信号，协调工作，简化设计、便于扩充。三组：地址、数据、控制总线。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure><p class="wrong">易错：定义漏「共享/公共」丢分；三组别写成响应线之类。</p></details></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">★ 必做</span>默写总线定义与用途，并列三组线。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a">见必背范文；三组：<b>地址、数据、控制</b>。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>必背范文原样：总线是连接多个部件、为它们提供共享信息传送通路的一组公共信号线。用途：在各部件之间传送地址、数据和控制信号，协调工作，简化设计、便于扩充。三组：地址、数据、控制总线。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure><p class="wrong">易错：定义漏「共享/公共」丢分；三组别写成响应线之类。</p></details></div></div>
             
             <div class="ex"><div class="q"><span class="badge b-star">★ 必做</span>响应最快但线最多的仲裁方式？优先级固定的是？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><b>独立请求</b>最快；<b>链式查询</b>优先级固定。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>三仲裁对位：链式查询简单、优先级固定；计数器定时查询优先级可变；独立请求每设备一对请求/授权线，响应最快但线最多。题问两个空：最快=独立请求，固定=链式查询。</p><figure class="fig" data-qfig="arbitrate"><button type="button" class="fig-zoom" aria-label="放大看图：总线仲裁三种方式"><svg viewBox="0 0 560 242" role="img" aria-label="总线仲裁三种方式"><rect class="f-box f-warm" x="24" y="96" width="120" height="72" rx="11"/><text class="f-t" x="84.0" y="128.0" text-anchor="middle" style="font-size:15.5px;">仲裁部件</text><text class="f-s" x="84.0" y="152.0" text-anchor="middle" style="font-size:13.5px;">总线控制器</text><rect class="f-box f-acc" x="210" y="40" width="92" height="52" rx="11"/><text class="f-t" x="256.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备0</text><path class="f-arr" d="M306 66 L318 66" style="stroke:var(--muted);"/><path d="M318 66 L308.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M318 66 L308.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="322" y="40" width="92" height="52" rx="11"/><text class="f-t" x="368.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备1</text><path class="f-arr" d="M418 66 L430 66" style="stroke:var(--muted);"/><path d="M430 66 L420.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M430 66 L420.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="434" y="40" width="92" height="52" rx="11"/><text class="f-t" x="480.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备2</text><path class="f-arr" d="M144 112 L180 112 L180 66 L202 66"/><path d="M202 66 L192.3 71.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M202 66 L192.3 60.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="356" y="116" text-anchor="middle" style="font-size:13.5px;">链式查询：授权线串行传递，离仲裁最近者优先（固定优先级）</text><text class="f-s" x="356" y="146" text-anchor="middle" style="font-size:13.5px;">计数器定时查询：计数器轮询，续计则机会均等</text><text class="f-s" x="356" y="176" text-anchor="middle" style="font-size:13.5px;">独立请求：每设备一对请求/授权线，最快但线最多</text><text class="f-lab" x="280" y="224" text-anchor="middle" style="font-size:14.5px;">响应最快 = 独立请求；线最少 = 链式；机会均等 = 计数器续计</text></svg></button><figcaption><b>看图记：</b>仲裁三方式：<b>链式</b>线少、优先级固定（近者优先）；<b>计数器</b>续计机会均等；<b>独立请求</b>最快但线最多。</figcaption></figure><p class="wrong">易错：链式查询不是最快，它要逐个传递授权；最快的是独立请求。</p></details></div></div>
           </div>
           <div class="bank-open" id="ch7-s2-bank"><h3 class="bank-phase">★ 可能考 12 道 · 先练这一批（直接做）</h3>
             <h3 class="bank-kp">考点7.8 总线定义与用途（问答必背）（2道）</h3>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】题7.8-1【问答档】 简答：什么是总线？总线有什么用途？三种总线各传送什么？（写骨架句）</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p><span class="badge b-write">要写</span>手推（骨架）：总线是多个系统功能部件之间进行数据传送的公共通路，不但包括许多根传输线，而且包括相应的信息传输协议（传送规则）；借助于总线连接实现地址、数据和控制信息的交换。用途：连接 CPU、主存与 I/O 设备等功能部件，在部件间传送地址、数据与控制信息。三种总线：地址总线传送地址信息（单向，CPU 发出）、数据总线传送数据信息（双向）、控制总线传送控制信号。老师简化口径：记住公共通路＋地址/数据/控制三种总线即可（协议句可略，但写全句不丢分）。总线结构好处四点：便于故障诊断与维护、便于模块化结构设计和简化系统设计、便于系统扩展和升级、便于生产各种兼容的软硬件。按物理位置分：（芯）片内总线、功能模块（板）内总线、功能模块（板）间总线、外部总线（与片内/系统/通信的层次分类是两套，题面问哪套答哪套）。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课原题】练：题7.8-3【选择档·小测】 关于总线的描述，正确的是：A. 总线是一组共享的信号线，用来在多个部件之间传输信息　B. 总线只能用来传输地址信号　C. 一台计算机中只允许有一条总线　D. 总线是 CPU 内部的寄存器</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：A 对——“共享的信号线、多个部件之间传输信息”即公共通路的选择题说法（问答题须写全句）；B 错，总线传地址、数据、控制三类信息；C 错，一台计算机可有多条总线（片内/系统/通信）；D 错，总线是连接部件的通路（线＋协议），不是寄存器。选 A。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure><p>坑：只写“连接各部件的线”丢协议分；把数据总线写成单向丢分。选择题认“共享/公共通路＋多部件传输”即选，问答题写全句。总线四特性（机械/电气/功能/时间）、分类（数据/地址/控制；片内/系统/通信）与指标（宽度、带宽）按选择认读；常见标准 ISA、PCI、USB 认名称即可。双/三总线结构细节不考（只知有单、双、三三种）。</p></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】题7.8-1【问答档】 简答：什么是总线？总线有什么用途？三种总线各传送什么？（写骨架句）</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p><span class="badge b-write">要写</span>手推（骨架）：总线是多个系统功能部件之间进行数据传送的公共通路，不但包括许多根传输线，而且包括相应的信息传输协议（传送规则）；借助于总线连接实现地址、数据和控制信息的交换。用途：连接 CPU、主存与 I/O 设备等功能部件，在部件间传送地址、数据与控制信息。三种总线：地址总线传送地址信息（单向，CPU 发出）、数据总线传送数据信息（双向）、控制总线传送控制信号。老师简化口径：记住公共通路＋地址/数据/控制三种总线即可（协议句可略，但写全句不丢分）。总线结构好处四点：便于故障诊断与维护、便于模块化结构设计和简化系统设计、便于系统扩展和升级、便于生产各种兼容的软硬件。按物理位置分：（芯）片内总线、功能模块（板）内总线、功能模块（板）间总线、外部总线（与片内/系统/通信的层次分类是两套，题面问哪套答哪套）。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课原题】练：题7.8-3【选择档·小测】 关于总线的描述，正确的是：A. 总线是一组共享的信号线，用来在多个部件之间传输信息　B. 总线只能用来传输地址信号　C. 一台计算机中只允许有一条总线　D. 总线是 CPU 内部的寄存器</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：A 对——“共享的信号线、多个部件之间传输信息”即公共通路的选择题说法（问答题须写全句）；B 错，总线传地址、数据、控制三类信息；C 错，一台计算机可有多条总线（片内/系统/通信）；D 错，总线是连接部件的通路（线＋协议），不是寄存器。选 A。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure><p>坑：只写“连接各部件的线”丢协议分；把数据总线写成单向丢分。选择题认“共享/公共通路＋多部件传输”即选，问答题写全句。总线四特性（机械/电气/功能/时间）、分类（数据/地址/控制；片内/系统/通信）与指标（宽度、带宽）按选择认读；常见标准 ISA、PCI、USB 认名称即可。双/三总线结构细节不考（只知有单、双、三三种）。</p></div></div>
             <h3 class="bank-kp">考点7.9 总线仲裁★（链式看距离，计数器看起点）（4道）</h3>
             <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】练：题7.9-1【选择档】 计数器定时查询方式中，若每次都从上次中止点之后开始计数，则各设备的优先级关系是：A. 设备号越小优先级越高　B. 设备号越大优先级越高　C. 各设备机会相等、优先级相同　D. 由程序固定为某一设备最高</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：从 0 计才是号小优先；续计相当于轮流排队，机会相等。选 C。</p><figure class="fig" data-qfig="arbitrate"><button type="button" class="fig-zoom" aria-label="放大看图：总线仲裁三种方式"><svg viewBox="0 0 560 242" role="img" aria-label="总线仲裁三种方式"><rect class="f-box f-warm" x="24" y="96" width="120" height="72" rx="11"/><text class="f-t" x="84.0" y="128.0" text-anchor="middle" style="font-size:15.5px;">仲裁部件</text><text class="f-s" x="84.0" y="152.0" text-anchor="middle" style="font-size:13.5px;">总线控制器</text><rect class="f-box f-acc" x="210" y="40" width="92" height="52" rx="11"/><text class="f-t" x="256.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备0</text><path class="f-arr" d="M306 66 L318 66" style="stroke:var(--muted);"/><path d="M318 66 L308.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M318 66 L308.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="322" y="40" width="92" height="52" rx="11"/><text class="f-t" x="368.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备1</text><path class="f-arr" d="M418 66 L430 66" style="stroke:var(--muted);"/><path d="M430 66 L420.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M430 66 L420.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="434" y="40" width="92" height="52" rx="11"/><text class="f-t" x="480.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备2</text><path class="f-arr" d="M144 112 L180 112 L180 66 L202 66"/><path d="M202 66 L192.3 71.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M202 66 L192.3 60.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="356" y="116" text-anchor="middle" style="font-size:13.5px;">链式查询：授权线串行传递，离仲裁最近者优先（固定优先级）</text><text class="f-s" x="356" y="146" text-anchor="middle" style="font-size:13.5px;">计数器定时查询：计数器轮询，续计则机会均等</text><text class="f-s" x="356" y="176" text-anchor="middle" style="font-size:13.5px;">独立请求：每设备一对请求/授权线，最快但线最多</text><text class="f-lab" x="280" y="224" text-anchor="middle" style="font-size:14.5px;">响应最快 = 独立请求；线最少 = 链式；机会均等 = 计数器续计</text></svg></button><figcaption><b>看图记：</b>仲裁三方式：<b>链式</b>线少、优先级固定（近者优先）；<b>计数器</b>续计机会均等；<b>独立请求</b>最快但线最多。</figcaption></figure><p>坑：链式优先级由物理位置决定（判据是物理距离，不是程序设定的号码大小；设备号按位置由近到远编号时才表现为号小优先），不由程序设定。链式与计数器从 0 计结果像但机制不同（一个靠 BG 串行截获、一个靠计数顺序）。BS＝1 表示总线忙、BS＝0 表示空闲，故空闲时才发 BG。计数器初值还可由程序设置。独立请求本课未展开、保留认名（2n 根线、响应最快）。</p></div></div>
             <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】练：题7.9-2【选择档】 3 台设备 0、1、2 用计数器定时查询。计数器当前计数值停在 1（上次中止点），此时设备 0 与设备 2 同时请求。若采用续计方式（从中止点之后开始计数），谁先获得总线？若每次从 0 计数呢？</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：续计：从中止点 1 之后开始数，计数顺序 2→0→1，先数到设备 2，设备 2 先获得。从 0 计数：顺序 0→1→2，先数到设备 0，设备 0 先获得。只答“设备 0”不写计数顺序不得分，要写清从哪开始数。</p><figure class="fig" data-qfig="arbitrate"><button type="button" class="fig-zoom" aria-label="放大看图：总线仲裁三种方式"><svg viewBox="0 0 560 242" role="img" aria-label="总线仲裁三种方式"><rect class="f-box f-warm" x="24" y="96" width="120" height="72" rx="11"/><text class="f-t" x="84.0" y="128.0" text-anchor="middle" style="font-size:15.5px;">仲裁部件</text><text class="f-s" x="84.0" y="152.0" text-anchor="middle" style="font-size:13.5px;">总线控制器</text><rect class="f-box f-acc" x="210" y="40" width="92" height="52" rx="11"/><text class="f-t" x="256.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备0</text><path class="f-arr" d="M306 66 L318 66" style="stroke:var(--muted);"/><path d="M318 66 L308.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M318 66 L308.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="322" y="40" width="92" height="52" rx="11"/><text class="f-t" x="368.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备1</text><path class="f-arr" d="M418 66 L430 66" style="stroke:var(--muted);"/><path d="M430 66 L420.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M430 66 L420.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="434" y="40" width="92" height="52" rx="11"/><text class="f-t" x="480.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备2</text><path class="f-arr" d="M144 112 L180 112 L180 66 L202 66"/><path d="M202 66 L192.3 71.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M202 66 L192.3 60.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="356" y="116" text-anchor="middle" style="font-size:13.5px;">链式查询：授权线串行传递，离仲裁最近者优先（固定优先级）</text><text class="f-s" x="356" y="146" text-anchor="middle" style="font-size:13.5px;">计数器定时查询：计数器轮询，续计则机会均等</text><text class="f-s" x="356" y="176" text-anchor="middle" style="font-size:13.5px;">独立请求：每设备一对请求/授权线，最快但线最多</text><text class="f-lab" x="280" y="224" text-anchor="middle" style="font-size:14.5px;">响应最快 = 独立请求；线最少 = 链式；机会均等 = 计数器续计</text></svg></button><figcaption><b>看图记：</b>仲裁三方式：<b>链式</b>线少、优先级固定（近者优先）；<b>计数器</b>续计机会均等；<b>独立请求</b>最快但线最多。</figcaption></figure></div></div>
@@ -4035,89 +4149,193 @@ body.fig-open .v32-tools{display:none!important}
             <div class="ex"><div class="q"><span class="badge b-star">可能考</span>练：【小测原题·试卷3 Q17】【选择2分】总线同步定时和异步定时的主要区别是（　）。A.同步方式使用统一时钟，异步方式依靠握手信号协调　B.同步只能传输地址，异步只能传输数据　C.同步用于I/O总线，异步只用于内存总线　D.同步速度一定比异步慢</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：选A。有统一时钟＝同步定时，靠应答握手信号协调＝异步定时；半同步（同步、异步结合）多一根等待线WAIT。</p><figure class="fig" data-qfig="bustiming"><button type="button" class="fig-zoom" aria-label="放大看图：总线定时：同步/异步/半同步"><svg viewBox="0 0 560 224" role="img" aria-label="总线定时：同步/异步/半同步"><rect class="f-box f-acc" x="24" y="26" width="512" height="52" rx="11"/><text class="f-t" x="44" y="58.0" text-anchor="start" style="font-size:16.5px;">同步定时</text><text class="f-s" x="220" y="57.0" text-anchor="start" style="font-size:14.5px;">统一时钟节拍</text><rect class="f-box" x="24" y="90" width="512" height="52" rx="11"/><text class="f-t" x="44" y="122.0" text-anchor="start" style="font-size:16.5px;">异步定时</text><text class="f-s" x="220" y="121.0" text-anchor="start" style="font-size:14.5px;">请求/应答握手协调</text><rect class="f-box f-warm" x="24" y="154" width="512" height="52" rx="11"/><text class="f-t" x="44" y="186.0" text-anchor="start" style="font-size:16.5px;">半同步</text><text class="f-s" x="220" y="185.0" text-anchor="start" style="font-size:14.5px;">同步 + WAIT 等待线</text></svg></button><figcaption><b>看图记：</b><b>同步</b>靠统一时钟，<b>异步</b>靠握手信号，<b>半同步</b>在同步基础上多一根 <b>WAIT</b> 等待线。</figcaption></figure></div></div>
             <h3 class="bank-kp">综合自测·选择题（册末自测二）（2道）</h3>
             <div class="ex"><div class="q"><span class="badge b-star">可能考</span>链式查询方式中，设备 0、1、2 同时发出总线请求（设备 0 离仲裁部件最近），最先获得总线控制权的是：A. 设备 2　B. 设备 1　C. 设备 0　D. 三个设备轮流获得</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选C。链式近者优先</p><figure class="fig" data-qfig="arbitrate"><button type="button" class="fig-zoom" aria-label="放大看图：总线仲裁三种方式"><svg viewBox="0 0 560 242" role="img" aria-label="总线仲裁三种方式"><rect class="f-box f-warm" x="24" y="96" width="120" height="72" rx="11"/><text class="f-t" x="84.0" y="128.0" text-anchor="middle" style="font-size:15.5px;">仲裁部件</text><text class="f-s" x="84.0" y="152.0" text-anchor="middle" style="font-size:13.5px;">总线控制器</text><rect class="f-box f-acc" x="210" y="40" width="92" height="52" rx="11"/><text class="f-t" x="256.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备0</text><path class="f-arr" d="M306 66 L318 66" style="stroke:var(--muted);"/><path d="M318 66 L308.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M318 66 L308.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="322" y="40" width="92" height="52" rx="11"/><text class="f-t" x="368.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备1</text><path class="f-arr" d="M418 66 L430 66" style="stroke:var(--muted);"/><path d="M430 66 L420.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M430 66 L420.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="434" y="40" width="92" height="52" rx="11"/><text class="f-t" x="480.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备2</text><path class="f-arr" d="M144 112 L180 112 L180 66 L202 66"/><path d="M202 66 L192.3 71.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M202 66 L192.3 60.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="356" y="116" text-anchor="middle" style="font-size:13.5px;">链式查询：授权线串行传递，离仲裁最近者优先（固定优先级）</text><text class="f-s" x="356" y="146" text-anchor="middle" style="font-size:13.5px;">计数器定时查询：计数器轮询，续计则机会均等</text><text class="f-s" x="356" y="176" text-anchor="middle" style="font-size:13.5px;">独立请求：每设备一对请求/授权线，最快但线最多</text><text class="f-lab" x="280" y="224" text-anchor="middle" style="font-size:14.5px;">响应最快 = 独立请求；线最少 = 链式；机会均等 = 计数器续计</text></svg></button><figcaption><b>看图记：</b>仲裁三方式：<b>链式</b>线少、优先级固定（近者优先）；<b>计数器</b>续计机会均等；<b>独立请求</b>最快但线最多。</figcaption></figure></div></div>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>总线定义完整表述是：A. 连接各部件的许多根线　B. 多个系统功能部件之间进行数据传送的公共通路，包括传输线与信息传输协议　C. CPU 与主存间的专用通道　D. 地址线与数据线的合称</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选B。线＋协议</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>总线定义完整表述是：A. 连接各部件的许多根线　B. 多个系统功能部件之间进行数据传送的公共通路，包括传输线与信息传输协议　C. CPU 与主存间的专用通道　D. 地址线与数据线的合称</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选B。线＋协议</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
             <h3 class="bank-kp">综合自测·问答题（册末自测六）（1道）</h3>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】4. 什么是总线？总线有什么用途？三种总线各传送什么？（限时默写，按评分点自评）</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>总线全句（公共通路＋传输线＋信息传输协议＋地址/数据/控制信息交换）；地址总线单向、数据总线双向、控制总线传控制信号。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】4. 什么是总线？总线有什么用途？三种总线各传送什么？（限时默写，按评分点自评）</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>总线全句（公共通路＋传输线＋信息传输协议＋地址/数据/控制信息交换）；地址总线单向、数据总线双向、控制总线传控制信号。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
             <h3 class="bank-kp">问答模板库·骨架默写（册末）（2道）</h3>
-            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】问1 总线定义与用途（必背，考点7.8）：闭卷默写骨架句</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>总线是多个系统功能部件之间进行数据传送的公共通路，不但包括许多根传输线，而且包括相应的信息传输协议；借助于总线连接实现地址、数据和控制信息的交换。用途：连接CPU、主存与I/O设备等功能部件，在部件间传送地址、数据与控制信息。地址总线传送地址信息（单向，CPU发出）、数据总线传送数据信息（双向）、控制总线传送控制信号。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】问1 总线定义与用途（必背，考点7.8）：闭卷默写骨架句</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>总线是多个系统功能部件之间进行数据传送的公共通路，不但包括许多根传输线，而且包括相应的信息传输协议；借助于总线连接实现地址、数据和控制信息的交换。用途：连接CPU、主存与I/O设备等功能部件，在部件间传送地址、数据与控制信息。地址总线传送地址信息（单向，CPU发出）、数据总线传送数据信息（双向）、控制总线传送控制信号。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
             <div class="ex"><div class="q"><span class="badge b-star">可能考</span>【复习课点名考点·自编题】问2 总线仲裁三种方式（必考，考点7.9）：闭卷默写骨架句</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>集中式仲裁三种——链式查询（BR/BG/BS三线，BG串行逐个通过、第一个有请求的设备截获，离仲裁部件越近优先级越高，线少易扩充但对查询链故障敏感）；计数器定时查询（从0计数号小优先、从上次中止点续计机会相等）；独立请求（每设备一对BR/BG线共2n根，响应最快、线数随设备数增长）。获得控制权者为主设备、每次只有一个。</p><figure class="fig" data-qfig="arbitrate"><button type="button" class="fig-zoom" aria-label="放大看图：总线仲裁三种方式"><svg viewBox="0 0 560 242" role="img" aria-label="总线仲裁三种方式"><rect class="f-box f-warm" x="24" y="96" width="120" height="72" rx="11"/><text class="f-t" x="84.0" y="128.0" text-anchor="middle" style="font-size:15.5px;">仲裁部件</text><text class="f-s" x="84.0" y="152.0" text-anchor="middle" style="font-size:13.5px;">总线控制器</text><rect class="f-box f-acc" x="210" y="40" width="92" height="52" rx="11"/><text class="f-t" x="256.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备0</text><path class="f-arr" d="M306 66 L318 66" style="stroke:var(--muted);"/><path d="M318 66 L308.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M318 66 L308.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="322" y="40" width="92" height="52" rx="11"/><text class="f-t" x="368.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备1</text><path class="f-arr" d="M418 66 L430 66" style="stroke:var(--muted);"/><path d="M430 66 L420.3 71.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M430 66 L420.3 60.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="434" y="40" width="92" height="52" rx="11"/><text class="f-t" x="480.0" y="72.0" text-anchor="middle" style="font-size:15px;">设备2</text><path class="f-arr" d="M144 112 L180 112 L180 66 L202 66"/><path d="M202 66 L192.3 71.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M202 66 L192.3 60.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="356" y="116" text-anchor="middle" style="font-size:13.5px;">链式查询：授权线串行传递，离仲裁最近者优先（固定优先级）</text><text class="f-s" x="356" y="146" text-anchor="middle" style="font-size:13.5px;">计数器定时查询：计数器轮询，续计则机会均等</text><text class="f-s" x="356" y="176" text-anchor="middle" style="font-size:13.5px;">独立请求：每设备一对请求/授权线，最快但线最多</text><text class="f-lab" x="280" y="224" text-anchor="middle" style="font-size:14.5px;">响应最快 = 独立请求；线最少 = 链式；机会均等 = 计数器续计</text></svg></button><figcaption><b>看图记：</b>仲裁三方式：<b>链式</b>线少、优先级固定（近者优先）；<b>计数器</b>续计机会均等；<b>独立请求</b>最快但线最多。</figcaption></figure></div></div>
           </div>
           <details class="more bank-fold" id="ch7-s2-bank-low">
             <summary>练思想·变式 4 道 · 可能考做完再练</summary>
             <h3 class="bank-kp">考点7.8 总线定义与用途（问答必背）（1道）</h3>
-            <div class="ex"><div class="q"><span class="badge b-var">练思想·变式</span>练：题7.8-2【选择档·改编】 下列关于总线的说法正确的是：A. 总线只是许多根传输线　B. 数据总线单向传送　C. 总线包括传输线与信息传输协议，借助于总线实现地址、数据和控制信息交换　D. 地址总线双向传送</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：A 丢协议，B 数据总线双向，D 地址总线单向（CPU 发出）。选 C。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址总线单向由主设备发出找谁，数据总线双向搬数据，控制总线传送读、写、请求、应答等控制信号；三组线连接CPU、主存与I/O接口">
-<rect class="f-box f-acc" x="24" y="62" width="110" height="196" rx="11"/><text class="f-t" x="79" y="154" text-anchor="middle" style="font-size:19px;">CPU</text><text class="f-s" x="79" y="178" text-anchor="middle" style="font-size:12.5px;">内部总线在它里面</text>
-<rect class="f-box" x="425" y="42" width="110" height="84" rx="11"/><text class="f-t" x="480" y="80" text-anchor="middle" style="font-size:17px;">主存</text><text class="f-s" x="480" y="102" text-anchor="middle" style="font-size:13px;">存指令和数据</text>
-<rect class="f-box" x="425" y="194" width="110" height="84" rx="11"/><text class="f-t" x="480" y="230" text-anchor="middle" style="font-size:17px;">I/O 接口</text><text class="f-s" x="480" y="252" text-anchor="middle" style="font-size:13px;">接外设</text>
-<path d="M392 84 L392 236" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none"/>
-<path d="M392 84 L425 84 M392 236 L425 236" style="stroke:var(--muted);stroke-width:2;fill:none"/>
-<text class="f-t" x="262" y="76" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向：找谁</text>
-<path d="M134 88 L392 88 M134 96 L392 96 M134 104 L392 104" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 96 L372 96" style="stroke:var(--accent);stroke-width:3;fill:none"/><path d="M372 96 L360 90 M372 96 L360 102" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="124" text-anchor="middle" style="font-size:13px;">一般 CPU 发出；DMA 传送时 DMA 控制器发出</text>
-<text class="f-t" x="262" y="150" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向：搬数据</text>
-<path d="M134 162 L392 162 M134 170 L392 170 M134 178 L392 178" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M170 170 L356 170 M356 170 L344 164 M356 170 L344 176 M356 170 L170 170 M170 170 L182 164 M170 170 L182 176" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
-<text class="f-t" x="262" y="216" text-anchor="middle" style="font-size:15.5px;">控制总线 · 读/写/请求/应答</text>
-<path d="M134 228 L392 228 M134 236 L392 236 M134 244 L392 244" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<path d="M196 236 L372 236 M372 236 L360 230 M372 236 L360 242 M330 236 L170 236 M170 236 L182 230 M170 236 L182 242" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
-<text class="f-s" x="262" y="264" text-anchor="middle" style="font-size:13px;">每根控制线方向各自定，不是整组单向</text>
-<text class="f-s" x="280" y="296" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线，连接 CPU、主存与 I/O</text>
-</svg></button><figcaption><b>看图记：</b>总线不是一根线，是<b>三组并排的线</b>：<b>地址</b>（单向，CPU 发出找谁）、<b>数据</b>（双向搬数据）、<b>控制</b>（读/写命令）。</figcaption></figure></div></div>
+            <div class="ex"><div class="q"><span class="badge b-var">练思想·变式</span>练：题7.8-2【选择档·改编】 下列关于总线的说法正确的是：A. 总线只是许多根传输线　B. 数据总线单向传送　C. 总线包括传输线与信息传输协议，借助于总线实现地址、数据和控制信息交换　D. 地址总线双向传送</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：A 丢协议，B 数据总线双向，D 地址总线单向（CPU 发出）。选 C。</p><figure class="fig" data-qfig="sysbus"><button type="button" class="fig-zoom" aria-label="放大看图：系统总线三组线长什么样"><svg viewBox="0 0 560 320" role="img" aria-label="系统总线三组线：地址、数据、控制三组线并排，CPU、主存与I/O接口每个都同时接上三组线，三组之间互不相连；地址单向由主设备发出找谁，数据双向搬数据，控制传送读、写、请求、应答等信号">
+<text class="f-t" x="210" y="32" text-anchor="middle" style="font-size:15.5px;">地址总线 · 单向</text>
+<text class="f-s" x="210" y="54" text-anchor="middle" style="font-size:12.5px;">找谁 · 一般 CPU 发出</text>
+<path d="M202 100 L202 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 100 L210 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M218 100 L218 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="330" y="32" text-anchor="middle" style="font-size:15.5px;">数据总线 · 双向</text>
+<text class="f-s" x="330" y="54" text-anchor="middle" style="font-size:12.5px;">搬数据</text>
+<path d="M322 100 L322 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M330 100 L330 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M338 100 L338 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<text class="f-t" x="450" y="32" text-anchor="middle" style="font-size:15.5px;">控制总线</text>
+<text class="f-s" x="450" y="54" text-anchor="middle" style="font-size:12.5px;">读 · 写 · 请求 · 应答</text>
+<path d="M442 100 L442 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M450 100 L450 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M458 100 L458 260" style="stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;fill:none"/>
+<path d="M210 128 L210 152 M210 152 L204 143 M210 152 L216 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 128 L330 152 M330 128 L324 137 M330 128 L336 137 M330 152 L324 143 M330 152 L336 143" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 128 L442 152 M442 152 L437 144 M442 152 L447 144 M458 152 L458 128 M458 128 L453 136 M458 128 L463 136" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<path d="M210 208 L210 232 M210 232 L204 223 M210 232 L216 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M330 208 L330 232 M330 208 L324 217 M330 208 L336 217 M330 232 L324 223 M330 232 L336 223" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/>
+<path d="M442 208 L442 232 M442 232 L437 224 M442 232 L447 224 M458 232 L458 208 M458 208 L453 216 M458 208 L463 216" style="stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;fill:none"/>
+<rect class="f-box f-acc" x="24" y="78" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="107" style="font-size:17px;">CPU</text>
+<text class="f-s" x="110" y="106" style="font-size:12.5px;">内部总线在它里面</text>
+<rect class="f-box" x="24" y="158" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="187" style="font-size:17px;">主存</text>
+<text class="f-s" x="110" y="186" style="font-size:12.5px;">存指令和数据</text>
+<rect class="f-box" x="24" y="238" width="512" height="44" rx="11"/>
+<text class="f-t" x="44" y="267" style="font-size:17px;">I/O 接口</text>
+<text class="f-s" x="140" y="266" style="font-size:12.5px;">接外设</text>
+<rect x="199" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="199" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="319" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="120" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="156" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="200" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<rect x="439" y="236" width="22" height="4" rx="2" style="fill:var(--accent)"/>
+<text class="f-s" x="280" y="306" text-anchor="middle" style="font-size:14.5px;">系统总线 = 地址 / 数据 / 控制三组线（每组都是多根线并排）</text>
+</svg></button><figcaption><b>看图记：</b>三组线并排竖着走，<b>CPU、主存、I/O 每个都同时接上三组</b>（横杠＝接上），<b>三组之间互不相连</b>。谁连谁：地址组连三方、只往下发「找谁」（一般 CPU 发出，DMA 传送时 DMA 控制器发出）；数据组连三方、双向搬数据；控制组连三方、传读/写/请求/应答，每根线方向各自定。</figcaption></figure></div></div>
             <h3 class="bank-kp">考点7.10 总线通信定时：同步、异步握手、半同步等待线（2道）</h3>
             <div class="ex"><div class="q"><span class="badge b-var">练思想·变式</span>练：题7.10-1【选择档·自编】 同步、异步结合方式（半同步）定时方式与同步定时方式的主要区别是：A. 半同步没有统一时钟，靠握手信号协调　B. 半同步多一根等待线 WAIT，未准备好时插入等待周期　C. 半同步使用计数器轮流查询设备　D. 半同步每设备各用各的时钟</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：A 是异步定时，C 是计数器定时查询（仲裁），D 说反了——同步是统一时钟。选 B。（答题写源文名“同步、异步结合方式”，半同步为理解说法。）</p><figure class="fig" data-qfig="bustiming"><button type="button" class="fig-zoom" aria-label="放大看图：总线定时：同步/异步/半同步"><svg viewBox="0 0 560 224" role="img" aria-label="总线定时：同步/异步/半同步"><rect class="f-box f-acc" x="24" y="26" width="512" height="52" rx="11"/><text class="f-t" x="44" y="58.0" text-anchor="start" style="font-size:16.5px;">同步定时</text><text class="f-s" x="220" y="57.0" text-anchor="start" style="font-size:14.5px;">统一时钟节拍</text><rect class="f-box" x="24" y="90" width="512" height="52" rx="11"/><text class="f-t" x="44" y="122.0" text-anchor="start" style="font-size:16.5px;">异步定时</text><text class="f-s" x="220" y="121.0" text-anchor="start" style="font-size:14.5px;">请求/应答握手协调</text><rect class="f-box f-warm" x="24" y="154" width="512" height="52" rx="11"/><text class="f-t" x="44" y="186.0" text-anchor="start" style="font-size:16.5px;">半同步</text><text class="f-s" x="220" y="185.0" text-anchor="start" style="font-size:14.5px;">同步 + WAIT 等待线</text></svg></button><figcaption><b>看图记：</b><b>同步</b>靠统一时钟，<b>异步</b>靠握手信号，<b>半同步</b>在同步基础上多一根 <b>WAIT</b> 等待线。</figcaption></figure><p>坑（Q17）：“同步速度一定比异步慢”是错的——同步时序规整、控制简单，但传送周期须照顾最慢设备；异步周期可变、快设备不必陪等，但总线复杂、成本高。快慢取决于时钟与设备速度，不能用“一定”判。按传输内容划分（同步传地址、异步传数据）或按用途划分（同步用于 I/O 总线、异步只用于内存总线）也都是错的——定时只分协调方式：共用时钟还是握手。CPU 内部控制方式四种（同步/异步/联合/人工控制，教材 3.3.2）与总线通信定时是两回事，别混答。</p></div></div>
             <div class="ex"><div class="q"><span class="badge b-var">练思想·变式</span>练：题7.10-2【选择档·改编】 总线周期的四个阶段按顺序是：A. 寻址从设备→总线申请分配→数据传输→结束操作　B. 总线申请分配→寻址从设备→数据传输→结束操作　C. 数据传输→寻址从设备→总线申请分配→结束操作　D. 总线申请分配→数据传输→寻址从设备→结束操作</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：先申请分配到总线使用权，再寻址从设备，然后数据传输，最后结束操作。选 B。申请分配在寻址之前——没拿到总线就不能寻址。</p><figure class="fig" data-qfig="buscycle"><button type="button" class="fig-zoom" aria-label="放大看图：总线周期四阶段"><svg viewBox="0 0 560 110" role="img" aria-label="总线周期四阶段"><rect class="f-box" x="24.0" y="26" width="105.5" height="66" rx="11"/><text class="f-t" x="76.75" y="55.0" text-anchor="middle" style="font-size:16.5px;">申请分配</text><text class="f-s" x="76.75" y="79.0" text-anchor="middle" style="font-size:13.5px;">仲裁</text><path class="f-arr" d="M132.5 59.0 L156.5 59.0"/><path d="M156.5 59.0 L146.8 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M156.5 59.0 L146.8 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="159.5" y="26" width="105.5" height="66" rx="11"/><text class="f-t" x="212.25" y="55.0" text-anchor="middle" style="font-size:16.5px;">寻址从设备</text><text class="f-s" x="212.25" y="79.0" text-anchor="middle" style="font-size:13.5px;">找谁</text><path class="f-arr" d="M268.0 59.0 L292.0 59.0"/><path d="M292.0 59.0 L282.3 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M292.0 59.0 L282.3 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-acc" x="295.0" y="26" width="105.5" height="66" rx="11"/><text class="f-t" x="347.75" y="55.0" text-anchor="middle" style="font-size:16.5px;">数据传输</text><text class="f-s" x="347.75" y="79.0" text-anchor="middle" style="font-size:13.5px;">搬数据</text><path class="f-arr" d="M403.5 59.0 L427.5 59.0"/><path d="M427.5 59.0 L417.8 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M427.5 59.0 L417.8 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="430.5" y="26" width="105.5" height="66" rx="11"/><text class="f-t" x="483.25" y="55.0" text-anchor="middle" style="font-size:16.5px;">结束操作</text><text class="f-s" x="483.25" y="79.0" text-anchor="middle" style="font-size:13.5px;">释放总线</text></svg></button><figcaption><b>看图记：</b>总线周期顺序：<b>申请分配 → 寻址从设备 → 数据传输 → 结束操作</b>。总线 = 传输线 + 传输协议。</figcaption></figure></div></div>
