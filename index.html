@@ -2164,6 +2164,90 @@ body.fig-open .v32-tools{display:none!important}
         .exam-direct>.sheet-ex:nth-of-type(4){animation-delay:.18s}
       }
     </style>
+    <style id="v43-trunk">
+      /* v43 主干严格检查：每节只留一条主线直接显示——
+         一句话 → 题型/原题弹题 → 图与判据 → 必做/可能考题。
+         冗余说明一律二级折叠：深讲（为什么/例子/易混）、考试盒的
+         认词/怎么答/易错/依据、变式与保险题。内容不删，点开都在；
+         打印时仍自动全展开（beforeprint 已有逻辑）。 */
+      .deep>summary{cursor:pointer;pointer-events:auto}
+      .deep>summary::after{content:"展开 ▾";float:right;color:var(--muted);font-weight:500;font-size:13.5px}
+      .deep[open]>summary::after{content:"收起 ▴"}
+      details.exam-more,details.trunk-low{margin-top:10px}
+      details.exam-more>summary,details.trunk-low>summary{
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        min-height:44px;padding:8px 14px;cursor:pointer;list-style:none;
+        border:1.5px dashed var(--line);border-radius:12px;
+        color:var(--muted);font-weight:700;font-size:14.5px;background:transparent}
+      details.exam-more>summary::-webkit-details-marker,
+      details.trunk-low>summary::-webkit-details-marker{display:none}
+      details.exam-more>summary::after,details.trunk-low>summary::after{
+        content:"展开 ▾";flex:none;font-weight:600;font-size:13px}
+      details.exam-more[open]>summary::after,
+      details.trunk-low[open]>summary::after{content:"收起 ▴"}
+      details.exam-more>summary:active,details.trunk-low>summary:active{
+        background:var(--accent);color:#fff}
+      details.exam-more .exam-row:first-of-type{margin-top:6px}
+      details.trunk-low .ex:first-of-type{margin-top:12px}
+      .bank-fold>summary{font-weight:800}
+      @media (prefers-reduced-motion: no-preference){
+        details.exam-more[open]>*:not(summary),
+        details.trunk-low[open]>*:not(summary),
+        details.deep[open]>*:not(summary){
+          animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+      }
+    </style>
+    <style id="v44-comic">
+      /* v44 学漫画降阅读成本：不加字，只改分镜——
+         一节一格粗框、一句话是旁白框、图是画面、判据一条一格带编号、
+         口诀是气泡、题目是最后一格。眼睛只走一条线：旁白→画面→判据→题。
+         网点只铺在判据格底纹，强调色只给编号和必考签，不堆装饰。 */
+      section.card{border:2px solid var(--ink);border-radius:18px;
+        box-shadow:6px 6px 0 var(--accent-soft)}
+      .sec-head h2{font-weight:800;letter-spacing:.01em}
+      .oneline{background:var(--panel);border:2px solid var(--ink);
+        border-left:10px solid var(--accent);border-radius:4px 14px 14px 4px;
+        font-weight:600;line-height:1.65}
+      .fig{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+      .judge{gap:10px;counter-reset:judge}
+      .judge li{counter-increment:judge;border:1.5px solid var(--ink);
+        border-radius:12px;padding:12px 14px 12px 48px;line-height:1.65;
+        background-color:var(--panel);
+        background-image:radial-gradient(circle,var(--line) 1px,transparent 1.3px);
+        background-size:11px 11px}
+      .judge li::before{content:counter(judge);left:12px;top:12px;
+        width:24px;height:24px;border-radius:50%;background:var(--accent);
+        color:#fff;font-weight:800;font-size:13.5px;line-height:24px;
+        text-align:center}
+      @media (min-width:900px){
+        .judge{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+      }
+      .must,.mnemonic{border:2px solid var(--ink);border-radius:16px;
+        position:relative;line-height:1.65}
+      .mnemonic::after{content:"";position:absolute;left:34px;bottom:-11px;
+        width:16px;height:16px;background:inherit;
+        border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+        transform:rotate(45deg) skew(12deg,12deg)}
+      .exam-box{border:2px solid var(--ink);border-radius:14px}
+      .exam-head b{display:inline-block;background:var(--accent);color:#fff;
+        padding:2px 10px;border-radius:6px;transform:rotate(-1deg)}
+      .drill .ex,.practice .ex{border:2px solid var(--ink);border-radius:14px;
+        box-shadow:4px 4px 0 var(--accent-soft);padding:16px}
+      .drill .ex .q,.practice .ex .q{font-size:17px;font-weight:600;line-height:1.65}
+      .badge{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--accent-soft)}
+      mark.kw{background:var(--accent-soft);
+        text-decoration:underline;text-decoration-thickness:3px;
+        text-decoration-color:var(--accent);text-underline-offset:3px}
+      #homeWrap p{border-left:6px solid var(--accent);padding-left:12px;
+        line-height:1.65}
+      @media (max-width:560px){
+        section.card{box-shadow:4px 4px 0 var(--accent-soft)}
+        .drill .ex,.practice .ex{box-shadow:3px 3px 0 var(--accent-soft);padding:14px}
+      }
+      @media print{
+        section.card,.drill .ex,.practice .ex{box-shadow:none}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -2203,7 +2287,7 @@ body.fig-open .v32-tools{display:none!important}
             <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。金底是大题章。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-write">要写</span> 考试亲手写的名词、简答、伪代码骨架；<span class="badge b-var">练思想·变式</span> 同考点换问法，只看关键行；<span class="badge b-ins">保险</span> 低概率，时间紧跳过。</p>
             <p>刷法：先只做 ★ 和可能考，做错回看对应判据；最后扫速记，能闭卷说出为什么才算过关。</p>
-            <p><b>怎么点：</b>动画先播放走完一遍，也可点任意一拍单独看；图里的部件块、文中带点线的概念词、名词卡都能点，讲解在屏幕中间弹出（像什么、干什么），不用再点按钮：相关例题直接跟在讲解下面（可能考题在最上、低优先级折叠成二级按钮）；「原题出处」直接是按钮，点开就是原题（标了优先级），不用上下滑找；配图点一下放大。题目先自己做，再点开答案。</p>
+            <p><b>怎么点：</b>图块、点线词、名词卡都能点——讲解居中弹出，例题跟在下面；「原题出处」点开就是题。先做，再看答案。</p>
           </div>
         </section>
 
@@ -2286,7 +2370,7 @@ body.fig-open .v32-tools{display:none!important}
             <tr><td>名词解释</td><td>微命令与微操作、微指令、微程序（复习课名词池里的本章词，范文在④，背下来能直接写）</td><td><a href="#ch3-micro">④</a> <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>问答</td><td>CPU 四部分、PC / IR 作用与取指—译码—执行循环、六个工作周期、三级时序、SUB R2,R3 微操作序列</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> <a href="#ch3-cycle">③</a> <a href="#ch3-ex">⑥</a></td></tr>
           </table>
-          <p style="color:var(--muted);font-size:14.5px">33 道题按这张表穿插在①–⑤每步末尾，学完一步马上做；每步顶部的「★ 考试怎么考」五格直接摊开，学这步前扫一遍；其中「原题出处」是按钮，点开直接弹原题做（每题标优先级），不用再去题库里翻编号。</p>
+          <p style="color:var(--muted);font-size:14.5px">33 道题按这张表穿插在①–⑤每步末尾，学完一步马上做；每步先看题型和原题、再看判据、马上做必做题，深讲和变式/保险折在后面卡住再看；其中「原题出处」是按钮，点开直接弹原题做（每题标优先级），不用再去题库里翻编号。</p>
           <details class="more"><summary>覆盖核对：这一页 = 精简版第3章（考点 3.1–3.6）· 过关标准</summary>
           <table class="cmp">
             <tr><th>精简版考点</th><th>内容</th><th>在这页哪一步</th></tr>
@@ -3936,6 +4020,12 @@ body.fig-open .v32-tools{display:none!important}
           <div class="sec-head"><h2>⑤ 四种传送方式对比</h2></div>
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>从 CPU 全程盯着到完全放手：<b>程序查询 → 程序中断 → DMA → 通道</b>，CPU 越来越省力。</div>
+          <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>选择判读 + 对比问答</span></div><div class="exam-rows">
+            <div class="exam-row"><span class="exam-k">题型</span><p><b>选择 + 问答</b>：四种方式谁主动、CPU 参与多少、适用什么设备；哪种效率最低为什么。</p></div>
+            <div class="exam-row"><span class="exam-k">认词 · 套路</span><p><mark class="kw">反复查状态、原地等待</mark>→程序查询；<mark class="kw">就绪才打断、逐字搬运靠 CPU</mark>→程序中断；<mark class="kw">成块直达、只管首尾</mark>→DMA；<mark class="kw">只发命令、专用处理器管 I/O</mark>→通道。</p></div>
+            <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>按 CPU 参与程度递减排四种：查询 → 中断 → DMA → 通道，每种一句「谁主动 + CPU 干多少」。</p></div>
+            <div class="exam-row trap"><span class="exam-k">易错点</span><p>中断方式每传一个数据仍靠 CPU 亲自搬；DMA 成块传送不经 CPU 逐字搬。效率最低是程序查询，不是中断。</p></div>
+          </div></div>
 <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：四种传送方式对比图：查询中断DMA通道的CPU参与程度递减"><svg viewBox="0 0 560 252" role="img" aria-label="四种传送方式对比图：查询中断DMA通道的CPU参与程度递减"><defs><marker id="figArrow11" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-lab" x="280" y="22" text-anchor="middle">CPU 参与程度（条长为示意）</text><text class="f-t" x="86" y="60" text-anchor="end">程序查询</text><rect class="f-bar f-b1" x="98" y="34" width="470" height="36" rx="9"/><text class="f-bar-t" x="558" y="59" text-anchor="end">CPU 反复查、全程等</text><text class="f-t" x="86" y="112" text-anchor="end">程序中断</text><rect class="f-bar f-b2" x="98" y="86" width="320" height="36" rx="9"/><text class="f-bar-t" x="408" y="111" text-anchor="end">就绪才打断，逐字搬</text><text class="f-t" x="86" y="164" text-anchor="end">DMA</text><rect class="f-bar f-b3" x="98" y="138" width="150" height="36" rx="9"/><text class="f-s" x="548" y="164" text-anchor="end">成块直达，只管首尾</text><text class="f-t" x="86" y="216" text-anchor="end">通道</text><rect class="f-bar f-b4" x="98" y="190" width="70" height="36" rx="9"/><text class="f-s" x="548" y="216" text-anchor="end">只发命令，最省力</text></svg></button><figcaption><b>看图记：</b>一条线记四种：<b>查询 → 中断 → DMA → 通道</b>，CPU 越来越省力；查询效率最低（反复查、原地等），高速成块用 DMA。</figcaption></figure>
 
           <div class="tbl-wrap"><table class="cmp">
@@ -4694,6 +4784,12 @@ consumer(){ while(1){
           <div class="sec-head"><h2>① 鸿蒙四论点：先背论点句</h2></div>
           <div><span class="badge b-star">★ 必看</span><span class="badge b-write">要写</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>鸿蒙是面向万物互联的分布式操作系统：<b>分布式软总线、微内核、分布式任务调度、一次开发多端部署</b>，四句就是论述的四个得分点。</div>
+          <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>论述二选一，鸿蒙首选</span></div><div class="exam-rows">
+            <div class="exam-row"><span class="exam-k">题型</span><p><b>论述题二选一</b>：前沿技术方向，鸿蒙是首选备题；先背四论点句，再照②的骨架展开。</p></div>
+            <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>四论点固定顺序：<mark class="kw">分布式软总线 → 微内核 → 分布式任务调度 → 一次开发多端部署</mark>，每条配一句「解决什么问题」。</p></div>
+            <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>定义一段 → 四论点各一段（是什么 + 解决什么问题）→ 联系课程收尾：管理对象从一台机器扩到多台设备，核心仍是资源管理。</p></div>
+            <div class="exam-row trap"><span class="exam-k">易错点</span><p>只列四个名词不展开丢分；微内核是服务移出内核、故障隔离，别和宏内核（服务都在内核态）写反。</p></div>
+          </div></div>
           <ul class="judge">
             <li><b>分布式软总线</b>：把多台设备连成一个逻辑整体，设备之间像在同一台机器上一样发现、连接和传输数据，解决多设备协同的连接问题。</li>
             <li><b>微内核</b>：内核只保留最基本的调度、内存和通信机制，文件系统、驱动等服务移到用户态运行，单个服务故障不易拖垮整个系统，安全性和可靠性更高。（与第1章宏内核/强内核对照：宏内核服务都在内核态，效率高但故障影响面大。）</li>
@@ -8172,6 +8268,161 @@ var EX_DEEP = [["先分信号和动作：微命令是控制器发出的控制信
           $("bsAll").addEventListener("click", function () { bsIdx = bsSteps.length - 1; bsRender(); });
           bsStart();
         }
+      })();
+    </script>
+    <script>
+      /* v43 主干严格检查（逻辑 / 覆盖 / 折叠）：
+         查出的问题——①深讲 80 处默认摊开且 summary 被锁死不能折，
+         还挡在判据和题之间；②考试盒五格全摊开，认词/怎么答/易错/
+         依据与判据重复占主干；③变式/保险题与必做题同级直接显示，
+         个别节直达题里只有保险/变式、可能考题全埋在题库折叠里；
+         ④题库折叠标题没把「可能考先练」说在前面，打开后变式也摊开。
+         修法——主干只留：一句话 → 题型/原题弹题 → 图与判据 →
+         必做/可能考题（按优先级排序、直接显示）；其余全部二级折叠，
+         内容一条不删。概念弹层（v42 直接摊开）不在本次范围，不动。 */
+      (function () {
+        function badgeText(ex) {
+          var b = ex.querySelector(".q .badge");
+          return b ? b.textContent.trim() : "";
+        }
+        function rank(ex) {
+          var t = badgeText(ex);
+          if (/可能考|必做|必看|要写/.test(t)) return 0;
+          if (/保险/.test(t)) return 2;
+          return 1;
+        }
+        function directEx(box) {
+          return Array.prototype.filter.call(box.children, function (c) {
+            return c.classList && c.classList.contains("ex");
+          });
+        }
+        function foldLow(box, foldAll) {
+          var exs = directEx(box).map(function (ex, i) {
+            return { ex: ex, r: rank(ex), i: i };
+          }).sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+          exs.forEach(function (x) { box.appendChild(x.ex); });
+          var hi = exs.filter(function (x) { return x.r === 0; });
+          var lo = exs.filter(function (x) { return x.r > 0; });
+          if (!hi.length && lo.length && !foldAll) lo = lo.slice(1);
+          if (!lo.length) return;
+          var d = document.createElement("details");
+          d.className = "trunk-low";
+          var s = document.createElement("summary");
+          s.textContent = "低优先级 " + lo.length + " 道（变式/保险）· 可能考做完再练";
+          d.appendChild(s);
+          box.insertBefore(d, lo[0].ex);
+          lo.forEach(function (x) { d.appendChild(x.ex); });
+        }
+
+        /* ③ 覆盖：直达题里没有高优先级、题库里却有可能考的节，
+           把第一道可能考提到直达区——重要题不能全埋在折叠里。 */
+        document.querySelectorAll("section.card").forEach(function (sec) {
+          var drill = sec.querySelector(":scope > .drill");
+          var bank = sec.querySelector(":scope > .bank-fold");
+          if (!drill || !bank) return;
+          var drillEx = directEx(drill);
+          if (!drillEx.length) return;
+          if (drillEx.some(function (ex) { return rank(ex) === 0; })) return;
+          var cand = directEx(bank).filter(function (ex) {
+            return rank(ex) === 0;
+          })[0];
+          if (cand) drill.appendChild(cand);
+        });
+
+        /* ③ 排序 + 低优先级折叠：必做/可能考直接显示在上，
+           变式/保险折成二级；加练节与保险练整组都是低优先级，全折。 */
+        document.querySelectorAll("section.card > .drill").forEach(function (drill) {
+          var sec = drill.closest("section.card");
+          var h = sec && sec.querySelector("h2");
+          foldLow(drill, !!(h && /加练/.test(h.textContent)));
+        });
+        document.querySelectorAll("section.card > .practice").forEach(function (blk) {
+          var h = blk.querySelector("h3");
+          foldLow(blk, !!(h && /保险/.test(h.textContent)));
+        });
+
+        /* ② 考试盒：题型 + 原题弹题直接显示（重要的在上面），
+           认词/怎么答/易错/依据是二级说明，折成一个按钮。 */
+        document.querySelectorAll("section.card .exam-box").forEach(function (box) {
+          var rows = box.querySelector(".exam-rows");
+          if (!rows) return;
+          var secondary = Array.prototype.filter.call(rows.children, function (row) {
+            var k = row.querySelector(".exam-k");
+            return k && /认词|怎么答|易错|依据/.test(k.textContent);
+          });
+          if (!secondary.length) return;
+          var d = document.createElement("details");
+          d.className = "exam-more";
+          var s = document.createElement("summary");
+          s.textContent = "认词 · 怎么答 · 易错（做题前扫一眼）";
+          d.appendChild(s);
+          rows.insertBefore(d, secondary[0]);
+          secondary.forEach(function (row) { d.appendChild(row); });
+        });
+
+        /* ① 深讲：默认折叠，并从判据与题之间挪到题后面——
+           先学主干、马上做题，卡住再展开为什么/例子/易混。 */
+        document.querySelectorAll("section.card > details.deep").forEach(function (deep) {
+          deep.removeAttribute("open");
+          var sum = deep.querySelector("summary");
+          if (sum) sum.textContent = "深讲：为什么 · 例子 · 易混对照（卡住再看）";
+          var sec = deep.parentElement;
+          var bank = sec.querySelector(":scope > .bank-fold");
+          if (bank) { sec.insertBefore(deep, bank); return; }
+          var drills = sec.querySelectorAll(":scope > .drill, :scope > .practice");
+          var last = drills[drills.length - 1];
+          if (last && last.nextSibling) sec.insertBefore(deep, last.nextSibling);
+          else if (last) sec.appendChild(deep);
+        });
+
+        /* ④ 题库：标题先说可能考道数；打开后可能考直接显示，
+           变式/保险整段再折一层，不和可能考同级摊开。 */
+        document.querySelectorAll("details.bank-fold").forEach(function (bank) {
+          var exs = directEx(bank);
+          var hi = exs.filter(function (ex) { return rank(ex) === 0; }).length;
+          var lo = exs.length - hi;
+          var sum = bank.querySelector("summary");
+          if (sum) {
+            sum.textContent = hi
+              ? "★ 题库可能考 " + hi + " 道 · 先练这批" +
+                (lo ? "（变式/保险 " + lo + " 道折在里面）" : "")
+              : "题库题 " + exs.length + " 道（变式/保险 · 可能考做完再练）";
+          }
+          var kids = Array.prototype.slice.call(bank.children);
+          var group = null;
+          kids.forEach(function (kid) {
+            if (kid.classList && kid.classList.contains("bank-phase")) {
+              group = /变式|保险/.test(kid.textContent) ? [] : null;
+              if (group) {
+                var d = document.createElement("details");
+                d.className = "trunk-low";
+                var s = document.createElement("summary");
+                s.textContent = kid.textContent.trim();
+                d.appendChild(s);
+                bank.insertBefore(d, kid);
+                group.push(d);
+                kid.remove();
+              }
+              return;
+            }
+            if (group && kid.tagName !== "SUMMARY") group[0].appendChild(kid);
+          });
+        });
+      })();
+    </script>
+    <script>
+      /* v44 续：章节导语段与一句话、考试地图重复占主干，折成二级；
+         主干只留旁白（一句话）→ 口诀气泡 → 考试地图。 */
+      (function () {
+        document.querySelectorAll("section.card > .lead").forEach(function (lead) {
+          var d = document.createElement("details");
+          d.className = "trunk-low";
+          var s = document.createElement("summary");
+          s.textContent = "本章讲什么（展开）";
+          d.appendChild(s);
+          lead.parentElement.insertBefore(d, lead);
+          d.appendChild(lead);
+        });
       })();
     </script>
 </body>
