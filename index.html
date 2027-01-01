@@ -2846,7 +2846,14 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           </div>
           <p id="lvlText" style="margin-top:10px">速记：一条指令几个工作周期，一个工作周期几个节拍，节拍内设工作脉冲。</p>
           <p class="mnemonic"><b>口诀：取、执必有，其余按需；大阶段 → 时钟滴答 → 敲钟时刻。</b>前半句管六周期，后半句管三级时序。</p>
-          
+          <h3>访存信号先认字母：<mark class="kw">MREQ# / RD# / WR#</mark></h3>
+          <p>这三个都是 CPU 发出的<mark class="kw">控制信号</mark>，名字就是英文缩写；末尾的 <b>#</b> 表示<mark class="kw">低电平有效</mark>——<b>等于 0 才算这个动作发生，等于 1 就是没发生</b>，和平时「1 表示有」正好反着读。</p>
+          <div class="vs">
+            <div class="vs-row"><div class="vs-cell"><b>MREQ#</b>＝Memory Request，<b>存储器请求</b>（访存信号）：<b>=0 正在访问存储器</b>；=1 不访存。</div><div class="vs-cell"><b>RD#</b>＝Read，<b>读信号</b>：<b>=0 正在读</b>（数据从存储器进 CPU）；=1 没在读。</div></div>
+            <div class="vs-row"><div class="vs-cell"><b>WR#</b>＝Write，<b>写信号</b>：<b>=0 正在写</b>（数据从 CPU 进存储器）；=1 没在写。</div><div class="vs-cell"><b>判读顺序：先看 MREQ#</b> 定是不是访存，<b>再看 RD# / WR# 哪个是 0</b> 定读还是写。</div></div>
+          </div>
+          <div class="must"><b>套到题上：MREQ#＝0、RD#＝0、WR#＝1</b>——MREQ#＝0 先定「在访存」，RD#＝0 定「在读」，WR#＝1 只是「没在写」（不是正在写）。所以是<b>正在读存储器，选 B</b>；不是访问 I/O（MREQ# 管的是存储器），也不是未访存。反过来 <b>MREQ#＝0、RD#＝1、WR#＝0</b> 就是写存储器；<b>MREQ#＝1</b> 无论读写信号如何，都是不访存。</div>
+
           <details class="more"><summary>保险计算：主频、时钟周期、MIPS（时间紧可跳）</summary>
           <p>公式链：时钟周期 T＝1/主频；指令周期＝每指令时钟数×T；MIPS＝主频÷每指令时钟数（主频用 MHz 时直接除）。MIPS 只数指令条数、不区分指令难易，不同指令集之间不能单独拿来比性能。</p>
           <div class="calcrow">
