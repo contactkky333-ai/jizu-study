@@ -15041,9 +15041,12 @@ return 0;
     </script>
     <script>
       /* v100 非线性动画：答案、折叠、换页都走苹果式曲线——
-         展开高度滑行（快起步、长减速），按压由 CSS 弹簧回弹，
-         换页淡入上浮带轻微过冲。只动动画，不动内容与状态逻辑；
-         弹层内的展开仍走原有 pinSheet + panelIn，不抢它的高度。 */
+         展开/收起高度滑行（快起步、长减速），按压由 CSS 弹簧回弹，
+         换页淡入上浮带轻微过冲。只动动画，不动内容与状态逻辑。
+         v103 修：展开起始高度曾误取全高（动画被跳过、内容瞬间顶出），
+         弹层内答案曾被排除在动画外（收起瞬间消失、界面跳）——
+         现页面与弹层统一滑行，弹层先钉顶边只向下长，标题不被顶走；
+         展开区在视口上方时同步补偿滚动，下方阅读位置不动。 */
       (function () {
         var reduced = window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15051,41 +15054,109 @@ return 0;
         var SPRING = "cubic-bezier(.3,1.28,.36,1)";
 
         function animateHeight(el, from, to, done) {
-          if (el._v100anim) { el._v100anim.cancel(); el._v100anim = null; }
-          if (reduced || !el.animate || from === to) {
+          /* 中途反向（收起中又点开/鼠标回来）：从当前高度接着滑，不跳回全高 */
+          if (el._v100anim) {
+            from = el.getBoundingClientRect().height;
+            el._v100anim.cancel(); el._v100anim = null;
+          }
+          if (reduced || !el.animate || Math.abs(to - from) < 1) {
             if (done) done();
             return;
           }
-          var dur = Math.min(580, Math.max(270, Math.abs(to - from) * 0.5));
+          var dur = Math.min(620, Math.max(300, Math.abs(to - from) * 0.55));
           var prevOverflow = el.style.overflow;
+          var prevMinH = el.style.minHeight;
           el.style.overflow = "hidden";
+          el.style.minHeight = "0px"; /* flex 子项默认不肯缩到内容以下 */
           var opening = to > from;
+          /* 答案块的 margin-top 一起滑到 0，免得播完 display:none 再 snap 一截 */
+          var mt = 0;
+          if (el.classList && (el.classList.contains("a") ||
+              el.classList.contains("sheet-ex-a") ||
+              el.classList.contains("qpop-low-panel"))) {
+            mt = parseFloat(window.getComputedStyle(el).marginTop) || 0;
+          }
+          var mtFrom = opening ? 0 : mt, mtTo = opening ? mt : 0;
+          /* 滚动锚定：展开区顶边已在视口（或弹层可视区）上方时，
+             高度变化多少就补偿多少滚动，下方正在读的内容纹丝不动 */
+          var sheet = el.closest ? el.closest(".part-sheet") : null;
+          var anchorTop = el.getBoundingClientRect().top;
+          var viewTop = sheet ? sheet.getBoundingClientRect().top : 0;
+          var compensate = anchorTop < viewTop - 4;
+          var lastH = from + mtFrom;
           var anim = el.animate([
-            { height: from + "px", opacity: opening ? 0.25 : 1,
+            { height: from + "px", marginTop: mtFrom + "px",
+              opacity: opening ? 0.25 : 1,
               transform: opening ? "translateY(-8px)" : "none" },
-            { height: (from + (to - from) * 0.72) + "px", opacity: 1,
+            { height: (from + (to - from) * 0.72) + "px",
+              marginTop: (mtFrom + (mtTo - mtFrom) * 0.72) + "px",
+              opacity: 1,
               transform: opening ? "translateY(1px)" : "none", offset: 0.62 },
-            { height: to + "px", opacity: opening ? 1 : 0.25,
+            { height: to + "px", marginTop: mtTo + "px",
+              opacity: opening ? 1 : 0.2,
               transform: "none" }
           ], { duration: dur, easing: GLIDE });
           el._v100anim = anim;
+          if (compensate && window.requestAnimationFrame) {
+            (function tick() {
+              if (el._v100anim !== anim) return;
+              var h = el.getBoundingClientRect().height +
+                (parseFloat(window.getComputedStyle(el).marginTop) || 0);
+              var d = h - lastH;
+              lastH = h;
+              if (Math.abs(d) > 0.1) {
+                if (sheet) sheet.scrollTop += d;
+                else window.scrollBy({ top: d, behavior: "instant" });
+              }
+              window.requestAnimationFrame(tick);
+            })();
+          }
+          function restore() {
+            el.style.overflow = prevOverflow;
+            el.style.minHeight = prevMinH;
+          }
           function finish() {
             if (el._v100anim === anim) el._v100anim = null;
-            el.style.overflow = prevOverflow;
+            restore();
             if (done) done();
           }
           anim.onfinish = finish;
           anim.oncancel = function () {
             if (el._v100anim === anim) el._v100anim = null;
-            el.style.overflow = prevOverflow;
+            restore();
           };
+        }
+
+        /* 弹层内展开前钉顶边（与原 pinSheet 同逻辑）：只向下长高占满下方，
+           概念/题目不被重新居中顶上去；收起不缩回，关掉重开才恢复居中 */
+        function pinSheetLocal(sheet) {
+          if (!sheet || sheet.classList.contains("sheet-pinned")) return;
+          var r = sheet.getBoundingClientRect();
+          sheet.style.top = r.top + "px";
+          sheet.style.height = r.height + "px";
+          sheet.classList.add("sheet-pinned");
+          void sheet.offsetHeight;
+          sheet.style.height = "calc(100dvh - " + Math.round(r.top) +
+            "px - max(12px, var(--bottom-padding, 0px)))";
+        }
+        function revealInSheetLocal(sheet, el) {
+          if (!sheet || !el) return;
+          setTimeout(function () {
+            if (sheet.hidden || el.hidden) return;
+            var sr = sheet.getBoundingClientRect();
+            var er = el.getBoundingClientRect();
+            var visible = sr.bottom - er.top;
+            if (visible >= 150) return;
+            sheet.scrollBy({ top: 230 - visible,
+              behavior: reduced ? "auto" : "smooth" });
+          }, 520);
         }
 
         /* 答案展开/收起：高度滑行，内容不瞬间跳出来 */
         document.addEventListener("click", function (e) {
           if (!e.target.closest) return;
           var btn = e.target.closest(".ex button.reveal");
-          if (!btn || btn.closest("#partSheet,#qSheet")) return;
+          if (!btn) return;
           var ex = btn.closest(".ex");
           var a = ex && ex.querySelector(".a");
           if (!ex || !a) return;
@@ -15093,10 +15164,12 @@ return 0;
           e.stopPropagation();
           var open = btn.getAttribute("aria-expanded") === "true";
           if (!open) {
+            pinSheetLocal(btn.closest(".part-sheet"));
             ex.classList.add("open");
             btn.textContent = "收起答案＋为什么 ▴";
             btn.setAttribute("aria-expanded", "true");
-            animateHeight(a, a.offsetHeight && ex.classList.contains("open") ? a.offsetHeight : 0, a.scrollHeight);
+            animateHeight(a, 0, a.offsetHeight);
+            revealInSheetLocal(btn.closest(".part-sheet"), a);
           } else {
             btn.textContent = "做完点开答案＋为什么 ▾";
             btn.setAttribute("aria-expanded", "false");
@@ -15106,21 +15179,23 @@ return 0;
           }
         }, true);
 
-        /* 页面内低优先级/答案面板（不在弹层里时）同样滑行展开 */
+        /* 低优先级/答案面板：页面与弹层内统一滑行展开/收起 */
         document.addEventListener("click", function (e) {
           if (!e.target.closest) return;
           var lb = e.target.closest(".qpop-low-btn");
-          if (lb && !lb.closest(".part-sheet")) {
+          if (lb) {
             var panel = document.getElementById(lb.dataset.qlow);
             if (!panel) return;
             e.preventDefault();
             e.stopPropagation();
             var open = lb.getAttribute("aria-expanded") !== "true";
             if (open) {
+              pinSheetLocal(lb.closest(".part-sheet"));
               panel.hidden = false;
               lb.setAttribute("aria-expanded", "true");
               lb.textContent = lb.textContent.replace("▾", "▴");
-              animateHeight(panel, panel.hidden ? 0 : panel.offsetHeight, panel.scrollHeight);
+              animateHeight(panel, 0, panel.offsetHeight);
+              revealInSheetLocal(lb.closest(".part-sheet"), panel);
             } else {
               lb.setAttribute("aria-expanded", "false");
               lb.textContent = lb.textContent.replace("▴", "▾");
@@ -15131,7 +15206,7 @@ return 0;
             return;
           }
           var rb = e.target.closest(".sheet-ex-reveal");
-          if (rb && !rb.closest(".part-sheet")) {
+          if (rb) {
             var host = rb.closest(".sheet-ex");
             var ans = host && host.querySelector(".sheet-ex-a");
             if (!ans) return;
@@ -15139,10 +15214,12 @@ return 0;
             e.stopPropagation();
             var show = rb.getAttribute("aria-expanded") !== "true";
             if (show) {
+              pinSheetLocal(rb.closest(".part-sheet"));
               ans.hidden = false;
               rb.setAttribute("aria-expanded", "true");
               rb.textContent = "收起答案＋为什么 ▴";
-              animateHeight(ans, ans.hidden ? 0 : ans.offsetHeight, ans.scrollHeight);
+              animateHeight(ans, 0, ans.offsetHeight);
+              revealInSheetLocal(rb.closest(".part-sheet"), ans);
             } else {
               rb.setAttribute("aria-expanded", "false");
               rb.textContent = "做完点开答案＋为什么 ▾";
@@ -15166,7 +15243,7 @@ return 0;
             var closedH = d.open ? d.offsetHeight : d.offsetHeight;
             delete d.dataset.v100closing;
             d.open = true;
-            animateHeight(d, closedH, d.scrollHeight);
+            animateHeight(d, closedH, d.offsetHeight);
           } else {
             d.dataset.v100closing = "1";
             var fullH = d.offsetHeight;
@@ -15335,7 +15412,8 @@ return 0;
         wrap.id = "mascotWrap";
         wrap.innerHTML =
           '<div id="mascotBubble" role="status"><span class="mb-k"></span>' +
-          '<span class="mb-t"></span></div>' +
+          '<span class="mb-t"></span>' +
+          '<button type="button" class="mb-more" hidden>显示全部 ▾</button></div>' +
           '<button id="mascotBtn" type="button" aria-label="学习小助手，点一下看当前位置 point，按住可拖动">' +
           '<svg viewBox="0 0 64 64" aria-hidden="true"><g class="mascot-bob">' +
           '<path d="M14 20 L20 8 L27 17 Z" fill="#dbeafe"/>' +
@@ -15358,8 +15436,11 @@ return 0;
         document.body.appendChild(tab);
 
         var mascotBtn = wrap.querySelector("#mascotBtn");
+        var bubbleEl = wrap.querySelector("#mascotBubble");
         var bubbleK = wrap.querySelector(".mb-k");
         var bubbleT = wrap.querySelector(".mb-t");
+        var bubbleMore = wrap.querySelector(".mb-more");
+        var bubbleFull = "", bubbleExpanded = false;
         var hideTimer = 0, pointTimer = 0, userHidden = false, bubbleOn = false;
         var hovering = false, dragging = false, suppressClick = false;
         var currentAnchor = null, currentPoint = null;
@@ -15417,10 +15498,38 @@ return 0;
             hush();
           }, ms);
         }
+        function renderBubble() {
+          var PREVIEW = 76;
+          var long = bubbleFull.length > PREVIEW;
+          bubbleT.innerHTML = wrapBubbleNouns(
+            long && !bubbleExpanded ?
+              bubbleFull.slice(0, PREVIEW) + "…" : bubbleFull);
+          bubbleMore.hidden = !long;
+          bubbleMore.textContent = bubbleExpanded ? "收起 ▴" : "显示全部 ▾";
+          bubbleMore.setAttribute("aria-expanded",
+            bubbleExpanded ? "true" : "false");
+          bubbleEl.classList.toggle("expanded", bubbleExpanded && long);
+        }
+        bubbleMore.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          bubbleExpanded = !bubbleExpanded;
+          renderBubble();
+          if (bubbleEl.animate && !reduce) {
+            bubbleEl.animate([
+              { transform: "scale(.965)" },
+              { transform: "scale(1.012)", offset: 0.62 },
+              { transform: "scale(1)" }
+            ], { duration: 460, easing: "cubic-bezier(.3,1.45,.36,1)" });
+          }
+          armHide(bubbleExpanded ? 20000 : 8000);
+        });
         function say(kicker, text, holdMs) {
           if (userHidden || sheetOpen()) return;
           bubbleK.innerHTML = wrapBubbleNouns(kicker);
-          bubbleT.innerHTML = wrapBubbleNouns(text);
+          bubbleFull = String(text || "");
+          bubbleExpanded = false;
+          renderBubble();
           wrap.classList.remove("show-bubble");
           void wrap.offsetWidth; /* 重播漫画气泡弹簧弹出 */
           wrap.classList.add("show-bubble");
@@ -15433,6 +15542,8 @@ return 0;
           armHide(holdMs || 8000);
         }
         function hush() {
+          bubbleExpanded = false;
+          bubbleEl.classList.remove("expanded");
           wrap.classList.remove("show-bubble");
           bubbleOn = false;
           clearTimeout(hideTimer);
@@ -15465,7 +15576,76 @@ return 0;
             if (one) point = one.textContent.replace(/\s+/g, " ").trim();
           }
           return { title: secTitle(sec),
-            text: clip(point || "先看一句话，再做可能考题。", 96) };
+            text: clip(point || "先看一句话，再做可能考题。", 460) };
+        }
+        function trapText(sec) {
+          var row = sec && sec.querySelector(".exam-row.trap p");
+          return cleanText(row);
+        }
+        /* 名词概念：走 QBank 同一份索引取定义/部件讲解，不另编 */
+        function conceptForNoun(name) {
+          if (!window.QBank) return "";
+          var entry = QBank.noun(name);
+          if (!entry) return "";
+          if (entry.type === "part" && entry.part) {
+            var trap = "";
+            (entry.part.exam || []).forEach(function (row) {
+              if (/易错/.test(row[0])) trap = row[1];
+            });
+            return (entry.part.text || "") +
+              (trap ? " 易错点：" + trap : "");
+          }
+          if (entry.type === "term" && entry.el) {
+            return cleanText(entry.el.querySelector("p"));
+          }
+          if (entry.type === "section" && entry.secId) {
+            var secEl = document.getElementById(entry.secId);
+            if (secEl) {
+              return trapText(secEl) ||
+                cleanText(secEl.querySelector(".oneline"));
+            }
+          }
+          return "";
+        }
+        /* 滚到题目时气泡不复读题目：弹这道题牵涉概念的明晰讲法，
+           再带本节易错点；找不到概念就只弹易错点/判据 */
+        function exPoint(el, sec, st) {
+          var qText = cleanText(el.querySelector(".q"));
+          if (!nounNames && window.QBank) {
+            nounNames = Object.keys(QBank.nouns())
+              .filter(function (n) { return n.length >= 2; })
+              .sort(function (a, b) { return b.length - a.length; });
+          }
+          var cands = (nounNames || []).filter(function (n) {
+            return qText.indexOf(n) >= 0;
+          }).sort(function (a, b) {
+            return b.length - a.length ||
+              qText.indexOf(a) - qText.indexOf(b);
+          });
+          var trap = trapText(sec);
+          for (var i = 0; i < Math.min(cands.length, 6); i++) {
+            var concept = conceptForNoun(cands[i]);
+            if (concept && concept.length >= 14) {
+              var text = concept;
+              if (trap && text.indexOf("易错") < 0 &&
+                  text.indexOf(trap.slice(0, 18)) < 0) {
+                text += " 易错点：" + trap;
+              }
+              return { kicker: (text.indexOf("易错") >= 0 ?
+                  "易错点 · " : "概念 · ") + st,
+                text: clip(text, 460) };
+            }
+          }
+          if (trap) {
+            return { kicker: "易错点 · " + st, text: clip(trap, 460) };
+          }
+          var judge = sec && sec.querySelector(".judge li");
+          if (judge) {
+            return { kicker: "判据 · " + st,
+              text: clip(cleanText(judge), 460) };
+          }
+          var sp2 = secPoint(sec);
+          return { kicker: "概念 · " + st, text: sp2.text };
         }
         /* 每个位置的 point 都从它自己那块内容里取，不另编一套 */
         function pointFor(el) {
@@ -15476,22 +15656,17 @@ return 0;
             return { kicker: sp.title + " · point", text: sp.text };
           }
           if (el.matches(".ex")) {
-            var q = el.querySelector(".q");
-            var badges = Array.prototype.map.call(
-              el.querySelectorAll(".q .badge"),
-              function (b) { return b.textContent.trim(); }).join(" · ");
-            return { kicker: "练题" + (badges ? " · " + badges : ""),
-              text: clip("先自己做：" + cleanText(q), 96) };
+            return exPoint(el, sec, st);
           }
           if (el.matches("figure.fig")) {
             var cap = cleanText(el.querySelector("figcaption"))
               .replace(/^看图记：/, "");
-            return { kicker: "看图记 · " + st, text: clip(cap, 96) };
+            return { kicker: "看图记 · " + st, text: clip(cap, 460) };
           }
           if (el.matches(".term")) {
             var th = el.querySelector("h3");
             return { kicker: "名词 · " + clip(th ? th.textContent : "", 18),
-              text: clip(cleanText(el.querySelector("p")), 96) };
+              text: clip(cleanText(el.querySelector("p")), 460) };
           }
           if (el.matches(".exam-box")) {
             var row = el.querySelector(".exam-row.trap p") ||
@@ -15499,34 +15674,34 @@ return 0;
             var k = row && row.parentElement.querySelector(".exam-k");
             return { kicker: "考试怎么考 · " + st,
               text: clip((k ? k.textContent.trim() + "：" : "") +
-                cleanText(row), 96) };
+                cleanText(row), 460) };
           }
           if (el.matches(".teach")) {
             var trunk = el.querySelector(".teach-trunk");
             var tt = trunk ? cleanText(trunk).replace(/^最后背主干\s*/, "") : "";
             if (!tt) tt = cleanText(el.querySelector(".teach-h"));
-            return { kicker: "主干 · " + st, text: clip(tt, 96) };
+            return { kicker: "主干 · " + st, text: clip(tt, 460) };
           }
           if (el.matches(".must")) {
-            return { kicker: "要背 · " + st, text: clip(cleanText(el), 96) };
+            return { kicker: "要背 · " + st, text: clip(cleanText(el), 460) };
           }
           if (el.matches(".mnemonic")) {
             return { kicker: "口诀 · " + st,
-              text: clip(cleanText(el).replace(/^口诀：/, ""), 96) };
+              text: clip(cleanText(el).replace(/^口诀：/, ""), 460) };
           }
           if (el.matches(".mem")) {
-            return { kicker: "要背 · " + st, text: clip(cleanText(el), 96) };
+            return { kicker: "要背 · " + st, text: clip(cleanText(el), 460) };
           }
           if (el.matches(".intro-plain")) {
             return { kicker: "先说人话 · " + st,
-              text: clip(cleanText(el).replace(/^先说人话\s*/, ""), 96) };
+              text: clip(cleanText(el).replace(/^先说人话\s*/, ""), 460) };
           }
           if (el.matches("details")) {
             var sum = el.querySelector("summary");
             var body = el.querySelector("p,li,.deep-a");
             return { kicker: "细看 · " + st,
               text: clip((sum ? sum.textContent.trim() : "") +
-                (body ? "：" + cleanText(body) : "（点开看）"), 96) };
+                (body ? "：" + cleanText(body) : "（点开看）"), 460) };
           }
           if (el.matches("h3")) {
             var sib = el.nextElementSibling, txt = "", hops = 0;
@@ -15537,16 +15712,16 @@ return 0;
               sib = sib.nextElementSibling; hops++;
             }
             return { kicker: st,
-              text: clip(el.textContent.trim() + (txt ? "：" + txt : ""), 96) };
+              text: clip(el.textContent.trim() + (txt ? "：" + txt : ""), 460) };
           }
-          return { kicker: st + " · point", text: clip(cleanText(el), 96) };
+          return { kicker: st + " · point", text: clip(cleanText(el), 460) };
         }
         function sayCurrent() {
           if (currentPoint) {
             say(currentPoint.kicker, currentPoint.text, 9000);
           } else {
             say("小助手",
-              "点一科进去，滚到哪我报哪的 point；气泡里点线名词能点、悬停也能看讲解；按住我可以拖动。",
+              "滚到哪我报哪的易错点和概念，点显示全部看全；点玩有小互动，按住我可以拖动。",
               9000);
           }
         }
@@ -15577,7 +15752,7 @@ return 0;
         });
         wrap.addEventListener("mouseleave", function () {
           hovering = false;
-          if (bubbleOn) armHide(3600);
+          if (bubbleOn) armHide(bubbleExpanded ? 10000 : 3600);
           schedulePoint();
         });
 
@@ -15783,7 +15958,7 @@ return 0;
     </style>
     <script>
       /* v102 悬停预览（只认真鼠标/笔，手机保持点击）：
-         图 / 名词 / 展开类按钮停留约 600ms 自动打开，
+         名词 / 展开类按钮停留约 600ms 自动打开（图片不悬停放大，点开才放大），
          移开触发处和展开面约半秒自动关闭；点开的算钉住、不自动关。
          导航、做题选项、工具步进、发送/结束这类不自动触发，免误触。 */
       (function () {
@@ -15795,6 +15970,7 @@ return 0;
         var DWELL = 600;
         var pending = null;          /* {el,type,timer} */
         var sessions = [];           /* 悬停打开的预览，可嵌套 */
+        var closing = [];            /* 自动收起动画中：鼠标回来可救回 */
         var suppressed = [];         /* 点过/关过后，离开前不再悬停重开 */
         var synthetic = false;
         var lastX = -9999, lastY = -9999, lastMoveAt = 0;
@@ -15817,13 +15993,16 @@ return 0;
         }
         function triggerFrom(node) {
           if (!node || !node.closest) return null;
-          if (node.closest("#mascotHide")) return null;
+          if (node.closest("#mascotHide,#mascotMenu,#mascotPlayBtn,#planePanel")) return null;
           var el;
           if (node.closest("#mascotBtn")) {
+            var mw = document.getElementById("mascotWrap");
+            if (mw && mw.classList.contains("menu-open")) return null;
             return { el: node.closest("#mascotBtn"), type: "mascot" };
           }
-          el = node.closest(".fig-zoom");
-          if (el) return { el: el, type: "fig" };
+          /* 图片不搞停留放大（容易误触）：点图才放大；
+             按钮/名词/小助手保留悬停 */
+          if (node.closest(".fig-zoom")) return null;
           el = node.closest(".sheet-ex-reveal");
           if (el) return { el: el, type: "sheetEx" };
           el = node.closest(".qpop-low-btn");
@@ -15911,8 +16090,56 @@ return 0;
           return null;
         }
         function leaveDelay(type) {
+          /* v103：宽限加长——鼠标只是路过/挪开一下不再立刻收起跳界面，
+             回到展开区内计时自动取消；真离开了才滑行收起 */
           return (type === "concept" || type === "qpop" ||
-            type === "fig") ? 750 : 480;
+            type === "fig") ? 950 : 1150;
+        }
+        function isClosing(t) {
+          var el = t.el;
+          if (t.type === "reveal") {
+            var ex = el.closest(".ex");
+            return !!(ex && ex.classList.contains("open") &&
+              el.getAttribute("aria-expanded") !== "true");
+          }
+          if (t.type === "sheetEx") {
+            var host = el.closest(".sheet-ex");
+            var ans = host && host.querySelector(".sheet-ex-a");
+            return !!(ans && !ans.hidden &&
+              el.getAttribute("aria-expanded") !== "true");
+          }
+          if (t.type === "low") {
+            var panel = document.getElementById(el.dataset.qlow);
+            return !!(panel && !panel.hidden &&
+              el.getAttribute("aria-expanded") !== "true");
+          }
+          if (t.type === "summary") {
+            var d = el.parentElement;
+            return !!(d && d.open && d.dataset.v100closing);
+          }
+          return false;
+        }
+        /* 自动收起滑行中鼠标又回来：原地反向滑开，不等它关完再重开闪一下 */
+        function rescueClosing() {
+          var now = Date.now();
+          for (var i = closing.length - 1; i >= 0; i--) {
+            var c = closing[i];
+            if (now - c.at > 1000 || !isClosing(c)) {
+              closing.splice(i, 1);
+              continue;
+            }
+            if (inRect(lastX, lastY, rectOf(c.el), 12) ||
+                inRect(lastX, lastY, rectOf(c.surface), 16)) {
+              closing.splice(i, 1);
+              var si = suppressed.indexOf(c.el);
+              if (si >= 0) suppressed.splice(si, 1);
+              synthClick(c.el);
+              if (isOpen(c) && !sessionFor(c.el)) {
+                sessions.push({ el: c.el, type: c.type,
+                  surface: surfaceFor(c), closeTimer: 0 });
+              }
+            }
+          }
         }
         function sessionFor(el) {
           for (var i = 0; i < sessions.length; i++) {
@@ -15943,6 +16170,8 @@ return 0;
               synthClick(document.getElementById("qSheetClose"));
               break;
             default:
+              closing.push({ el: sess.el, type: sess.type,
+                surface: sess.surface, at: Date.now() });
               synthClick(sess.el);
           }
           suppress(sess.el);
@@ -16045,6 +16274,7 @@ return 0;
             armOnMove = null;
             if (t) startPending(t);
           }
+          rescueClosing();
           checkSessions();
         }, true);
         document.addEventListener("pointerdown", function (e) {
@@ -16122,6 +16352,737 @@ return 0;
             }
           });
           });
+      })();
+    </script>
+    <style id="v103-mascot-play">
+      /* v103 小助手多点菜单 + 小互动 + 随机彩蛋：
+         菜单/面板都贴着小助手弹簧展开，可关；特效画布不挡点击、不盖弹层 */
+      #mascotPlayBtn{position:absolute;left:-4px;bottom:-4px;width:27px;height:27px;
+        min-height:0;display:grid;place-items:center;border:0;border-radius:50%;
+        background:#fff;color:var(--accent,#0071e3);font-size:12.5px;font-weight:800;
+        line-height:1;padding:0;cursor:pointer;z-index:3;
+        box-shadow:0 3px 10px rgba(0,0,0,.18);
+        transition:transform .5s cubic-bezier(.22,1.5,.36,1)}
+      #mascotPlayBtn:hover{transform:scale(1.14) rotate(-6deg)}
+      #mascotPlayBtn:active{transform:scale(.88)}
+      #mascotWrap.menu-open #mascotPlayBtn{transform:scale(1.12);background:var(--accent,#0071e3);color:#fff}
+      #mascotMenu{position:absolute;right:58px;top:-6px;width:176px;z-index:4;
+        background:#fff;color:#1d1d1f;border-radius:18px;padding:7px;
+        box-shadow:0 16px 40px rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.08);
+        opacity:0;visibility:hidden;pointer-events:none;
+        transform:scale(.72) translateY(8px);transform-origin:100% 12%;
+        transition:opacity .24s ease,visibility 0s .3s,
+          transform .5s cubic-bezier(.3,1.45,.36,1)}
+      #mascotMenu[hidden]{display:none!important}
+      #mascotWrap.menu-open #mascotMenu{opacity:1;visibility:visible;
+        pointer-events:auto;transform:scale(1) translateY(0);
+        transition:opacity .2s ease,visibility 0s,
+          transform .55s cubic-bezier(.3,1.45,.36,1)}
+      #mascotWrap.bubble-flip-x #mascotMenu{left:58px;right:auto;
+        transform-origin:0 12%}
+      #mascotWrap:not(.bubble-top) #mascotMenu{top:auto;bottom:-6px;
+        transform-origin:100% 88%}
+      #mascotWrap.bubble-flip-x:not(.bubble-top) #mascotMenu{
+        transform-origin:0 88%}
+      .mascot-menu-item{display:flex;align-items:center;gap:10px;width:100%;
+        min-height:0;border:0;background:transparent;color:inherit;
+        border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;
+        font:inherit;transition:background-color .18s ease,
+          transform .45s cubic-bezier(.22,1.5,.36,1)}
+      .mascot-menu-item:hover{background:var(--tile,#f5f5f7);
+        transform:translateX(-2px)}
+      #mascotWrap.bubble-flip-x .mascot-menu-item:hover{
+        transform:translateX(2px)}
+      .mascot-menu-item:active{transform:scale(.96)}
+      .mascot-menu-item svg{flex:0 0 auto;width:23px;height:23px;
+        color:var(--accent,#0071e3)}
+      .mascot-menu-item b{display:block;font-size:14.5px;font-weight:700;
+        line-height:1.25}
+      .mascot-menu-item span{display:block;font-size:11.5px;color:#6e6e73;
+        line-height:1.3;margin-top:1px}
+      #mascotWrap.menu-open .mascot-menu-item{
+        animation:mascotMenuItem .52s cubic-bezier(.3,1.45,.36,1) both}
+      #mascotWrap.menu-open .mascot-menu-item:nth-child(2){animation-delay:.05s}
+      #mascotWrap.menu-open .mascot-menu-item:nth-child(3){animation-delay:.1s}
+      #mascotWrap.menu-open .mascot-menu-item:nth-child(4){animation-delay:.15s}
+      @keyframes mascotMenuItem{
+        from{opacity:0;transform:translateY(10px) scale(.94)}
+        to{opacity:1;transform:none}}
+      /* 气泡显示全部：预览先行，点开变宽看全，可收起 */
+      #mascotBubble .mb-more{display:inline-block;margin-top:7px;
+        min-height:0;border:0;cursor:pointer;font:inherit;
+        font-size:12.5px;font-weight:750;color:var(--accent,#0071e3);
+        background:var(--accent-soft,#e8f1fd);border-radius:999px;
+        padding:5px 12px;
+        transition:transform .45s cubic-bezier(.22,1.5,.36,1),
+          background-color .18s ease}
+      #mascotBubble .mb-more[hidden]{display:none!important}
+      #mascotBubble .mb-more:hover{transform:scale(1.07)}
+      #mascotBubble .mb-more:active{transform:scale(.92)}
+      #mascotBubble.expanded{max-width:min(348px,74vw);
+        max-height:min(52dvh,470px);overflow-y:auto;
+        overscroll-behavior:contain}
+      /* 彩蛋小提示：贴在小助手旁的小药丸，几秒自己收 */
+      #mascotEggTip{position:absolute;right:0;top:calc(100% + 9px);z-index:4;
+        width:max-content;max-width:190px;background:#fff;color:#1d1d1f;
+        font-size:12.5px;font-weight:650;line-height:1.4;
+        border-radius:999px;padding:6px 12px;pointer-events:none;
+        box-shadow:0 10px 26px rgba(0,0,0,.16);
+        opacity:0;transform:scale(.7) translateY(-6px);transform-origin:90% 0;
+        transition:opacity .25s ease,transform .5s cubic-bezier(.3,1.5,.36,1)}
+      #mascotWrap:not(.bubble-top) #mascotEggTip{top:auto;
+        bottom:calc(100% + 9px);transform-origin:90% 100%}
+      #mascotEggTip.show{opacity:1;transform:scale(1) translateY(0)}
+      .egg-glyph{position:absolute;z-index:3;pointer-events:none;
+        font-size:15px;line-height:1;opacity:0;
+        animation:eggGlyph 1.5s cubic-bezier(.22,1,.36,1) forwards}
+      @keyframes eggGlyph{
+        0%{opacity:0;transform:translateY(6px) scale(.5) rotate(0)}
+        28%{opacity:1}
+        100%{opacity:0;transform:translateY(-44px) scale(1.15) rotate(28deg)}}
+      /* 小助手生动动作：跳/转/歪头/眨单眼（挥手复用原 wave） */
+      #mascotWrap.egg-jump #mascotBtn svg{
+        animation:eggJump .95s cubic-bezier(.3,1.4,.36,1)}
+      @keyframes eggJump{
+        0%,100%{transform:translateY(0) scale(1,1)}
+        22%{transform:translateY(3px) scale(1.12,.86)}
+        48%{transform:translateY(-17px) scale(.94,1.08) rotate(-4deg)}
+        72%{transform:translateY(0) scale(1.1,.88)}
+        86%{transform:translateY(-5px) scale(.98,1.03)}}
+      #mascotWrap.egg-spin #mascotBtn svg{
+        animation:eggSpin 1s cubic-bezier(.3,1.35,.36,1)}
+      @keyframes eggSpin{
+        0%{transform:rotate(0) translateY(0)}
+        45%{transform:rotate(200deg) translateY(-9px) scale(1.05)}
+        100%{transform:rotate(360deg) translateY(0)}}
+      #mascotWrap.egg-tilt #mascotBtn svg{
+        animation:eggTilt 1.5s cubic-bezier(.3,1.4,.36,1)}
+      @keyframes eggTilt{
+        0%,100%{transform:rotate(0)}
+        25%{transform:rotate(-13deg) translateY(-2px)}
+        55%{transform:rotate(10deg)}
+        78%{transform:rotate(-5deg)}}
+      #mascotWrap.egg-wink .mascot-eye:first-of-type{
+        animation:eggWink 1.1s ease}
+      @keyframes eggWink{
+        0%,100%{transform:scaleY(1)}30%,62%{transform:scaleY(.1)}}
+      /* 飞机小游戏面板：小小一块贴角落，不挡学习，随时关 */
+      #planePanel{position:fixed;right:14px;z-index:8100;
+        bottom:calc(14px + max(env(safe-area-inset-bottom,0px),
+          var(--bottom-padding,0px)));
+        width:min(304px,calc(100vw - 24px));background:#fff;color:#1d1d1f;
+        border-radius:20px;padding:12px 12px 10px;outline:none;
+        box-shadow:0 20px 50px rgba(0,0,0,.22),0 4px 14px rgba(0,0,0,.1);
+        transform-origin:100% 100%}
+      #planePanel[hidden]{display:none!important}
+      #planePanel.open{animation:planePanelIn .55s cubic-bezier(.3,1.4,.36,1)}
+      @keyframes planePanelIn{
+        from{opacity:0;transform:scale(.8) translateY(18px)}
+        to{opacity:1;transform:none}}
+      .plane-head{display:flex;align-items:center;gap:8px;margin:0 2px 9px}
+      .plane-head b{font-size:15px;font-weight:750}
+      .plane-score{margin-left:auto;font-size:13px;font-weight:700;
+        color:var(--accent,#0071e3);font-variant-numeric:tabular-nums}
+      .plane-close,.plane-restart{min-height:0;border:0;cursor:pointer;
+        font:inherit;font-weight:700;border-radius:999px;
+        transition:transform .45s cubic-bezier(.22,1.5,.36,1),
+          background-color .18s ease}
+      .plane-close{width:27px;height:27px;display:grid;place-items:center;
+        background:var(--tile,#f5f5f7);color:#6e6e73;font-size:12px;padding:0}
+      .plane-close:hover,.plane-restart:hover{transform:scale(1.1)}
+      .plane-close:active,.plane-restart:active{transform:scale(.9)}
+      #planeCanvas{display:block;width:100%;height:auto;border-radius:14px;
+        touch-action:none;cursor:crosshair;background:#e8f3fd}
+      .plane-foot{display:flex;align-items:center;gap:8px;margin-top:9px}
+      .plane-hint{font-size:12px;color:#6e6e73;line-height:1.4}
+      .plane-restart{margin-left:auto;flex:0 0 auto;
+        background:var(--accent-soft,#e8f1fd);color:var(--accent,#0071e3);
+        font-size:12.5px;padding:6px 13px}
+      .fx-canvas{position:fixed;inset:0;z-index:7900;pointer-events:none}
+      @media (prefers-reduced-motion:reduce){
+        #mascotMenu,#mascotEggTip,#mascotPlayBtn{transition:opacity .15s ease}
+        #mascotWrap.menu-open .mascot-menu-item,
+        #planePanel.open,.egg-glyph{animation:none}
+        #mascotWrap.egg-jump #mascotBtn svg,
+        #mascotWrap.egg-spin #mascotBtn svg,
+        #mascotWrap.egg-tilt #mascotBtn svg,
+        #mascotWrap.egg-wink .mascot-eye:first-of-type{animation:none}
+      }
+      @media print{
+        #mascotMenu,#mascotPlayBtn,#mascotEggTip,#planePanel,.fx-canvas{
+          display:none!important}
+      }
+    </style>
+    <script>
+      /* v103：小助手多点菜单（放烟花/玩飞机/泡泡雨/逗小助手）+
+         时不时随机小彩蛋（挥手/跳/转圈/歪头眨眼/星星），
+         只在没弹层、没打字、没看 point 时悄悄来，不打扰学习。 */
+      (function () {
+        "use strict";
+        var wrap = document.getElementById("mascotWrap");
+        if (!wrap) return;
+        var mascotBtn = document.getElementById("mascotBtn");
+        var reduce = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var SPRING = "cubic-bezier(.3,1.45,.36,1)";
+
+        function icon(path) {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ' +
+            'aria-hidden="true">' + path + "</svg>";
+        }
+        var playBtn = document.createElement("button");
+        playBtn.id = "mascotPlayBtn";
+        playBtn.type = "button";
+        playBtn.textContent = "玩";
+        playBtn.setAttribute("aria-label", "小互动菜单：放烟花、玩飞机等");
+        playBtn.setAttribute("aria-haspopup", "menu");
+        playBtn.setAttribute("aria-expanded", "false");
+        var menu = document.createElement("div");
+        menu.id = "mascotMenu";
+        menu.setAttribute("role", "menu");
+        menu.setAttribute("aria-label", "小互动");
+        menu.hidden = true;
+        menu.innerHTML =
+          '<button type="button" class="mascot-menu-item" role="menuitem" data-act="fireworks">' +
+            icon('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>') +
+            "<span><b>放烟花</b><span>点一下，满屏开花</span></span></button>" +
+          '<button type="button" class="mascot-menu-item" role="menuitem" data-act="plane">' +
+            icon('<path d="M3 11.5 21 3l-6.5 18-2.7-7.3L3 11.5Z"/><path d="M11.8 13.7 21 3"/>') +
+            "<span><b>玩飞机</b><span>移动接星星，45 秒</span></span></button>" +
+          '<button type="button" class="mascot-menu-item" role="menuitem" data-act="bubbles">' +
+            icon('<circle cx="8" cy="15" r="4.5"/><circle cx="16.5" cy="8.5" r="3.2"/><circle cx="17.5" cy="17" r="2.2"/>') +
+            "<span><b>泡泡雨</b><span>泡泡慢慢飘上来</span></span></button>" +
+          '<button type="button" class="mascot-menu-item" role="menuitem" data-act="tease">' +
+            icon('<path d="M12 4l1.7 4.6L18.5 10l-4.8 1.4L12 16l-1.7-4.6L5.5 10l4.8-1.4L12 4Z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>') +
+            "<span><b>逗小助手</b><span>看它跳一下转个圈</span></span></button>";
+        var eggTip = document.createElement("div");
+        eggTip.id = "mascotEggTip";
+        eggTip.setAttribute("role", "status");
+        wrap.appendChild(playBtn);
+        wrap.appendChild(menu);
+        wrap.appendChild(eggTip);
+
+        var menuOpen = false, menuTimer = 0, menuHideTimer = 0;
+        function setMenu(open) {
+          menuOpen = open;
+          playBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          clearTimeout(menuTimer);
+          clearTimeout(menuHideTimer);
+          if (open) {
+            menu.hidden = false;
+            void menu.offsetWidth; /* 先显示再加类，弹簧展开才播得出来 */
+            wrap.classList.add("menu-open");
+            wrap.classList.remove("show-bubble"); /* 菜单和 point 气泡不同时占位 */
+            menuTimer = setTimeout(function () { setMenu(false); }, 14000);
+          } else {
+            wrap.classList.remove("menu-open");
+            menuHideTimer = setTimeout(function () {
+              if (!menuOpen) menu.hidden = true;
+            }, 300);
+          }
+        }
+        playBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          setMenu(!menuOpen);
+        });
+        /* 菜单开着时点小助手 = 关菜单，不顺手把 point 气泡也翻出来 */
+        mascotBtn.addEventListener("click", function (e) {
+          if (!menuOpen) return;
+          e.preventDefault();
+          e.stopPropagation();
+          setMenu(false);
+        }, true);
+        document.addEventListener("pointerdown", function (e) {
+          if (menuOpen && !wrap.contains(e.target)) setMenu(false);
+        }, true);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menuOpen) setMenu(false);
+        }, true);
+        menu.addEventListener("pointerenter", function () {
+          clearTimeout(menuTimer);
+        });
+        menu.addEventListener("pointerleave", function () {
+          clearTimeout(menuTimer);
+          menuTimer = setTimeout(function () { setMenu(false); }, 5000);
+        });
+        var hideBtn = document.getElementById("mascotHide");
+        if (hideBtn) hideBtn.addEventListener("click", function () {
+          setMenu(false);
+          closePlane();
+        });
+
+        /* ---------- 小助手动作 + 彩蛋星星 ---------- */
+        var actTimer = 0;
+        function glyphs(n) {
+          if (reduce) return;
+          var chars = ["✦", "♥", "✧", "★"];
+          var colors = ["#0071e3", "#d9a441", "#e4573d", "#7a5fd0"];
+          for (var i = 0; i < n; i++) {
+            (function (i) {
+              setTimeout(function () {
+                var g = document.createElement("span");
+                g.className = "egg-glyph";
+                g.textContent = chars[Math.floor(Math.random() * chars.length)];
+                g.style.color = colors[Math.floor(Math.random() * colors.length)];
+                g.style.left = (6 + Math.random() * 62) + "%";
+                g.style.top = (Math.random() * 30) + "%";
+                g.style.fontSize = (12 + Math.random() * 9) + "px";
+                wrap.appendChild(g);
+                setTimeout(function () { g.remove(); }, 1600);
+              }, i * 110);
+            })(i);
+          }
+        }
+        function mascotAct(name) {
+          var cls = name === "wave" ? "wave" : "egg-" + name;
+          wrap.classList.remove("wave", "egg-jump", "egg-spin",
+            "egg-tilt", "egg-wink");
+          void wrap.offsetWidth; /* 重播动画 */
+          wrap.classList.add(cls);
+          if (name === "wink") wrap.classList.add("egg-tilt");
+          clearTimeout(actTimer);
+          actTimer = setTimeout(function () {
+            wrap.classList.remove("wave", "egg-jump", "egg-spin",
+              "egg-tilt", "egg-wink");
+          }, 1600);
+        }
+        var tipTimer = 0;
+        function showTip(text) {
+          eggTip.textContent = text;
+          eggTip.classList.add("show");
+          clearTimeout(tipTimer);
+          tipTimer = setTimeout(function () {
+            eggTip.classList.remove("show");
+          }, 3400);
+        }
+
+        /* ---------- 全屏特效画布：烟花 / 泡泡，不挡点击 ---------- */
+        var fx = null, fxCtx = null, sparks = [], bubbles = [], fxRaf = null;
+        function ensureFx() {
+          if (fx) return;
+          fx = document.createElement("canvas");
+          fx.className = "fx-canvas";
+          fx.setAttribute("aria-hidden", "true");
+          document.body.appendChild(fx);
+          fxCtx = fx.getContext("2d");
+          sizeFx();
+          window.addEventListener("resize", sizeFx, { passive: true });
+        }
+        function sizeFx() {
+          if (!fx) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          fx.width = Math.round(window.innerWidth * dpr);
+          fx.height = Math.round(window.innerHeight * dpr);
+          fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        var FX_COLORS = ["#d9a441", "#f2c14e", "#e4573d", "#0071e3",
+          "#5fd4de", "#7ee2a8", "#b9a7f5"];
+        function burst(x, y, scale) {
+          var n = Math.round((reduce ? 30 : 84) * scale);
+          var base = FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)];
+          for (var i = 0; i < n; i++) {
+            var a = (Math.PI * 2 * i) / n + Math.random() * 0.14;
+            var sp = (1.7 + Math.random() * 4.4) * scale *
+              (0.55 + Math.random() * 0.7);
+            sparks.push({ x: x, y: y, vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp - 0.7, life: 0,
+              ttl: 52 + Math.random() * 52,
+              r: 1.4 + Math.random() * 2,
+              color: Math.random() < 0.62 ? base :
+                FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+              trail: [] });
+          }
+          sparks.push({ x: x, y: y, vx: 0, vy: 0, life: 0, ttl: 13,
+            r: 24 * scale, color: "#fff3d6", flash: true, trail: [] });
+        }
+        function fxFrame() {
+          fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          sparks = sparks.filter(function (p) { return p.life < p.ttl; });
+          bubbles = bubbles.filter(function (b) { return b.y > -50; });
+          sparks.forEach(function (p) {
+            p.life++;
+            var k = 1 - p.life / p.ttl;
+            if (p.flash) {
+              fxCtx.globalAlpha = k * 0.7;
+              fxCtx.fillStyle = p.color;
+              fxCtx.beginPath();
+              fxCtx.arc(p.x, p.y, p.r * (1.6 - k), 0, Math.PI * 2);
+              fxCtx.fill();
+              return;
+            }
+            p.trail.push({ x: p.x, y: p.y });
+            if (p.trail.length > 7) p.trail.shift();
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.99 + 0.055;
+            p.x += p.vx; p.y += p.vy;
+            fxCtx.globalAlpha = Math.max(0, k) * 0.5;
+            fxCtx.strokeStyle = p.color;
+            fxCtx.lineWidth = p.r * 0.8;
+            fxCtx.lineCap = "round";
+            fxCtx.beginPath();
+            p.trail.forEach(function (t, j) {
+              if (j === 0) fxCtx.moveTo(t.x, t.y);
+              else fxCtx.lineTo(t.x, t.y);
+            });
+            fxCtx.lineTo(p.x, p.y);
+            fxCtx.stroke();
+            fxCtx.globalAlpha = Math.max(0, k);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.r * (0.5 + k * 0.6), 0, Math.PI * 2);
+            fxCtx.fill();
+          });
+          bubbles.forEach(function (b) {
+            b.t += 0.016;
+            b.y -= b.vy;
+            b.x += Math.sin(b.t * b.wob + b.ph) * 0.55;
+            fxCtx.globalAlpha = 0.5;
+            fxCtx.strokeStyle = "#7db8f0";
+            fxCtx.lineWidth = 1.6;
+            fxCtx.beginPath();
+            fxCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            fxCtx.stroke();
+            fxCtx.globalAlpha = 0.16;
+            fxCtx.fillStyle = "#bcd9fb";
+            fxCtx.fill();
+            fxCtx.globalAlpha = 0.85;
+            fxCtx.fillStyle = "#ffffff";
+            fxCtx.beginPath();
+            fxCtx.arc(b.x - b.r * 0.34, b.y - b.r * 0.36,
+              Math.max(1.6, b.r * 0.2), 0, Math.PI * 2);
+            fxCtx.fill();
+          });
+          fxCtx.globalAlpha = 1;
+          if (sparks.length || bubbles.length) {
+            fxRaf = window.requestAnimationFrame(fxFrame);
+          } else {
+            fxRaf = null;
+            fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+        function kickFx() {
+          ensureFx();
+          if (!fxRaf) fxRaf = window.requestAnimationFrame(fxFrame);
+        }
+        function launchFireworks() {
+          kickFx();
+          var r = wrap.getBoundingClientRect();
+          burst(r.left + r.width / 2, Math.max(64, r.top), 1.05);
+          mascotAct("jump");
+          var shots = reduce ? 1 : 5;
+          for (var i = 0; i < shots; i++) {
+            (function (i) {
+              setTimeout(function () {
+                burst(window.innerWidth * (0.12 + Math.random() * 0.76),
+                  64 + Math.random() * window.innerHeight * 0.4,
+                  0.72 + Math.random() * 0.55);
+                kickFx();
+              }, 170 + i * 230 + Math.random() * 130);
+            })(i);
+          }
+        }
+        function launchBubbles() {
+          kickFx();
+          var n = reduce ? 10 : 28;
+          for (var i = 0; i < n; i++) {
+            bubbles.push({
+              x: Math.random() * window.innerWidth,
+              y: window.innerHeight + 24 + Math.random() * 190,
+              r: 7 + Math.random() * 22,
+              vy: 0.75 + Math.random() * 1.35,
+              wob: 1.4 + Math.random() * 1.8,
+              ph: Math.random() * 6.28, t: 0
+            });
+          }
+          mascotAct("wave");
+        }
+
+        /* ---------- 玩飞机：小面板接星星，关掉即停 ---------- */
+        var panel = document.createElement("div");
+        panel.id = "planePanel";
+        panel.hidden = true;
+        panel.tabIndex = -1;
+        panel.setAttribute("role", "dialog");
+        panel.setAttribute("aria-label", "玩飞机小游戏");
+        panel.innerHTML =
+          '<div class="plane-head"><b>玩飞机</b>' +
+          '<span class="plane-score" id="planeScore">★ 0 · 45s</span>' +
+          '<button type="button" class="plane-close" id="planeClose" ' +
+          'aria-label="关闭飞机小游戏">✕</button></div>' +
+          '<canvas id="planeCanvas" width="560" height="380"></canvas>' +
+          '<div class="plane-foot"><span class="plane-hint">' +
+          "移动鼠标 / 手指 / 方向键，接到星星</span>" +
+          '<button type="button" class="plane-restart" id="planeRestart">' +
+          "重开</button></div>";
+        document.body.appendChild(panel);
+        var pCanvas = panel.querySelector("#planeCanvas");
+        var pCtx = pCanvas.getContext("2d");
+        var pScore = panel.querySelector("#planeScore");
+        var plane = null;
+        function resetPlane() {
+          plane = { x: 280, y: 300, tx: 280, ty: 300, tilt: 0,
+            stars: [], pops: [], clouds: [], score: 0,
+            left: 45, spawn: 0, t: 0, last: 0, raf: null, over: false };
+          for (var i = 0; i < 5; i++) {
+            plane.clouds.push({ x: Math.random() * 560,
+              y: Math.random() * 380, s: 0.6 + Math.random() * 0.9,
+              v: 0.25 + Math.random() * 0.4 });
+          }
+          drawPlane();
+          updateScore();
+        }
+        function updateScore() {
+          pScore.textContent = "★ " + plane.score + " · " +
+            Math.max(0, Math.ceil(plane.left)) + "s";
+        }
+        function starPath(x, y, r, rot) {
+          pCtx.beginPath();
+          for (var i = 0; i < 10; i++) {
+            var rr = i % 2 ? r * 0.46 : r;
+            var a = rot + i * Math.PI / 5 - Math.PI / 2;
+            var px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+            if (i === 0) pCtx.moveTo(px, py); else pCtx.lineTo(px, py);
+          }
+          pCtx.closePath();
+        }
+        function drawPlane() {
+          var g = pCtx.createLinearGradient(0, 0, 0, 380);
+          g.addColorStop(0, "#cfe7fd");
+          g.addColorStop(1, "#eef7ff");
+          pCtx.fillStyle = g;
+          pCtx.fillRect(0, 0, 560, 380);
+          pCtx.fillStyle = "rgba(255,255,255,.92)";
+          plane.clouds.forEach(function (c) {
+            pCtx.beginPath();
+            pCtx.ellipse(c.x, c.y, 34 * c.s, 13 * c.s, 0, 0, Math.PI * 2);
+            pCtx.ellipse(c.x + 24 * c.s, c.y + 3, 24 * c.s, 10 * c.s,
+              0, 0, Math.PI * 2);
+            pCtx.ellipse(c.x - 26 * c.s, c.y + 4, 22 * c.s, 9 * c.s,
+              0, 0, Math.PI * 2);
+            pCtx.fill();
+          });
+          plane.stars.forEach(function (s) {
+            pCtx.fillStyle = "#f2b63c";
+            pCtx.strokeStyle = "#d9a441";
+            pCtx.lineWidth = 2;
+            starPath(s.x, s.y, 15, s.rot);
+            pCtx.fill();
+            pCtx.stroke();
+          });
+          plane.pops.forEach(function (p) {
+            pCtx.globalAlpha = Math.max(0, 1 - p.life / 22);
+            pCtx.fillStyle = "#d9a441";
+            starPath(p.x, p.y - p.life * 1.4, 10 + p.life * 0.5, p.life * 0.08);
+            pCtx.fill();
+            pCtx.globalAlpha = 1;
+          });
+          /* 小飞机：机身/机翼/尾翼/舷窗，随移动方向倾斜 */
+          pCtx.save();
+          pCtx.translate(plane.x, plane.y + Math.sin(plane.t * 3.2) * 3);
+          pCtx.rotate(plane.tilt);
+          pCtx.fillStyle = "#0071e3";
+          pCtx.beginPath(); /* 主翼 */
+          pCtx.moveTo(-6, 2); pCtx.lineTo(-40, 26); pCtx.lineTo(-14, 27);
+          pCtx.lineTo(8, 8); pCtx.closePath(); pCtx.fill();
+          pCtx.beginPath(); /* 尾翼 */
+          pCtx.moveTo(-34, -4); pCtx.lineTo(-50, -20); pCtx.lineTo(-38, -21);
+          pCtx.lineTo(-24, -8); pCtx.closePath(); pCtx.fill();
+          pCtx.fillStyle = "#ffffff";
+          pCtx.strokeStyle = "#c7d8ea";
+          pCtx.lineWidth = 2;
+          pCtx.beginPath(); /* 机身 */
+          pCtx.ellipse(0, 0, 46, 15, 0, 0, Math.PI * 2);
+          pCtx.fill(); pCtx.stroke();
+          pCtx.fillStyle = "#e4573d";
+          pCtx.beginPath();
+          pCtx.ellipse(40, 0, 9, 11, 0, -1.2, 1.2);
+          pCtx.fill();
+          pCtx.fillStyle = "#bcd9fb";
+          [-16, 0, 16].forEach(function (dx) {
+            pCtx.beginPath();
+            pCtx.arc(dx, -4, 5, 0, Math.PI * 2);
+            pCtx.fill();
+          });
+          pCtx.restore();
+          if (plane.over) {
+            pCtx.fillStyle = "rgba(255,255,255,.78)";
+            pCtx.fillRect(0, 0, 560, 380);
+            pCtx.fillStyle = "#1d1d1f";
+            pCtx.textAlign = "center";
+            pCtx.font = "700 34px -apple-system, 'PingFang SC', sans-serif";
+            pCtx.fillText("接到 " + plane.score + " 颗星星", 280, 178);
+            pCtx.font = "500 24px -apple-system, 'PingFang SC', sans-serif";
+            pCtx.fillStyle = "#6e6e73";
+            pCtx.fillText(plane.score >= 18 ? "手速可以，回去刷题吧" :
+              "不错，点重开再来一局", 280, 220);
+          }
+        }
+        function planeFrame(ts) {
+          if (!plane || panel.hidden) return;
+          var dt = Math.min(50, ts - (plane.last || ts)) / 16.7;
+          plane.last = ts;
+          plane.t += 0.016 * dt;
+          plane.left -= dt / 60;
+          if (plane.left <= 0) {
+            plane.left = 0;
+            plane.over = true;
+            updateScore();
+            drawPlane();
+            plane.raf = null;
+            mascotAct("jump");
+            glyphs(6);
+            return;
+          }
+          /* 弹簧跟随：快追上、慢落定，非线性手感 */
+          var dx = plane.tx - plane.x, dy = plane.ty - plane.y;
+          plane.x += dx * 0.16 * dt;
+          plane.y += dy * 0.16 * dt;
+          plane.tilt += ((Math.max(-0.42, Math.min(0.42, dx * 0.004))) -
+            plane.tilt) * 0.12 * dt;
+          plane.clouds.forEach(function (c) {
+            c.y += c.v * dt;
+            if (c.y > 410) { c.y = -24; c.x = Math.random() * 560; }
+          });
+          plane.spawn -= dt;
+          if (plane.spawn <= 0) {
+            plane.spawn = Math.max(26, 52 - plane.t * 0.55);
+            plane.stars.push({ x: 36 + Math.random() * 488, y: -22,
+              vy: 2 + Math.random() * 1.6 + plane.t * 0.012,
+              rot: Math.random() * 3, ph: Math.random() * 6.28 });
+          }
+          plane.stars = plane.stars.filter(function (s) {
+            s.y += s.vy * dt;
+            s.x += Math.sin(plane.t * 2.4 + s.ph) * 0.7 * dt;
+            s.rot += 0.02 * dt;
+            if (Math.hypot(s.x - plane.x, s.y - plane.y) < 52) {
+              plane.score++;
+              plane.pops.push({ x: s.x, y: s.y, life: 0 });
+              updateScore();
+              return false;
+            }
+            return s.y < 410;
+          });
+          plane.pops = plane.pops.filter(function (p) {
+            p.life += dt;
+            return p.life < 22;
+          });
+          if (Math.ceil(plane.left) !== plane._shownSec) {
+            plane._shownSec = Math.ceil(plane.left);
+            updateScore();
+          }
+          drawPlane();
+          plane.raf = window.requestAnimationFrame(planeFrame);
+        }
+        function startPlane() {
+          if (plane && plane.raf) cancelAnimationFrame(plane.raf);
+          resetPlane();
+          plane.last = 0;
+          plane.raf = window.requestAnimationFrame(planeFrame);
+        }
+        function openPlane() {
+          panel.hidden = false;
+          panel.classList.remove("open");
+          void panel.offsetWidth;
+          panel.classList.add("open");
+          startPlane();
+          try { panel.focus({ preventScroll: true }); } catch (e) {}
+        }
+        function closePlane() {
+          if (plane && plane.raf) cancelAnimationFrame(plane.raf);
+          if (plane) plane.raf = null;
+          panel.hidden = true;
+          panel.classList.remove("open");
+        }
+        panel.querySelector("#planeClose").addEventListener("click", closePlane);
+        panel.querySelector("#planeRestart").addEventListener("click", function () {
+          startPlane();
+          try { panel.focus({ preventScroll: true }); } catch (e) {}
+        });
+        function aimPlane(e) {
+          if (!plane) return;
+          var r = pCanvas.getBoundingClientRect();
+          plane.tx = Math.max(48, Math.min(512,
+            (e.clientX - r.left) / r.width * 560));
+          plane.ty = Math.max(40, Math.min(344,
+            (e.clientY - r.top) / r.height * 380));
+        }
+        pCanvas.addEventListener("pointermove", aimPlane);
+        pCanvas.addEventListener("pointerdown", aimPlane);
+        panel.addEventListener("keydown", function (e) {
+          if (!plane || plane.over) return;
+          var step = 42, used = true;
+          if (e.key === "ArrowLeft") plane.tx = Math.max(48, plane.tx - step);
+          else if (e.key === "ArrowRight") plane.tx = Math.min(512, plane.tx + step);
+          else if (e.key === "ArrowUp") plane.ty = Math.max(40, plane.ty - step);
+          else if (e.key === "ArrowDown") plane.ty = Math.min(344, plane.ty + step);
+          else if (e.key === "Escape") closePlane();
+          else used = false;
+          if (used) e.preventDefault();
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (!plane || panel.hidden || plane.over) return;
+          if (document.hidden) {
+            if (plane.raf) cancelAnimationFrame(plane.raf);
+            plane.raf = null;
+          } else if (!plane.raf) {
+            plane.last = 0;
+            plane.raf = window.requestAnimationFrame(planeFrame);
+          }
+        });
+
+        menu.addEventListener("click", function (e) {
+          var item = e.target.closest && e.target.closest("[data-act]");
+          if (!item) return;
+          var act = item.dataset.act;
+          setMenu(false);
+          if (act === "fireworks") launchFireworks();
+          else if (act === "plane") openPlane();
+          else if (act === "bubbles") launchBubbles();
+          else if (act === "tease") {
+            var acts = ["jump", "spin", "wink", "wave", "tilt"];
+            mascotAct(acts[Math.floor(Math.random() * acts.length)]);
+            glyphs(6);
+            showTip("嘿嘿，被你逗到了");
+          }
+        });
+
+        /* ---------- 随机小彩蛋：时不时来一下，不打扰学习 ---------- */
+        function busyLearning() {
+          if (document.hidden || menuOpen || !panel.hidden) return true;
+          if (wrap.style.display === "none" ||
+              wrap.classList.contains("dragging") ||
+              wrap.classList.contains("show-bubble")) return true;
+          var p = document.getElementById("partSheet");
+          var q = document.getElementById("qSheet");
+          var f = document.querySelector(".fig-light");
+          if ((p && !p.hidden) || (q && !q.hidden) || (f && !f.hidden)) {
+            return true;
+          }
+          var ae = document.activeElement;
+          if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" ||
+              ae.isContentEditable)) return true;
+          return false;
+        }
+        var EGG_LINES = ["彩蛋：休息一下眼睛", "彩蛋：喝口水再继续",
+          "彩蛋：你已经很棒了", "彩蛋：小助手陪你刷题",
+          "彩蛋：这一节拿下它"];
+        function fireEgg() {
+          if (busyLearning()) { scheduleEgg(16000, 30000); return; }
+          var acts = ["wave", "jump", "spin", "wink", "tilt", "jump"];
+          mascotAct(acts[Math.floor(Math.random() * acts.length)]);
+          glyphs(4 + Math.floor(Math.random() * 3));
+          if (Math.random() < 0.28) {
+            showTip(EGG_LINES[Math.floor(Math.random() * EGG_LINES.length)]);
+          }
+          scheduleEgg(42000, 85000);
+        }
+        function scheduleEgg(min, max) {
+          if (reduce) return; /* 减少动态时不主动蹦 */
+          setTimeout(fireEgg, min + Math.random() * (max - min));
+        }
+        scheduleEgg(24000, 48000);
       })();
     </script>
 </body>
