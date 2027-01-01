@@ -15856,7 +15856,7 @@ return 0;
             hush();
             document.dispatchEvent(new CustomEvent("mascot-longpress"));
             if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
-          }, 520);
+          }, 2000); /* 长按2秒隐藏对话框 */
         });
         mascotBtn.addEventListener("pointermove", function (e) {
           if (!drag0 || e.pointerId !== drag0.id) return;
@@ -15897,7 +15897,7 @@ return 0;
           } else if (e.type === "pointerup") {
             suppressClick = true;
             setTimeout(function () { suppressClick = false; }, 400);
-            if (!longFired && dt < 520 && window.__mascotEgg) {
+            if (!longFired && dt < 2000 && window.__mascotEgg) {
               window.__mascotEgg(); /* 短按: 随机彩蛋 */
             }
           }
