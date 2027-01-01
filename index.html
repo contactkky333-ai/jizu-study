@@ -4926,71 +4926,192 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
     </style>
   
     <style id="v87-relax">
-      /* ===== v87 解压小按钮 + 去重收尾 =====
-         宽屏版心两侧的空白放两列小玩具（捏一下/开关/泡泡/陀螺）；
-         窄屏没有侧边空白，同一套玩具排在首页对话区下面的空处。
-         颜色只用现有的灰瓷砖+蓝+金，玩具靠手感（弹簧回弹）解压。 */
-      .relax-rail{display:none}
-      @media (min-width:1420px){
-        .relax-rail{display:flex;flex-direction:column;gap:26px;align-items:center;
-          position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:80px}
-        .relax-rail.left{left:calc(50% - 590px - 104px)}
-        .relax-rail.right{right:calc(50% - 590px - 104px)}
-        .relax-strip{display:none}
-      }
-      .relax-strip{margin:60px auto 8px;max-width:560px;text-align:center}
-      .relax-strip .rx-title{font-size:13px;color:var(--muted);letter-spacing:.06em;margin:0 0 16px}
-      .rx-row{display:flex;justify-content:center;align-items:flex-start;gap:14px;flex-wrap:wrap}
-      .rx-toy{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px}
-      .rx-label{font-size:11.5px;color:var(--muted);line-height:1.35;text-align:center;min-height:15px}
-      .rx-btn{min-height:0;border:1px solid var(--line);background:var(--tile);color:var(--ink);
-        cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-        transition:transform .45s cubic-bezier(.2,1.6,.36,1),background .2s ease,box-shadow .2s ease}
-      .rx-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-      /* 捏一下：软乎乎的圆钮，按下去压扁、松开弹回 */
-      .rx-press{width:62px;height:62px;border-radius:50%;
-        box-shadow:0 6px 16px rgba(0,0,0,.08),inset 0 -6px 12px rgba(0,0,0,.06),inset 0 6px 10px rgba(255,255,255,.9);
-        display:grid;place-items:center}
-      .rx-press .rx-dot{width:20px;height:20px;border-radius:50%;background:var(--accent);
+      /* ===== v92 解压浮窗 =====
+         参考 GitHub 上流行的浏览器解压玩具（Pop It 划着捏、陀螺甩着转、
+         机械键盘连敲、麻薯按住捏、摇杆/旋钮、砸玻璃）重做：九个玩具都能
+         划 / 甩 / 按住 / 摇 / 拨 / 转 / 砸，不是点一下就完。
+         圆钮和面板标题栏都能拖，松手自动停到左边或右边（也可点「放右边」）；
+         可收起成小圆钮，也可完全隐藏、只留同侧小边签。状态只在本页内，不存。 */
+      .relax-widget{position:fixed;left:14px;z-index:9000;
+        bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+      .relax-widget.dock-right{align-items:flex-end}
+      .relax-widget.rx-snap{transition:left .5s cubic-bezier(.2,1.35,.36,1),top .5s cubic-bezier(.2,1.35,.36,1)}
+      .relax-widget[hidden]{display:none}
+      .rx-fab{width:52px;height:52px;min-height:0;border-radius:50%;padding:0;flex:none;
+        border:1px solid var(--line);cursor:grab;display:grid;place-items:center;
+        background:color-mix(in srgb,var(--panel) 86%,transparent);
+        -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+        box-shadow:0 8px 24px rgba(0,0,0,.14),inset 0 -5px 10px rgba(0,0,0,.05),inset 0 5px 8px rgba(255,255,255,.7);
+        -webkit-tap-highlight-color:transparent;touch-action:none;
+        transition:transform .45s cubic-bezier(.2,1.6,.36,1)}
+      .rx-fab:active{cursor:grabbing;transform:scale(.88);transition-duration:.08s}
+      .rx-fab .rx-dot{position:relative;width:20px;height:20px;border-radius:50%;background:var(--accent);
+        box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 4px 5px rgba(255,255,255,.45);
         transition:transform .45s cubic-bezier(.2,1.8,.36,1)}
-      .rx-press:active{transform:scale(.86);transition-duration:.08s}
-      .rx-press:active .rx-dot{transform:scale(1.35);transition-duration:.08s}
-      /* 开关：咔哒一声的拨动感 */
-      .rx-switch{width:64px;height:38px;border-radius:999px;position:relative;margin-top:12px;
-        box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
-      .rx-switch .rx-knob{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;
-        background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);
-        transition:transform .38s cubic-bezier(.2,1.5,.36,1)}
-      .rx-switch[aria-pressed="true"]{background:var(--accent)}
-      .rx-switch[aria-pressed="true"] .rx-knob{transform:translateX(26px)}
-      .rx-switch:active .rx-knob{transform:scaleX(1.18)}
-      .rx-switch[aria-pressed="true"]:active .rx-knob{transform:translateX(26px) scaleX(1.18)}
-      /* 泡泡纸：捏爆一个凹一个，全捏完自己回弹 */
-      .rx-bubbles{display:grid;grid-template-columns:repeat(3,26px);grid-template-rows:repeat(2,26px);gap:6px;padding:8px;
-        border:1px solid var(--line);border-radius:16px;background:var(--tile)}
-      .rx-bubble{width:26px;height:26px;min-height:0;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);
-        background:radial-gradient(circle at 35% 30%,#fff 0 28%,var(--tile) 62%);
-        box-shadow:0 2px 5px rgba(0,0,0,.10);cursor:pointer;padding:0;
-        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-        transition:transform .4s cubic-bezier(.2,1.7,.36,1),opacity .25s ease,box-shadow .25s ease}
-      .rx-bubble:active{transform:scale(.8);transition-duration:.06s}
-      .rx-bubble.popped{transform:scale(.82);opacity:.45;cursor:default;
-        background:var(--tile);box-shadow:inset 0 2px 5px rgba(0,0,0,.18)}
-      /* 陀螺：点一下转起来，慢慢停 */
-      .rx-spin{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
-        box-shadow:0 6px 16px rgba(0,0,0,.08)}
-      .rx-spin:active{transform:scale(.92);transition-duration:.08s}
-      .rx-rotor{position:relative;width:44px;height:44px;will-change:transform}
-      .rx-rotor i{position:absolute;width:13px;height:13px;border-radius:50%}
-      .rx-rotor i:nth-child(1){top:0;left:15.5px;background:var(--accent)}
-      .rx-rotor i:nth-child(2){bottom:3px;left:1px;background:#c99a3c}
-      .rx-rotor i:nth-child(3){bottom:3px;right:1px;background:var(--muted)}
-      .rx-rotor::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;
-        border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+      .rx-fab .rx-dot::before,.rx-fab .rx-dot::after{content:"";position:absolute;top:7px;width:3px;height:4px;
+        border-radius:50%;background:#fff}
+      .rx-fab .rx-dot::before{left:5px}.rx-fab .rx-dot::after{right:5px}
+      .rx-fab:active .rx-dot{transform:scale(1.3,.78);transition-duration:.08s}
+      .rx-fab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+      .rx-panel{width:min(312px,calc(100vw - 28px));padding:12px 14px 14px;border-radius:22px;
+        max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;
+        border:1px solid var(--line);
+        background:color-mix(in srgb,var(--panel) 94%,transparent);
+        -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+        box-shadow:0 18px 44px rgba(0,0,0,.18);
+        transform-origin:26px calc(100% + 10px);
+        animation:rxPop .42s cubic-bezier(.2,1.45,.36,1)}
+      .dock-right .rx-panel{transform-origin:calc(100% - 26px) calc(100% + 10px)}
+      .rx-panel[hidden]{display:none}
+      @keyframes rxPop{from{opacity:0;transform:scale(.55) translateY(14px)}to{opacity:1;transform:none}}
+      .rx-head{display:flex;align-items:center;gap:6px;margin:0;cursor:grab;touch-action:none}
+      .rx-head:active{cursor:grabbing}
+      .rx-title{flex:1;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+      .rx-head button,.rx-side-btn{min-height:0;border:0;border-radius:999px;padding:4px 10px;
+        background:var(--tile);color:var(--muted);font:inherit;font-size:12px;font-weight:600;
+        cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+      .rx-head button:active,.rx-side-btn:active{transform:scale(.94)}
+      .rx-head button:focus-visible,.rx-side-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      .rx-hint{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
+      .rx-hint span{flex:1;font-size:11px;color:var(--muted);line-height:1.4}
+      .rx-side-btn{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+      .rx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 6px;justify-items:center}
+      /* 完全隐藏后同侧的小边签，点它把浮窗叫回来 */
+      .rx-tab{position:fixed;left:0;z-index:9000;border:1px solid var(--line);border-left:0;
+        bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        border-radius:0 12px 12px 0;padding:10px 5px;min-height:0;cursor:pointer;
+        background:color-mix(in srgb,var(--panel) 82%,transparent);
+        -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        color:var(--muted);font:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;
+        writing-mode:vertical-rl;box-shadow:0 6px 18px rgba(0,0,0,.12);
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .rx-tab.right{left:auto;right:0;border-left:1px solid var(--line);border-right:0;
+        border-radius:12px 0 0 12px}
+      .rx-tab[hidden]{display:none}
+      .rx-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      body.sheet-lock .relax-widget,body.fig-open .relax-widget,
+      body.sheet-lock .rx-tab,body.fig-open .rx-tab{display:none!important}
+      @media print{.relax-widget,.rx-tab{display:none!important}}
+      .rx-toy{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:86px}
+      .rx-label{font-size:11.5px;color:var(--muted);line-height:1.35;text-align:center;min-height:31px}
+      .rx-stage{height:78px;display:grid;place-items:center}
+      .rx-btn{min-height:0;border:1px solid var(--line);background:var(--tile);color:var(--ink);
+        cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
+      .rx-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+      /* 划泡泡 Pop It：手指划过一排连着捏，全捏完翻面换色 */
+      .rx-pop{display:grid;grid-template-columns:repeat(4,14px);grid-template-rows:repeat(4,14px);gap:3px;padding:6px;
+        border:1px solid var(--line);border-radius:16px;background:var(--tile);touch-action:none;
+        transition:transform .5s cubic-bezier(.2,1.4,.36,1)}
+      .rx-pop.flip{transform:rotateX(360deg) scale(1.06)}
+      .rx-bubble{width:14px;height:14px;min-height:0;aspect-ratio:1;border-radius:50%;border:0;padding:0;
+        box-shadow:0 2px 4px rgba(0,0,0,.16),inset 0 -3px 5px rgba(0,0,0,.14),inset 0 3px 4px rgba(255,255,255,.65);
+        cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;
+        transition:transform .35s cubic-bezier(.2,1.8,.36,1),box-shadow .2s ease,filter .2s ease}
+      .rx-bubble.popped{transform:scale(.78);filter:saturate(.35) brightness(.92);
+        box-shadow:inset 0 3px 6px rgba(0,0,0,.28)}
+      /* 甩陀螺：绕着中心划一圈甩出去，看转速 */
+      .rx-spin{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:transparent;border:0}
+      .rx-rotor{position:relative;width:56px;height:56px;will-change:transform;pointer-events:none}
+      .rx-rotor i{position:absolute;width:24px;height:24px;border-radius:50%;
+        box-shadow:inset 0 -4px 7px rgba(0,0,0,.18),inset 0 4px 6px rgba(255,255,255,.5),0 3px 7px rgba(0,0,0,.14)}
+      .rx-rotor i:nth-child(1){top:0;left:16px;background:var(--accent)}
+      .rx-rotor i:nth-child(2){bottom:2px;left:1px;background:#c99a3c}
+      .rx-rotor i:nth-child(3){bottom:2px;right:1px;background:#7fb069}
+      .rx-rotor::after{content:"";position:absolute;top:50%;left:50%;width:13px;height:13px;
+        border-radius:50%;background:var(--panel);border:2px solid var(--line);
+        box-shadow:0 2px 5px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
+      /* 敲键盘：六个键帽，划过去连敲，电脑上真键盘 QWE/ASD 也能敲 */
+      .rx-keys{display:grid;grid-template-columns:repeat(3,25px);grid-template-rows:repeat(2,25px);gap:5px;
+        padding:7px;border:1px solid var(--line);border-radius:14px;background:var(--tile);touch-action:none}
+      .rx-key{width:25px;height:25px;min-height:0;border-radius:7px;border:1px solid var(--line);padding:0;
+        background:var(--panel);color:var(--muted);font:inherit;font-size:11px;font-weight:800;
+        box-shadow:0 3px 0 var(--line),0 5px 8px rgba(0,0,0,.08);cursor:pointer;
+        -webkit-tap-highlight-color:transparent;touch-action:none;
+        transition:transform .07s ease,box-shadow .07s ease,background .12s ease,color .12s ease}
+      .rx-key.down{transform:translateY(3px);box-shadow:0 0 0 var(--line);
+        background:color-mix(in srgb,var(--accent) 22%,var(--panel));color:var(--accent)}
+      /* 捏麻薯：按住压扁、左右拖晃，松手果冻弹 */
+      .rx-mochi{width:60px;height:54px;border:0;border-radius:48% 52% 46% 54%/62% 64% 36% 38%;
+        background:radial-gradient(circle at 36% 26%,#fff 0 26%,#f3d9e2 58%,#e5b7c8 100%);
+        box-shadow:0 7px 16px rgba(0,0,0,.12),inset 0 -8px 12px rgba(160,90,115,.22);
+        display:grid;place-items:center;transform-origin:50% 100%}
+      .rx-mochi .rx-face{font-size:13px;font-weight:800;color:#7a4356;letter-spacing:2px;pointer-events:none}
+      @media (prefers-color-scheme:dark){
+        .rx-mochi{background:radial-gradient(circle at 36% 26%,#f7e3ea 0 26%,#d9a7ba 58%,#b9839a 100%)}
+      }
+      /* 木鱼：连敲音调往上爬，功德往上飘 */
+      .rx-fish{width:62px;height:58px;border-radius:50% 50% 46% 46%/64% 64% 36% 36%;
+        border-color:rgba(0,0,0,.12);
+        background:radial-gradient(circle at 38% 26%,#e3bc72 0 30%,#c99a3c 62%,#a97c28 100%);
+        box-shadow:0 7px 16px rgba(0,0,0,.14),inset 0 -8px 12px rgba(0,0,0,.16),inset 0 6px 9px rgba(255,255,255,.45);
+        position:relative;transition:transform .4s cubic-bezier(.2,1.7,.36,1)}
+      .rx-fish::before{content:"";position:absolute;left:16%;right:16%;top:58%;height:5px;border-radius:99px;
+        background:rgba(70,45,5,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+      .rx-fish::after{content:"";position:absolute;left:50%;top:16%;width:7px;height:7px;border-radius:50%;
+        background:rgba(70,45,5,.5);transform:translateX(-50%)}
+      .rx-fish:active{transform:scale(.9,.84);transition-duration:.06s}
+      .rx-plus{position:absolute;top:0;transform:translateX(-50%);pointer-events:none;z-index:2;
+        font-size:12px;font-weight:800;color:#a97c28;white-space:nowrap;
+        animation:rxRise .9s ease-out forwards}
+      @keyframes rxRise{from{opacity:0;transform:translate(-50%,6px)}25%{opacity:1}
+        to{opacity:0;transform:translate(-50%,-28px)}}
+      /* 摇奶茶：左右摇珍珠在杯里撞，点一下吸一颗 */
+      .rx-boba{position:relative;width:52px;height:64px;border:0;background:transparent;padding:0;overflow:visible}
+      .rx-cup{position:absolute;left:5px;right:5px;top:12px;bottom:2px;overflow:hidden;
+        clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
+        background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%),
+          linear-gradient(180deg,#e8c39a,#c98d54);
+        box-shadow:inset 0 0 0 2px rgba(120,80,40,.25)}
+      .rx-straw{position:absolute;left:31px;top:0;width:7px;height:30px;border-radius:3px;
+        background:repeating-linear-gradient(180deg,var(--accent) 0 6px,#fff 6px 12px);
+        transform:rotate(14deg);transform-origin:50% 100%;pointer-events:none;z-index:2}
+      .rx-pearl{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle at 35% 30%,#8a6a52,#3d2a1c 70%);
+        box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
+      .rx-pearl.sipping{transition:left .45s ease-in,top .45s ease-in;z-index:3}
+      /* 拨摇杆：拨到边咔哒一声，松手弹回中心 */
+      .rx-stick{position:relative;width:62px;height:62px;border-radius:50%;
+        background:radial-gradient(circle at 50% 42%,var(--panel),var(--tile) 75%)}
+      .rx-stick::before{content:"";position:absolute;inset:7px;border-radius:50%;
+        border:2px dashed var(--line)}
+      .rx-knob2{position:absolute;left:50%;top:50%;width:28px;height:28px;border-radius:50%;
+        margin:-14px 0 0 -14px;pointer-events:none;
+        background:radial-gradient(circle at 36% 30%,#fff 0 24%,var(--accent) 62%);
+        box-shadow:0 5px 12px rgba(0,0,0,.22),inset 0 -5px 8px rgba(0,0,0,.2)}
+      /* 转旋钮：拖着转，一格一格咔哒 */
+      .rx-dial{position:relative;width:62px;height:62px;border-radius:50%;background:transparent;border:0}
+      .rx-dial-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+        background:repeating-conic-gradient(var(--muted) 0 2deg,transparent 2deg 30deg);
+        -webkit-mask:radial-gradient(circle,transparent 26px,#000 27px,#000 30px,transparent 31px);
+        mask:radial-gradient(circle,transparent 26px,#000 27px,#000 30px,transparent 31px);opacity:.55}
+      .rx-dial-knob{position:absolute;inset:8px;border-radius:50%;pointer-events:none;will-change:transform;
+        background:radial-gradient(circle at 38% 30%,var(--panel),var(--tile) 78%);
+        border:1px solid var(--line);box-shadow:0 5px 13px rgba(0,0,0,.14),inset 0 -5px 9px rgba(0,0,0,.08)}
+      .rx-dial-knob::before{content:"";position:absolute;left:50%;top:4px;width:5px;height:14px;
+        border-radius:3px;background:var(--accent);transform:translateX(-50%)}
+      /* 砸玻璃：点哪裂哪，砸满六下整块碎掉 */
+      .rx-smash{position:relative;width:64px;height:58px;border-radius:12px;overflow:hidden;
+        background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 45%,rgba(255,255,255,.5)),
+          linear-gradient(160deg,#bcd3e8,#8fb0d4);
+        box-shadow:inset 0 0 0 2px rgba(90,120,160,.35),0 6px 15px rgba(0,0,0,.12)}
+      @media (prefers-color-scheme:dark){
+        .rx-smash{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(255,255,255,.2)),
+          linear-gradient(160deg,#33506e,#22384f)}
+      }
+      .rx-smash svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+      .rx-smash.shaking{animation:rxShake .28s ease}
+      @keyframes rxShake{0%{transform:rotate(0)}30%{transform:rotate(-2.5deg) translateY(-2px)}
+        65%{transform:rotate(2deg)}100%{transform:none}}
+      .rx-shard{position:absolute;width:9px;height:9px;pointer-events:none;z-index:3;
+        background:rgba(190,215,240,.9);clip-path:polygon(50% 0,100% 100%,0 82%)}
       /* 名词默写折叠后与其它折叠块同宽 */
       .noun-fold{margin-top:14px}
       @media (prefers-reduced-motion:reduce){
-        .rx-btn,.rx-bubble,.rx-switch .rx-knob,.rx-press .rx-dot{transition:none}
+        .rx-fab,.rx-fab .rx-dot,.rx-bubble,.rx-pop,.rx-fish,.rx-key{transition:none}
+        .relax-widget.rx-snap{transition:none}
+        .rx-panel,.rx-smash.shaking{animation:none}
+        .rx-plus{display:none}
       }
     </style>
   </head>
@@ -5004,8 +5125,23 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         <span class="crumb-now" id="crumbNow"></span>
       </nav>
       <button type="button" class="back-fab" id="backFab" hidden aria-label="返回上一页"><span class="bf-arrow" aria-hidden="true">←</span>返回</button>
-      <div class="relax-rail left" id="relaxLeft" aria-label="解压小按钮"></div>
-      <div class="relax-rail right" id="relaxRight" aria-label="解压小按钮"></div>
+      <div class="relax-widget" id="relaxWidget">
+        <div class="rx-panel" id="relaxPanel" role="group" aria-label="解压小按钮" hidden>
+          <div class="rx-head" id="relaxHead">
+            <span class="rx-title">捏两下，缓一缓</span>
+            <button type="button" id="relaxSound" aria-pressed="true">音效开</button>
+            <button type="button" id="relaxCollapse">收起</button>
+            <button type="button" id="relaxHide">隐藏</button>
+          </div>
+          <div class="rx-hint">
+            <span>拖圆钮放左/右 · 玩具能划、甩、摇</span>
+            <button type="button" class="rx-side-btn" id="relaxSide">放右边 ›</button>
+          </div>
+          <div class="rx-grid" id="relaxGrid"></div>
+        </div>
+        <button type="button" class="rx-fab" id="relaxFab" aria-expanded="false" aria-controls="relaxPanel" aria-label="解压浮窗，点开捏两下；按住拖动可放到右边" title="解压 · 点开捏两下，按住拖可放左右"><span class="rx-dot" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="rx-tab" id="relaxTab" hidden aria-label="把解压浮窗叫回来">解压</button>
       <div class="sheet-backdrop" id="partSheetBackdrop" hidden></div>
           <div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="概念讲解" hidden>
             <div class="sheet-grip" aria-hidden="true"></div>
@@ -5046,6 +5182,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <p>每节顺序固定：先说人话讲懂 → 小例题看一遍怎么考 → 考试怎么考 → 细看判据 → 节尾蓝框要背（名词照范文默、问答背骨架、大题背模板）→ 做可能考题验证。颜色只看两种：<span class="lg-main">蓝＝主干词和要背框</span>、<span class="lg-trap">红＝易错否定</span>（不是、不能、别）。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-mem">★ 要背</span> 蓝框；<span class="badge b-write">要写</span> 考试亲手写的骨架；<span class="badge b-var">练思想·变式</span> 只看关键行；<span class="badge b-ins">保险</span> 时间紧跳过。最后扫每章速记，能闭卷说出为什么才算过关。</p>
             <p><b>怎么点：</b>图块、点线词、名词卡都能点，讲解居中弹出；「原题出处」点开就是题。先做，再看答案。</p>
+            <p>黑字加粗是关系、数字和限定词（对应、组成、必、只、至少）。三个必做补强别跳：OS 判断题补强、计组 12 名词闭卷默写、算法程序填空整段挖空。</p>
             </div>
           </details>
         </section>
@@ -5057,10 +5194,6 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <input id="chatInput" type="text" placeholder="问一句：银行家算法怎么算？" autocomplete="off" aria-label="输入你想学的问题" />
             <button type="submit" class="go">发送</button>
           </form>
-          <div class="relax-strip" id="relaxStrip">
-            <p class="rx-title">累了就捏两下，捏完回去做题</p>
-            <div class="rx-row" id="relaxRow"></div>
-          </div>
         </section>
 
       </div>
@@ -5482,6 +5615,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <h3 class="bank-kp">3.5 CPU微操作与单总线数据通路（1道）</h3>
             <div class="ex" data-qtype="选择题"><div class="q"><span class="badge b-var">练思想·变式</span><span class="badge b-qtype">选择题</span>练：题7（小练）【改编】【选择2分】MAR与MDR分别存放什么？A.MAR存数据、MDR存地址　B.MAR存地址、MDR存数据　C.两者都存地址　D.两者都存指令</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>答：选B。MAR存放访存地址，MDR存放读写数据。</p><figure class="fig" data-qfig="marmdr"><button type="button" class="fig-zoom" aria-label="放大看图：PC/IR/MAR/MDR 各存什么"><svg viewBox="0 0 560 288" role="img" aria-label="PC/IR/MAR/MDR 各存什么"><rect class="f-box f-acc" x="24" y="26" width="512" height="52" rx="11"/><text class="f-t" x="44" y="58.0" text-anchor="start" style="font-size:16.5px;">PC 程序计数器</text><text class="f-s" x="220" y="57.0" text-anchor="start" style="font-size:14.5px;">下一条指令的地址（书签）</text><rect class="f-box" x="24" y="90" width="512" height="52" rx="11"/><text class="f-t" x="44" y="122.0" text-anchor="start" style="font-size:16.5px;">IR 指令寄存器</text><text class="f-s" x="220" y="121.0" text-anchor="start" style="font-size:14.5px;">当前正在执行的指令（手里的单）</text><rect class="f-box f-warm" x="24" y="154" width="512" height="52" rx="11"/><text class="f-t" x="44" y="186.0" text-anchor="start" style="font-size:16.5px;">MAR 地址寄存器</text><text class="f-s" x="220" y="185.0" text-anchor="start" style="font-size:14.5px;">要访问的地址</text><rect class="f-box f-warm" x="24" y="218" width="512" height="52" rx="11"/><text class="f-t" x="44" y="250.0" text-anchor="start" style="font-size:16.5px;">MDR 数据寄存器</text><text class="f-s" x="220" y="249.0" text-anchor="start" style="font-size:14.5px;">读出 / 要写入的数据</text></svg></button><figcaption><b>看图记：</b><b>PC</b> 下一条地址、<b>IR</b> 当前指令、<b>MAR</b> 存地址、<b>MDR</b> 存数据。记法：MAR 里是「去哪」，MDR 里是「拿什么」。</figcaption></figure><p>档位：CPU四部分选择级（容易出选择题，不是大题级；第3章不出大题）；寄存器只到名称级（知道名称即可，不背各寄存器详细用途）；三态门句记住：寄存器输出端接三态门控制何时输出、无控制时高阻态。单总线只看（数据通路与微操作序列按作业题准备），双／三总线只知有三种、结构细节不考。硬连线（组合逻辑）控制器只知概念与别名、不考设计步骤。保险认读：双总线两操作数可同时送ALU两输入端、结果落缓冲寄存器再写回；三总线两条输出总线送两数、一条输入总线把结果直写回寄存器。SUB R2,R3拍数对照（认读）：单总线三拍（R2入A→A−R3落C→C写回R2）；双总线两拍（两数同时送ALU、结果落C→写回）；三总线一拍（两数送达、结果直写回）。判题坑：这是CPU内部数据通路的定义，不是系统总线的地址/数据/控制分工。</p></div></div>
           </details>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>先认人：<b>寄存器组</b>暂存（货架格子）、<b>ALU</b> 算（加工台）、<b>控制器</b>指挥（店长）、<b>内部总线</b>传送（传送带）——这就是 CPU 的四部分。</div>
 </section>
 
         <section class="card" id="ch3-dp">
@@ -5564,6 +5698,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
             <div class="ex" data-qtype="选择题"><div class="q"><span class="badge b-var">练思想·变式</span><span class="badge b-qtype">选择题</span>数据通路是指：A.系统总线的三组线 B.数据在寄存器与 ALU 之间传送的路径 C.主存到外设的通道 D.控制信号的集合</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选 <b>B</b>。②里六拍数据走的路就是数据通路；系统总线是 CPU 与主存、I/O 之间的，别混。</p><figure class="fig" data-qfig="sub6"><button type="button" class="fig-zoom" aria-label="放大看图：单总线 SUB R2,R3 六拍"><svg viewBox="0 0 560 250" role="img" aria-label="单总线 SUB R2,R3 六拍"><rect class="f-box" x="24.0" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="99.33333333333333" y="55.0" text-anchor="middle" style="font-size:17px;">① (PC)→MAR</text><text class="f-s" x="99.33333333333333" y="79.0" text-anchor="middle" style="font-size:13.5px;">PC+1 的结果先放 C</text><path class="f-arr" d="M177.66666666666666 59.0 L201.66666666666666 59.0"/><path d="M201.66666666666666 59.0 L192.0 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M201.66666666666666 59.0 L192.0 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="204.66666666666666" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="280.0" y="55.0" text-anchor="middle" style="font-size:17px;">② (C)→PC</text><text class="f-s" x="280.0" y="79.0" text-anchor="middle" style="font-size:13.5px;">主存[MAR]→MDR</text><path class="f-arr" d="M358.3333333333333 59.0 L382.3333333333333 59.0"/><path d="M382.3333333333333 59.0 L372.6 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M382.3333333333333 59.0 L372.6 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="385.3333333333333" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="460.66666666666663" y="55.0" text-anchor="middle" style="font-size:17px;">③ (MDR)→IR</text><text class="f-s" x="460.66666666666663" y="79.0" text-anchor="middle" style="font-size:13.5px;">译码看懂</text><path class="f-arr" d="M460.66666666666663 92 L460.66666666666663 114 L99.33333333333333 114 L99.33333333333333 136"/><path d="M99.33333333333333 136 L94.1 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99.33333333333333 136 L104.5 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="24.0" y="136" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="99.33333333333333" y="165.0" text-anchor="middle" style="font-size:17px;">④ (R2)→A</text><text class="f-s" x="99.33333333333333" y="189.0" text-anchor="middle" style="font-size:13.5px;">被减数先放 A</text><path class="f-arr" d="M177.66666666666666 169.0 L201.66666666666666 169.0"/><path d="M201.66666666666666 169.0 L192.0 174.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M201.66666666666666 169.0 L192.0 163.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="204.66666666666666" y="136" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="280.0" y="165.0" text-anchor="middle" style="font-size:17px;">⑤ (A)−(R3)→C</text><text class="f-s" x="280.0" y="189.0" text-anchor="middle" style="font-size:13.5px;">结果放 C</text><path class="f-arr" d="M358.3333333333333 169.0 L382.3333333333333 169.0"/><path d="M382.3333333333333 169.0 L372.6 174.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M382.3333333333333 169.0 L372.6 163.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="385.3333333333333" y="136" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="460.66666666666663" y="165.0" text-anchor="middle" style="font-size:17px;">⑥ (C)→R2</text><text class="f-s" x="460.66666666666663" y="189.0" text-anchor="middle" style="font-size:13.5px;">写回 R2</text><text class="f-s" x="280.0" y="226" text-anchor="middle" style="font-size:14.5px;">传送类指令（如 MOV）一拍直达，不用进 A / C</text></svg></button><figcaption><b>看图记：</b>取指三拍每条指令都一样；执行时<b>被减数先入 A、算完落 C、再写回</b>——单总线一拍只传一个数据，所以分拍。</figcaption></figure><details class="deep-a" open><summary>为什么这样 · 错项为什么错</summary><p>数据通路＝数据在寄存器与 ALU 之间传送的路径，就是②六拍数据走的路。A 系统总线三组是 CPU 与主存/I/O 之间的；C 主存到外设是 I/O 通路；D 控制信号集合是控制通路，都不是数据通路。</p><p class="wrong">错项：A 把系统总线当数据通路；内部通路与系统总线别混。</p></details></div></div>
             <div class="ex" data-qtype="选择题"><div class="q"><span class="badge b-ins">保险</span><span class="badge b-qtype">选择题</span>双操作数的操作可以在同一时钟周期取得两个操作数的数据通路结构是：A.单总线结构 B.双总线结构 C.三总线结构 D.B 和 C</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选 <b>D</b>。单总线一次只能传一个操作数；双/三总线可以同时取两个。结构细节不考，只认这个判读。</p><figure class="fig" data-qfig="bustypes"><button type="button" class="fig-zoom" aria-label="放大看图：单总线/双总线/三总线对照"><svg viewBox="0 0 560 224" role="img" aria-label="单总线/双总线/三总线对照"><rect class="f-box f-acc" x="24" y="26" width="512" height="52" rx="11"/><text class="f-t" x="44" y="58.0" text-anchor="start" style="font-size:16.5px;">单总线</text><text class="f-s" x="220" y="57.0" text-anchor="start" style="font-size:14.5px;">一拍传一个数据，两操作数分拍（先入 A）</text><rect class="f-box" x="24" y="90" width="512" height="52" rx="11"/><text class="f-t" x="44" y="122.0" text-anchor="start" style="font-size:16.5px;">双总线</text><text class="f-s" x="220" y="121.0" text-anchor="start" style="font-size:14.5px;">两操作数可同时送 ALU，结果落缓冲寄存器再写回</text><rect class="f-box" x="24" y="154" width="512" height="52" rx="11"/><text class="f-t" x="44" y="186.0" text-anchor="start" style="font-size:16.5px;">三总线</text><text class="f-s" x="220" y="185.0" text-anchor="start" style="font-size:14.5px;">两条送操作数、一条把结果直写回寄存器</text></svg></button><figcaption><b>看图记：</b>总线越多、同时能送的操作数越多、拍数越少；本课重点是<b>单总线</b>，双/三总线认读即可。</figcaption></figure><details class="deep-a" open><summary>为什么这样 · 错项为什么错</summary><p>双操作数同一时钟周期取两个操作数：单总线一次只传一个，不行；双总线、三总线可以，选 D（B 和 C）。只认判读：单总线三拍、双总线两拍、三总线一拍完成 SUB 执行。</p><p class="wrong">错项：A 单总线一拍只传一个；只选 B 或 C 漏另一个。</p></details></div></div>
           </details>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>这条 SUB 干完共六拍：前三拍拿外卖单（取指），后三拍照着做（执行）。单总线一拍只传一个数据，所以要分拍走（换一条指令，执行拍数会变，如 MOV 只需一拍）。</div>
 </section>
 
         <section class="card" id="ch3-cycle">
@@ -5644,6 +5779,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
             <div class="ex" data-qtype="计算小题"><div class="q"><span class="badge b-ins">保险</span><span class="badge b-qtype">计算小题</span>作业第3章第12题（暂缓题）：某机主频 8MHz，每机器周期平均含 4 个时钟周期，平均速度 0.8 MIPS。求 (1) 时钟周期与平均指令周期 (2) 每指令周期含多少机器周期 (3) 改用时钟周期 0.4μs 的芯片，速度多少 MIPS (4) 要 40 万次/秒，主频要多少 MHz？</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>(1) T＝1/8MHz＝<b>0.125μs</b>，指令周期＝1/0.8MIPS＝<b>1.25μs</b>。(2) 每指令 1.25/0.125＝10 个时钟，机器周期数＝10/4＝<b>2.5 个</b>。(3) 新指令周期＝2.5×4×0.4＝4μs，速度＝<b>0.25 MIPS</b>。(4) 40 万次/秒＝0.4 MIPS，目标指令周期 2.5μs，时钟周期＝2.5/(2.5×4)＝0.25μs，主频＝<b>4MHz</b>。</p><figure class="fig" data-qfig="mipschain"><button type="button" class="fig-zoom" aria-label="放大看图：主频、时钟周期、CPI、MIPS 换算链"><svg viewBox="0 0 560 220" role="img" aria-label="主频、时钟周期、CPI、MIPS 换算链"><rect class="f-box" x="24.0" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="99.33333333333333" y="55.0" text-anchor="middle" style="font-size:17px;">主频 f</text><text class="f-s" x="99.33333333333333" y="79.0" text-anchor="middle" style="font-size:13.5px;">如 MHz / GHz</text><path class="f-arr" d="M177.66666666666666 59.0 L201.66666666666666 59.0"/><path d="M201.66666666666666 59.0 L192.0 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M201.66666666666666 59.0 L192.0 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="204.66666666666666" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="280.0" y="55.0" text-anchor="middle" style="font-size:17px;">时钟周期</text><text class="f-s" x="280.0" y="79.0" text-anchor="middle" style="font-size:13.5px;">1 ÷ f</text><path class="f-arr" d="M358.3333333333333 59.0 L382.3333333333333 59.0"/><path d="M382.3333333333333 59.0 L372.6 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M382.3333333333333 59.0 L372.6 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="385.3333333333333" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="460.66666666666663" y="55.0" text-anchor="middle" style="font-size:17px;">每指令时钟数</text><text class="f-s" x="460.66666666666663" y="79.0" text-anchor="middle" style="font-size:13.5px;">CPI</text><path class="f-arr" d="M460.66666666666663 92 L460.66666666666663 114 L99.33333333333333 114 L99.33333333333333 136"/><path d="M99.33333333333333 136 L94.1 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99.33333333333333 136 L104.5 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="24.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="144.5" y="165.0" text-anchor="middle" style="font-size:17px;">指令时间</text><text class="f-s" x="144.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">周期 × CPI</text><path class="f-arr" d="M268.0 169.0 L292.0 169.0"/><path d="M292.0 169.0 L282.3 174.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M292.0 169.0 L282.3 163.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-acc" x="295.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="415.5" y="165.0" text-anchor="middle" style="font-size:17px;">运算速度</text><text class="f-s" x="415.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">MIPS = f ÷ CPI</text></svg></button><figcaption><b>看图记：</b>先由主频得<b>时钟周期 = 1/主频</b>，再乘每指令时钟数得指令时间；<b>MIPS = 主频 ÷ 每指令时钟数</b>（单位对齐再算）。</figcaption></figure><details class="deep-a" open><summary>为什么这样 · 错项为什么错</summary><p>分步算：(1)T=1/8MHz=0.125μs，指令周期=1/0.8MIPS=1.25μs。(2)每指令时钟数=1.25/0.125=10，每机器周期4时钟，机器周期数=10/4=2.5。(3)换芯片时钟周期0.4μs，指令周期=2.5×4×0.4=4μs，速度=0.25MIPS。(4)40万次/秒=0.4MIPS，目标指令周期2.5μs，时钟周期=2.5/(2.5×4)=0.25μs，主频=4MHz。每步写公式再代数。</p><p class="wrong">易错：MIPS 与指令周期互为倒数别用反；第(3)问机器周期数 2.5 不变，变的是时钟周期。</p></details></div></div>
             <div class="ex" data-qtype="计算小题"><div class="q"><span class="badge b-ins">保险</span><span class="badge b-qtype">计算小题</span>某机主频 8MHz、每指令平均 10 个时钟周期，求 MIPS；另一机主频 16MHz、每指令 25 个时钟周期，谁快？</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>前者 8/10＝<b>0.8 MIPS</b>，后者 16/25＝0.64 MIPS，<b>前者快</b>。比速度看主频÷每指令时钟数，只看主频会误判；MIPS 只数条数、不区分指令难易，不同指令集不能单独比。</p><figure class="fig" data-qfig="mipschain"><button type="button" class="fig-zoom" aria-label="放大看图：主频、时钟周期、CPI、MIPS 换算链"><svg viewBox="0 0 560 220" role="img" aria-label="主频、时钟周期、CPI、MIPS 换算链"><rect class="f-box" x="24.0" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="99.33333333333333" y="55.0" text-anchor="middle" style="font-size:17px;">主频 f</text><text class="f-s" x="99.33333333333333" y="79.0" text-anchor="middle" style="font-size:13.5px;">如 MHz / GHz</text><path class="f-arr" d="M177.66666666666666 59.0 L201.66666666666666 59.0"/><path d="M201.66666666666666 59.0 L192.0 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M201.66666666666666 59.0 L192.0 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="204.66666666666666" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="280.0" y="55.0" text-anchor="middle" style="font-size:17px;">时钟周期</text><text class="f-s" x="280.0" y="79.0" text-anchor="middle" style="font-size:13.5px;">1 ÷ f</text><path class="f-arr" d="M358.3333333333333 59.0 L382.3333333333333 59.0"/><path d="M382.3333333333333 59.0 L372.6 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M382.3333333333333 59.0 L372.6 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="385.3333333333333" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="460.66666666666663" y="55.0" text-anchor="middle" style="font-size:17px;">每指令时钟数</text><text class="f-s" x="460.66666666666663" y="79.0" text-anchor="middle" style="font-size:13.5px;">CPI</text><path class="f-arr" d="M460.66666666666663 92 L460.66666666666663 114 L99.33333333333333 114 L99.33333333333333 136"/><path d="M99.33333333333333 136 L94.1 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99.33333333333333 136 L104.5 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="24.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="144.5" y="165.0" text-anchor="middle" style="font-size:17px;">指令时间</text><text class="f-s" x="144.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">周期 × CPI</text><path class="f-arr" d="M268.0 169.0 L292.0 169.0"/><path d="M292.0 169.0 L282.3 174.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M292.0 169.0 L282.3 163.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-acc" x="295.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="415.5" y="165.0" text-anchor="middle" style="font-size:17px;">运算速度</text><text class="f-s" x="415.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">MIPS = f ÷ CPI</text></svg></button><figcaption><b>看图记：</b>先由主频得<b>时钟周期 = 1/主频</b>，再乘每指令时钟数得指令时间；<b>MIPS = 主频 ÷ 每指令时钟数</b>（单位对齐再算）。</figcaption></figure><details class="deep-a" open><summary>为什么这样 · 错项为什么错</summary><p>MIPS=主频÷每指令时钟数：前者8/10=0.8MIPS，后者16/25=0.64MIPS，前者快。主频高一倍但每指令拍数多太多。补充：MIPS 只数条数不区分指令难易，不同指令集不能单独比。</p><p class="wrong">易错：只看主频选后者；比速度先算 MIPS。</p></details></div></div>
           </details>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>做一单外卖分几个阶段：拿外卖单（<b>FT 取指周期</b>）和照着做（<b>ET 执行周期</b>）每单必有，取材料、处理急事这些阶段有需要才出现。</div>
 </section>
 
         <section class="card" id="ch3-micro">
@@ -5701,6 +5837,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
             <h3 class="bank-kp">微周期判读（1道）</h3>
             <div class="ex" data-qtype="选择题"><div class="q"><span class="badge b-var">练思想·变式</span><span class="badge b-qtype">选择题</span>微周期是指：A.一条机器指令的执行时间 B.取一条微指令并执行它所需的时间 C.一个时钟周期 D.取指周期</div><button class="reveal" aria-expanded="false">做完点开答案 ▾</button><div class="a"><p>选 <b>B</b>。微周期是微程序控制器的基本时间单位；控制存储器存放微程序、运行中只读，μPC 指向当前微指令。</p><figure class="fig" data-qfig="microhier"><button type="button" class="fig-zoom" aria-label="放大看图：机器指令—微程序—微指令—微命令层级"><svg viewBox="0 0 560 274" role="img" aria-label="机器指令—微程序—微指令—微命令层级"><rect class="f-box f-acc" x="24" y="26" width="512" height="50" rx="10"/><text class="f-t" x="280.0" y="51.0" text-anchor="middle" style="font-size:16.5px;">机器指令（程序员看到的）</text><text class="f-s" x="280.0" y="72.0" text-anchor="middle" style="font-size:13px;">一条</text><rect class="f-box" x="60" y="86" width="440" height="50" rx="10"/><text class="f-t" x="280.0" y="111.0" text-anchor="middle" style="font-size:16.5px;">微程序（存在控制存储器）</text><text class="f-s" x="280.0" y="132.0" text-anchor="middle" style="font-size:13px;">一段</text><rect class="f-box f-warm" x="96" y="146" width="369" height="50" rx="10"/><text class="f-t" x="280.0" y="171.0" text-anchor="middle" style="font-size:16.5px;">微指令</text><text class="f-s" x="280.0" y="192.0" text-anchor="middle" style="font-size:13px;">多条 · 一条占一个微周期</text><rect class="f-box" x="132" y="206" width="297" height="50" rx="10"/><text class="f-t" x="280.0" y="231.0" text-anchor="middle" style="font-size:16.5px;font-size:16.4px;" textLength="285.0" lengthAdjust="spacingAndGlyphs">微命令（控制信号）→ 微操作（动作）</text><text class="f-s" x="280.0" y="252.0" text-anchor="middle" style="font-size:13px;">一组</text></svg></button><figcaption><b>看图记：</b>一条<b>机器指令</b>对应一段<b>微程序</b>，微程序由多条<b>微指令</b>组成，一条微指令发一组<b>微命令</b>，微命令控制<b>微操作</b>；微程序存在<b>控制存储器</b>里。</figcaption></figure><details class="deep-a" open><summary>为什么这样 · 错项为什么错</summary><p>微周期=取一条微指令并执行它所需的时间，选 B，是微程序控制器基本时间单位。A 一条机器指令执行时间含多个微周期；C 时钟周期是节拍级；D 取指周期是工作周期级，都不是微周期。</p><p class="wrong">错项：A 太长；C、D 层级不对。控存只读、μPC 指向当前微指令可作补充。</p></details></div></div>
           </details>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>店长的口令不是临场想的，是照着菜谱一条条念的：一道菜（机器指令）配一本菜谱（<b>微程序</b>），菜谱的每一步（<b>微指令</b>）喊出一组口令（<b>微命令</b>），伙计照着做动作（<b>微操作</b>）。</div>
 </section>
 
         <section class="card" id="ch3-ctrl">
@@ -5759,6 +5896,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
           </details>
 
 <div class="mem"><div class="mem-head"><span class="mem-k">★ 要背 · 讲懂了再背这个</span><span class="mem-type">选择认读</span><b>两种控制器 + 字段编码位数</b></div><p><b>两种控制器</b>：组合逻辑 = 硬连线，快但不灵活；微程序 = 存储逻辑型，规整易改但较慢。<b>字段编码位数</b> = 信号数 + 1 取 log₂ 向上取整（7 个信号 → 3 位，8 个 → 4 位）。</p></div>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>发口令有两种店长：<b>硬连线</b>是焊死的电路，快但改不了；<b>微程序</b>是照菜谱念，慢一点但改菜谱就行。</div>
 </section>
 
         <section class="card" id="ch3-noun"><div class="sec-head"><h2>名词闭卷默写 · 本章 3 词</h2></div><details class="more noun-fold"><summary>闭卷默写 · 先默速背主干，再点开对评分词</summary><div class="drill"><div class="ex" data-qtype="名词解释"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">名词解释</span>闭卷默写「微命令与微操作」：先写速背主干（什么＋什么＋什么），再写定义，写完对评分词。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><p><span class="badge b-write">要写</span><b>速背主干：</b>控制信号＋最基本操作＋一一对应</p><p><b>标准答法：</b>微命令是控制器通过控制线发向被控部件的控制信号；微操作是由微命令控制实现的最基本操作。两者一一对应：一条微命令实现一个微操作。</p><p><b>评分词：</b>控制信号、最基本操作、一一对应。</p><p class="wrong">易错：微操作不是机器指令的操作，机器指令由一串微操作序列实现。</p></div></div><div class="ex" data-qtype="名词解释"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">名词解释</span>闭卷默写「微指令」：先写速背主干（什么＋什么＋什么），再写定义，写完对评分词。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><p><span class="badge b-write">要写</span><b>速背主干：</b>二进制编码＋控制存储器＋某一步操作＋一组微命令</p><p><b>标准答法：</b>微指令是以二进制编码形式存放在控制存储器一个单元中、用以实现指令中某一步操作的控制字，由控制信号字段、分支地址字段和分支控制字段组成；一条微指令在一个微周期内发出一组微命令。</p><p><b>评分词：</b>二进制编码、控制存储器、某一步、三字段、一组微命令。</p><p class="wrong">易错：微指令从控存取、机器指令从主存取；一条微指令不对应一条机器指令。</p></div></div><div class="ex" data-qtype="名词解释"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">名词解释</span>闭卷默写「微程序」：先写速背主干（什么＋什么＋什么），再写定义，写完对评分词。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><p><span class="badge b-write">要写</span><b>速背主干：</b>有序微指令序列＋解释执行一条机器指令＋存控制存储器</p><p><b>标准答法：</b>微程序是有序的微指令序列，用来解释执行一条机器指令，存放在控制存储器中。一条机器指令对应一个微程序、一个微程序由多条微指令组成。</p><p><b>评分词：</b>有序微指令序列、解释执行、一条机器指令对应一个微程序。</p><p class="wrong">易错：对应关系不要写反：机器指令→微程序→微指令→微命令，逐级变细。</p></div></div></div></details></section>
@@ -5851,6 +5989,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
 <div class="mem"><div class="mem-head"><span class="mem-k">★ 要背 · 讲懂了再背这个</span><span class="mem-type">问答</span><b>存储程序 + 冯·诺依曼八点（先核心句，再列八点）</b></div><div class="tk-std"><span class="tk-k">标准答案 · 先写核心句再列八点</span>
             <p>核心：程序和数据都以二进制形式先装入主存，CPU 按取指—译码—执行自动取出指令执行，人不用中途插手——这就是存储程序原理。指令与数据同存主存、长相相同，靠时间区分：取指周期按 PC 取出的是指令，取操作数周期按有效地址取出的是数据。</p>
             <p>八点：① 单一处理部件完成计算、存储、通信；② 存储单元是定长的线性组织；③ 存储空间的单元直接寻址；④ 使用低级机器语言，指令通过操作码完成简单操作；⑤ 对计算进行集中的顺序控制；⑥ 硬件由运算器、存储器、控制器、输入、输出五大部件组成；⑦ 数据和指令都用二进制表示；⑧ 执行前程序和数据必须从外存装入主存，工作时自动取出指令执行。</p></div></div>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>程序和数据都以<b>二进制</b>存进主存，CPU 一条条自动取出来执行，人不用中途插手。</div>
 <div class="drill"><h3>学完马上做</h3>
             <div class="ex" data-qtype="问答题"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">问答题</span>指令和数据都存主存、都是二进制，CPU 怎么区分？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><b>时间上区分</b>：取指周期按 PC 取出的是指令，取操作数周期按有效地址取出的是数据；空间上同存主存（可分开存放）。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>分两步想：①长相分不了——指令和数据都是二进制、同存主存；②靠时机分——取指周期按PC取出的必是指令，取操作数周期按有效地址取出的必是数据。答题两句都写：空间上同存、时间上分周期区分。</p><figure class="fig" data-qfig="vonneumann"><button type="button" class="fig-zoom" aria-label="放大看图：冯·诺依曼：存储程序与五大部件"><svg viewBox="0 0 560 348" role="img" aria-label="冯·诺依曼：存储程序与五大部件"><rect class="f-box f-acc" x="24" y="60" width="150" height="130" rx="11"/><text class="f-t" x="99.0" y="121.0" text-anchor="middle" style="font-size:17px;">主存储器</text><text class="f-s" x="99.0" y="145.0" text-anchor="middle" style="font-size:13.5px;">指令 + 数据</text><text class="f-s" x="99" y="168" text-anchor="middle" style="font-size:13px;">都是二进制</text><rect class="f-box f-warm" x="386" y="60" width="150" height="130" rx="11"/><text class="f-t" x="461.0" y="121.0" text-anchor="middle" style="font-size:17px;">CPU</text><text class="f-s" x="461.0" y="145.0" text-anchor="middle" style="font-size:13.5px;">运算器 + 控制器</text><path class="f-arr" d="M182 95 L330 95"/><path d="M330 95 L320.3 89.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M330 95 L320.3 100.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-lab" x="256" y="84" text-anchor="middle" style="font-size:14.5px;">读指令 / 数据</text><path class="f-arr" d="M330 130 L182 130" style="stroke:var(--muted);"/><path d="M182 130 L191.7 135.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M182 130 L191.7 124.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="256" y="156" text-anchor="middle" style="font-size:14px;">写数据</text><rect class="f-box" x="24" y="222" width="150" height="52" rx="11"/><text class="f-t" x="99.0" y="254.0" text-anchor="middle" style="font-size:17px;">输入设备</text><rect class="f-box" x="386" y="222" width="150" height="52" rx="11"/><text class="f-t" x="461.0" y="254.0" text-anchor="middle" style="font-size:17px;">输出设备</text><path class="f-arr" d="M99 214 L99 198" style="stroke:var(--muted);"/><path d="M99 198 L104.2 207.7" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99 198 L93.8 207.7" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path class="f-arr" d="M461 198 L461 214" style="stroke:var(--muted);"/><path d="M461 214 L455.8 204.3" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M461 214 L466.2 204.3" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-lab" x="280" y="306" text-anchor="middle" style="font-size:15px;">存储程序：程序先装入主存，CPU 自动取指执行</text><text class="f-s" x="280" y="330" text-anchor="middle" style="font-size:14px;">靠取指周期/执行周期区分指令与数据，不靠长相</text></svg></button><figcaption><b>看图记：</b>核心是<b>存储程序</b>：指令和数据都以二进制存主存，CPU 按<b>取指—译码—执行</b>循环自动运行；五大部件：运算器、控制器、存储器、输入、输出。</figcaption></figure><p class="wrong">易错：说「靠操作码区分」不对，数据也可能长得像操作码；靠的是哪个周期取的。</p></details></div></div>
             <div class="ex" data-qtype="问答题"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">问答题</span>「程序必须先装入主存才能执行」体现什么原理？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><b>存储程序原理</b>（冯·诺依曼结构核心）。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>抓住关键词「先装入主存、才能执行、自动取出」——这正是存储程序原理的定义句。冯·诺依曼是提出者/结构名，问「体现什么原理」答存储程序，问「什么结构特点」才答冯·诺依曼八点。</p><figure class="fig" data-qfig="vonneumann"><button type="button" class="fig-zoom" aria-label="放大看图：冯·诺依曼：存储程序与五大部件"><svg viewBox="0 0 560 348" role="img" aria-label="冯·诺依曼：存储程序与五大部件"><rect class="f-box f-acc" x="24" y="60" width="150" height="130" rx="11"/><text class="f-t" x="99.0" y="121.0" text-anchor="middle" style="font-size:17px;">主存储器</text><text class="f-s" x="99.0" y="145.0" text-anchor="middle" style="font-size:13.5px;">指令 + 数据</text><text class="f-s" x="99" y="168" text-anchor="middle" style="font-size:13px;">都是二进制</text><rect class="f-box f-warm" x="386" y="60" width="150" height="130" rx="11"/><text class="f-t" x="461.0" y="121.0" text-anchor="middle" style="font-size:17px;">CPU</text><text class="f-s" x="461.0" y="145.0" text-anchor="middle" style="font-size:13.5px;">运算器 + 控制器</text><path class="f-arr" d="M182 95 L330 95"/><path d="M330 95 L320.3 89.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M330 95 L320.3 100.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-lab" x="256" y="84" text-anchor="middle" style="font-size:14.5px;">读指令 / 数据</text><path class="f-arr" d="M330 130 L182 130" style="stroke:var(--muted);"/><path d="M182 130 L191.7 135.2" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M182 130 L191.7 124.8" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-s" x="256" y="156" text-anchor="middle" style="font-size:14px;">写数据</text><rect class="f-box" x="24" y="222" width="150" height="52" rx="11"/><text class="f-t" x="99.0" y="254.0" text-anchor="middle" style="font-size:17px;">输入设备</text><rect class="f-box" x="386" y="222" width="150" height="52" rx="11"/><text class="f-t" x="461.0" y="254.0" text-anchor="middle" style="font-size:17px;">输出设备</text><path class="f-arr" d="M99 214 L99 198" style="stroke:var(--muted);"/><path d="M99 198 L104.2 207.7" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99 198 L93.8 207.7" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path class="f-arr" d="M461 198 L461 214" style="stroke:var(--muted);"/><path d="M461 214 L455.8 204.3" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M461 214 L466.2 204.3" style="stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;fill:none"/><text class="f-lab" x="280" y="306" text-anchor="middle" style="font-size:15px;">存储程序：程序先装入主存，CPU 自动取指执行</text><text class="f-s" x="280" y="330" text-anchor="middle" style="font-size:14px;">靠取指周期/执行周期区分指令与数据，不靠长相</text></svg></button><figcaption><b>看图记：</b>核心是<b>存储程序</b>：指令和数据都以二进制存主存，CPU 按<b>取指—译码—执行</b>循环自动运行；五大部件：运算器、控制器、存储器、输入、输出。</figcaption></figure><p class="wrong">易错：只答「冯·诺依曼原理」不够贴题面，原理名是存储程序。</p></details></div></div>
@@ -5931,6 +6070,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
           </ul>
 
 <div class="mem"><div class="mem-head"><span class="mem-k">★ 要背 · 讲懂了再背这个</span><span class="mem-type">选择 / 问答</span><b>层次 1–5 级 + 主机 = CPU + 主存</b></div><p>层次 1–5 级自下而上：微程序机器级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级；软件实现的机器叫虚拟机器。主机 = CPU + 主存，外存不在主机内。</p></div>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span>从下往上 1–5 级：微程序机器级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级（教材图1.1），上层不用管下层细节。</div>
 <div class="drill"><h3>学完马上做</h3>
             <div class="ex" data-qtype="问答题"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">问答题</span>「指令集、寻址方式」属于体系结构、组成还是实现？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><b>体系结构</b>（程序员看到的属性）。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>三概念先对位：体系结构=程序员看到的（指令集、寻址方式、寄存器定义），组成=部件内部构造连接，实现=物理制作。指令集和寻址方式是程序员写程序时直接面对的，所以是体系结构。</p><figure class="fig" data-qfig="layers5"><button type="button" class="fig-zoom" aria-label="放大看图：计算机五级层次结构"><svg viewBox="0 0 560 334" role="img" aria-label="计算机五级层次结构"><rect class="f-box f-acc" x="24" y="26" width="512" height="50" rx="10"/><text class="f-t" x="280.0" y="51.0" text-anchor="middle" style="font-size:16.5px;">第5级 高级语言级</text><text class="f-s" x="280.0" y="72.0" text-anchor="middle" style="font-size:13px;">虚拟机器</text><rect class="f-box" x="55" y="86" width="451" height="50" rx="10"/><text class="f-t" x="280.0" y="111.0" text-anchor="middle" style="font-size:16.5px;">第4级 汇编语言级</text><text class="f-s" x="280.0" y="132.0" text-anchor="middle" style="font-size:13px;">虚拟机器</text><rect class="f-box" x="85" y="146" width="389" height="50" rx="10"/><text class="f-t" x="280.0" y="177.0" text-anchor="middle" style="font-size:16.5px;">第3级 操作系统级</text><rect class="f-box f-warm" x="116" y="206" width="328" height="50" rx="10"/><text class="f-t" x="280.0" y="231.0" text-anchor="middle" style="font-size:16.5px;">第2级 一般机器级</text><text class="f-s" x="280.0" y="252.0" text-anchor="middle" style="font-size:13px;">实际机器 · 机器语言</text><rect class="f-box f-warm" x="147" y="266" width="266" height="50" rx="10"/><text class="f-t" x="280.0" y="291.0" text-anchor="middle" style="font-size:16.5px;">第1级 微程序机器级</text><text class="f-s" x="280.0" y="312.0" text-anchor="middle" style="font-size:13px;">实际机器</text></svg></button><figcaption><b>看图记：</b>自下而上：<b>微程序级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级</b>；第四级是汇编语言级，软件实现的机器叫<b>虚拟机器</b>。</figcaption></figure><p class="wrong">易错：选组成是把「指令怎么用电路实现」和「指令集本身长什么样」混了。</p></details></div></div>
             <div class="ex" data-qtype="问答题"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">问答题</span>计算机层次结构第四级是什么？由软件实现的机器称什么？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a"><b>汇编语言级</b>；<b>虚拟机器</b>。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>五级自下而上：微程序机器级、一般机器级、操作系统级、汇编语言级、高级语言级。操作系统级在汇编语言级之下（第三级），别排反。第四、五级由软件实现称虚拟机器。</p><figure class="fig" data-qfig="layers5"><button type="button" class="fig-zoom" aria-label="放大看图：计算机五级层次结构"><svg viewBox="0 0 560 334" role="img" aria-label="计算机五级层次结构"><rect class="f-box f-acc" x="24" y="26" width="512" height="50" rx="10"/><text class="f-t" x="280.0" y="51.0" text-anchor="middle" style="font-size:16.5px;">第5级 高级语言级</text><text class="f-s" x="280.0" y="72.0" text-anchor="middle" style="font-size:13px;">虚拟机器</text><rect class="f-box" x="55" y="86" width="451" height="50" rx="10"/><text class="f-t" x="280.0" y="111.0" text-anchor="middle" style="font-size:16.5px;">第4级 汇编语言级</text><text class="f-s" x="280.0" y="132.0" text-anchor="middle" style="font-size:13px;">虚拟机器</text><rect class="f-box" x="85" y="146" width="389" height="50" rx="10"/><text class="f-t" x="280.0" y="177.0" text-anchor="middle" style="font-size:16.5px;">第3级 操作系统级</text><rect class="f-box f-warm" x="116" y="206" width="328" height="50" rx="10"/><text class="f-t" x="280.0" y="231.0" text-anchor="middle" style="font-size:16.5px;">第2级 一般机器级</text><text class="f-s" x="280.0" y="252.0" text-anchor="middle" style="font-size:13px;">实际机器 · 机器语言</text><rect class="f-box f-warm" x="147" y="266" width="266" height="50" rx="10"/><text class="f-t" x="280.0" y="291.0" text-anchor="middle" style="font-size:16.5px;">第1级 微程序机器级</text><text class="f-s" x="280.0" y="312.0" text-anchor="middle" style="font-size:13px;">实际机器</text></svg></button><figcaption><b>看图记：</b>自下而上：<b>微程序级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级</b>；第四级是汇编语言级，软件实现的机器叫<b>虚拟机器</b>。</figcaption></figure><p class="wrong">易错：把操作系统级排到汇编之上是最常见错；按本书图1.1顺序背。</p></details></div></div>
@@ -5988,6 +6128,7 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
 例：主频 4MHz，指令周期 8 个时钟 → 时钟周期 0.25μs，
     指令时间 2μs → 速度 = 1 ÷ 2μs = 0.5 MIPS
 判据：比速度看 MIPS 不看主频——主频翻倍、CPI 涨更多，照样更慢。</div></div>
+<div class="oneline"><span class="ol-k">主干一句 · 最后记</span><b>机器字长</b>管一次算多宽，<b>主频</b>管节拍多快，<b>运算速度</b>管每秒做多少。</div>
 <div class="drill"><h3>学完马上做</h3>
             <div class="ex" data-qtype="计算小题"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">计算小题</span>主频 100MHz、平均每指令 5 个时钟周期，运算速度多少 MIPS？</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a">100÷5=<b>20 MIPS</b>。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>套公式MIPS=主频÷每指令平均时钟数=100÷5=20。单位：主频MHz除以无量纲的拍数，直接得MIPS，不用再换算。</p><figure class="fig" data-qfig="mipschain"><button type="button" class="fig-zoom" aria-label="放大看图：主频、时钟周期、CPI、MIPS 换算链"><svg viewBox="0 0 560 220" role="img" aria-label="主频、时钟周期、CPI、MIPS 换算链"><rect class="f-box" x="24.0" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="99.33333333333333" y="55.0" text-anchor="middle" style="font-size:17px;">主频 f</text><text class="f-s" x="99.33333333333333" y="79.0" text-anchor="middle" style="font-size:13.5px;">如 MHz / GHz</text><path class="f-arr" d="M177.66666666666666 59.0 L201.66666666666666 59.0"/><path d="M201.66666666666666 59.0 L192.0 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M201.66666666666666 59.0 L192.0 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="204.66666666666666" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="280.0" y="55.0" text-anchor="middle" style="font-size:17px;">时钟周期</text><text class="f-s" x="280.0" y="79.0" text-anchor="middle" style="font-size:13.5px;">1 ÷ f</text><path class="f-arr" d="M358.3333333333333 59.0 L382.3333333333333 59.0"/><path d="M382.3333333333333 59.0 L372.6 64.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M382.3333333333333 59.0 L372.6 53.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box" x="385.3333333333333" y="26" width="150.66666666666666" height="66" rx="11"/><text class="f-t" x="460.66666666666663" y="55.0" text-anchor="middle" style="font-size:17px;">每指令时钟数</text><text class="f-s" x="460.66666666666663" y="79.0" text-anchor="middle" style="font-size:13.5px;">CPI</text><path class="f-arr" d="M460.66666666666663 92 L460.66666666666663 114 L99.33333333333333 114 L99.33333333333333 136"/><path d="M99.33333333333333 136 L94.1 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M99.33333333333333 136 L104.5 126.3" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-warm" x="24.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="144.5" y="165.0" text-anchor="middle" style="font-size:17px;">指令时间</text><text class="f-s" x="144.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">周期 × CPI</text><path class="f-arr" d="M268.0 169.0 L292.0 169.0"/><path d="M292.0 169.0 L282.3 174.2" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><path d="M292.0 169.0 L282.3 163.8" style="stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;fill:none"/><rect class="f-box f-acc" x="295.0" y="136" width="241.0" height="66" rx="11"/><text class="f-t" x="415.5" y="165.0" text-anchor="middle" style="font-size:17px;">运算速度</text><text class="f-s" x="415.5" y="189.0" text-anchor="middle" style="font-size:13.5px;">MIPS = f ÷ CPI</text></svg></button><figcaption><b>看图记：</b>先由主频得<b>时钟周期 = 1/主频</b>，再乘每指令时钟数得指令时间；<b>MIPS = 主频 ÷ 每指令时钟数</b>（单位对齐再算）。</figcaption></figure><p class="wrong">易错：100×5=500是把公式用反；先想「每指令5拍，主频100M拍/秒，每秒指令数当然比100M少」。</p></details></div></div>
             <div class="ex" data-qtype="名词解释"><div class="q"><span class="badge b-star">★ 必做</span><span class="badge b-qtype">名词解释</span>默写：机器字长、主频、运算速度各一句定义。</div><button class="reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button><div class="a">见上方三张范文卡，遮住逐词口述。<details class="deep-a" open><summary>为什么这样 · 错在哪</summary><p>逐词默：机器字长=CPU一次能并行处理的二进制位数；主频=CPU时钟频率（每秒时钟周期数）；运算速度=每秒执行指令条数，常用MIPS表示。每个词写定义+一句补充（影响/单位/公式）。</p><figure class="fig" data-qfig="wordlen"><button type="button" class="fig-zoom" aria-label="放大看图：机器字长/存储字长/指令字长"><svg viewBox="0 0 560 288" role="img" aria-label="机器字长/存储字长/指令字长"><rect class="f-box f-acc" x="24" y="26" width="512" height="52" rx="11"/><text class="f-t" x="44" y="58.0" text-anchor="start" style="font-size:16.5px;">机器字长</text><text class="f-s" x="220" y="57.0" text-anchor="start" style="font-size:14.5px;">CPU 一次能处理的数据位数 = 通用寄存器位数</text><rect class="f-box" x="24" y="90" width="512" height="52" rx="11"/><text class="f-t" x="44" y="122.0" text-anchor="start" style="font-size:16.5px;">存储字长</text><text class="f-s" x="220" y="121.0" text-anchor="start" style="font-size:14.5px;">一个存储单元的位数</text><rect class="f-box f-warm" x="24" y="154" width="512" height="52" rx="11"/><text class="f-t" x="44" y="186.0" text-anchor="start" style="font-size:16.5px;">指令字长</text><text class="f-s" x="220" y="185.0" text-anchor="start" style="font-size:14.5px;">一条指令的位数</text><rect class="f-box" x="24" y="218" width="512" height="52" rx="11"/><text class="f-t" x="44" y="250.0" text-anchor="start" style="font-size:16.5px;">主频</text><text class="f-s" x="220" y="249.0" text-anchor="start" style="font-size:14.5px;">CPU 时钟频率，时钟周期 = 1/主频</text></svg></button><figcaption><b>看图记：</b><b>机器字长</b>看通用寄存器位数（一次运算的数据宽度），与存储字长、指令字长是三回事，别混。</figcaption></figure><p class="wrong">易错：字长别写成存储字长；主频别只写「速度」，要写时钟频率。</p></details></div></div>
@@ -14273,109 +14414,709 @@ return 0;
     </script>
   
     <script>
-      /* ===== v87 解压小按钮：一套模板生成三处（左栏/右栏/首页空处），
-         状态各记各的，只在本页内，不存任何东西。 ===== */
+      /* ===== v92 解压浮窗：参考 GitHub 上的浏览器解压玩具重做九个能划/甩/按住/摇的玩具；
+         圆钮与标题栏可拖，松手停到左/右边，也可点「放右边」换边；
+         可收起、可完全隐藏（同侧边签叫回来），音效可关。只在本页内，不存。 ===== */
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        function buzz() { if (navigator.vibrate) navigator.vibrate(8); }
+        function buzz(ms) { if (navigator.vibrate) navigator.vibrate(ms || 8); }
+        /* 轻音效：WebAudio 现合成，不用音频文件；点玩具时才建上下文 */
+        var AC = null, soundOn = true;
+        function ctx() {
+          AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+          if (AC.state === "suspended") AC.resume();
+          return AC;
+        }
+        function tone(f0, f1, dur, type, vol, delay) {
+          if (!soundOn) return;
+          try {
+            var ac = ctx(), t = ac.currentTime + (delay || 0);
+            var o = ac.createOscillator(), g = ac.createGain();
+            o.type = type || "sine";
+            o.frequency.setValueAtTime(f0, t);
+            o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+            g.gain.setValueAtTime(vol || 0.1, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(ac.destination);
+            o.start(t); o.stop(t + dur + 0.03);
+          } catch (e) {}
+        }
+        function noise(dur, freq, type, vol, delay) {
+          if (!soundOn) return;
+          try {
+            var ac = ctx(), t = ac.currentTime + (delay || 0);
+            var len = Math.max(1, Math.floor(ac.sampleRate * dur));
+            var buf = ac.createBuffer(1, len, ac.sampleRate);
+            var ch = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            var src = ac.createBufferSource(); src.buffer = buf;
+            var f = ac.createBiquadFilter(); f.type = type || "bandpass"; f.frequency.value = freq;
+            var g = ac.createGain();
+            g.gain.setValueAtTime(vol || 0.12, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            src.connect(f); f.connect(g); g.connect(ac.destination);
+            src.start(t);
+          } catch (e) {}
+        }
+        var PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
         function toy(label) {
           var d = document.createElement("div"); d.className = "rx-toy";
-          d.innerHTML = '<span class="rx-label">' + label + "</span>";
+          d.innerHTML = '<div class="rx-stage"></div><span class="rx-label">' + label + "</span>";
           return d;
         }
-        function makePress() {
-          var d = toy("捏一下"), n = 0;
+        function stage(d) { return d.querySelector(".rx-stage"); }
+        function lab(d) { return d.querySelector(".rx-label"); }
+        function btn(cls, label) {
           var b = document.createElement("button");
-          b.type = "button"; b.className = "rx-btn rx-press";
-          b.setAttribute("aria-label", "解压按钮，捏一下");
-          b.innerHTML = '<span class="rx-dot" aria-hidden="true"></span>';
-          d.insertBefore(b, d.firstChild);
-          var lab = d.querySelector(".rx-label");
-          b.addEventListener("click", function () {
-            n++; buzz();
-            lab.textContent = n === 10 ? "手感不错 · 10" :
-              n === 30 ? "脑子放空 · 30" :
-              n === 60 ? "回去做题吧 · 60" :
-              n === 100 ? "捏上瘾了 · 100" : "捏一下 · " + n;
-          });
-          return d;
+          b.type = "button"; b.className = "rx-btn " + cls;
+          b.setAttribute("aria-label", label);
+          return b;
         }
-        function makeSwitch() {
-          var d = toy("开关 · 关着");
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "rx-btn rx-switch";
-          b.setAttribute("aria-pressed", "false");
-          b.setAttribute("aria-label", "解压开关，拨一下");
-          b.innerHTML = '<span class="rx-knob" aria-hidden="true"></span>';
-          d.insertBefore(b, d.firstChild);
-          var lab = d.querySelector(".rx-label");
-          b.addEventListener("click", function () {
-            var on = b.getAttribute("aria-pressed") !== "true";
-            b.setAttribute("aria-pressed", String(on)); buzz();
-            lab.textContent = on ? "咔哒 · 开了" : "开关 · 关着";
+        /* 统一拖动手势：down/move/up 回调，info 带位移与时长 */
+        function gesture(el, h) {
+          el.addEventListener("pointerdown", function (e) {
+            if (e.button !== undefined && e.button > 0) return;
+            try { el.setPointerCapture(e.pointerId); } catch (err) {}
+            var info = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
+                         dx: 0, dy: 0, t0: performance.now(), moved: 0, e: e };
+            if (h.down) h.down(info);
+            function mv(ev) {
+              info.x = ev.clientX; info.y = ev.clientY;
+              info.dx = ev.clientX - info.x0; info.dy = ev.clientY - info.y0;
+              info.moved = Math.max(info.moved, Math.hypot(info.dx, info.dy));
+              info.e = ev;
+              if (h.move) h.move(info);
+            }
+            function up(ev) {
+              el.removeEventListener("pointermove", mv);
+              el.removeEventListener("pointerup", up);
+              el.removeEventListener("pointercancel", up);
+              info.x = ev.clientX; info.y = ev.clientY;
+              info.dx = ev.clientX - info.x0; info.dy = ev.clientY - info.y0;
+              info.dt = performance.now() - info.t0; info.e = ev;
+              if (h.up) h.up(info);
+            }
+            el.addEventListener("pointermove", mv);
+            el.addEventListener("pointerup", up);
+            el.addEventListener("pointercancel", up);
           });
-          return d;
         }
-        function makeBubbles() {
-          var d = toy("捏泡泡"), left = 6;
-          var box = document.createElement("div"); box.className = "rx-bubbles";
-          d.insertBefore(box, d.firstChild);
-          var lab = d.querySelector(".rx-label");
-          for (var i = 0; i < 6; i++) {
+        function underPoint(e, sel) {
+          var t = document.elementFromPoint(e.clientX, e.clientY);
+          return t && t.closest ? t.closest(sel) : null;
+        }
+
+        /* 1 划泡泡 Pop It：划过一排连着捏，全捏完翻面换一板颜色 */
+        function makePop() {
+          var d = toy("划泡泡 · 手指划过去"), left = 16, round = 0;
+          var box = document.createElement("div"); box.className = "rx-pop";
+          box.setAttribute("role", "group"); box.setAttribute("aria-label", "泡泡板，划过或点按捏泡泡");
+          stage(d).appendChild(box);
+          var rows = ["#e88ca0", "#f2b880", "#a8c686", "#8fb8d8"];
+          var cells = [];
+          for (var i = 0; i < 16; i++) {
             var b = document.createElement("button");
             b.type = "button"; b.className = "rx-bubble";
             b.setAttribute("aria-label", "捏一个泡泡");
-            b.addEventListener("click", function () {
-              if (this.classList.contains("popped")) return;
-              this.classList.add("popped"); buzz(); left--;
-              if (left > 0) { lab.textContent = "捏泡泡 · 还剩 " + left; return; }
-              lab.textContent = "捏完了，回弹中…";
-              var all = box.querySelectorAll(".rx-bubble");
-              setTimeout(function () {
-                all.forEach(function (x, k) {
-                  setTimeout(function () { x.classList.remove("popped"); },
-                    reduced ? 0 : k * 90);
-                });
-                left = 6; lab.textContent = "捏泡泡";
-              }, reduced ? 60 : 650);
-            });
-            box.appendChild(b);
+            b.style.background = "radial-gradient(circle at 35% 30%,#fff 0 24%," +
+              rows[Math.floor(i / 4)] + " 68%)";
+            b.dataset.row = Math.floor(i / 4);
+            box.appendChild(b); cells.push(b);
           }
-          return d;
-        }
-        function makeSpin() {
-          var d = toy("转一转");
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "rx-btn rx-spin";
-          b.setAttribute("aria-label", "解压陀螺，点一下转起来");
-          b.innerHTML = '<span class="rx-rotor" aria-hidden="true"><i></i><i></i><i></i></span>';
-          d.insertBefore(b, d.firstChild);
-          var rotor = b.querySelector(".rx-rotor"), ang = 0, vel = 0, raf = 0, last = 0;
-          function frame(t) {
-            var dt = Math.min(32, t - last); last = t;
-            ang = (ang + vel * dt) % 360;
-            rotor.style.transform = "rotate(" + ang + "deg)";
-            vel *= Math.pow(0.12, dt / 1000); /* 滑行减速，约两秒停稳 */
-            if (vel > 0.002) raf = requestAnimationFrame(frame);
-            else { vel = 0; raf = 0; }
+          var flipping = false;
+          function pop(b) {
+            if (!b || flipping || b.classList.contains("popped")) return;
+            b.classList.add("popped"); buzz(5);
+            var f = PENTA[3 - (+b.dataset.row)] * (1 + round * 0.06);
+            tone(f * 1.6, f, 0.09, "sine", 0.1);
+            noise(0.03, 2400, "bandpass", 0.05);
+            left--;
+            if (left > 0) { lab(d).textContent = "划泡泡 · 还剩 " + left; return; }
+            flipping = true; buzz([10, 40, 14]);
+            lab(d).textContent = "全捏完！翻面…";
+            tone(659, 659, 0.12, "sine", 0.07, 0.05);
+            tone(880, 880, 0.16, "sine", 0.07, 0.17);
+            setTimeout(function () {
+              round++;
+              if (!reduced) { box.classList.add("flip"); }
+              cells.forEach(function (c, k) {
+                setTimeout(function () { c.classList.remove("popped"); }, reduced ? 0 : k * 26);
+              });
+              box.style.filter = "hue-rotate(" + (round * 47 % 360) + "deg)";
+              left = 16;
+              lab(d).textContent = "新的一板 · 第 " + (round + 1) + " 板";
+              setTimeout(function () { box.classList.remove("flip"); flipping = false; }, 540);
+            }, reduced ? 80 : 480);
           }
-          b.addEventListener("click", function () {
-            buzz();
-            if (reduced) { ang = (ang + 120) % 360; rotor.style.transform = "rotate(" + ang + "deg)"; return; }
-            vel = Math.min(2.4, vel + 0.9);
-            if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+          gesture(box, {
+            down: function (info) { pop(underPoint(info.e, ".rx-bubble")); },
+            move: function (info) { pop(underPoint(info.e, ".rx-bubble")); }
+          });
+          box.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              var b = cells.filter(function (c) { return !c.classList.contains("popped"); })[0];
+              if (b) { e.preventDefault(); pop(b); }
+            }
           });
           return d;
         }
-        var left = document.getElementById("relaxLeft"),
-            right = document.getElementById("relaxRight"),
-            row = document.getElementById("relaxRow");
-        if (left) { left.appendChild(makePress()); left.appendChild(makeSwitch()); }
-        if (right) { right.appendChild(makeBubbles()); right.appendChild(makeSpin()); }
-        if (row) {
-          row.appendChild(makePress()); row.appendChild(makeBubbles());
-          row.appendChild(makeSwitch()); row.appendChild(makeSpin());
+
+        /* 2 甩陀螺：绕中心划圈甩出，显示转速；按住能刹车，点一下推一把 */
+        function makeSpin() {
+          var d = toy("甩陀螺 · 绕圈划一下");
+          var b = btn("rx-spin", "陀螺，绕着中心划一圈甩出去，或点一下推一把");
+          b.innerHTML = '<span class="rx-rotor" aria-hidden="true"><i></i><i></i><i></i></span>';
+          stage(d).appendChild(b);
+          var rotor = b.querySelector(".rx-rotor");
+          var ang = 0, vel = 0, raf = 0, last = 0, best = 0, dragging = false;
+          function draw() { rotor.style.transform = "rotate(" + ang + "deg)"; }
+          function rpm() { return Math.round(Math.abs(vel) * 166.67); }
+          function frame(t) {
+            var dt = Math.min(32, t - last); last = t;
+            if (!dragging) {
+              ang = (ang + vel * dt) % 360; draw();
+              vel *= Math.pow(0.32, dt / 1000);
+              var r = rpm();
+              if (r > best) best = r;
+              lab(d).textContent = r > 12 ? "转速 " + r + " 转/分" :
+                (best ? "停了 · 最高 " + best + " 转/分" : "甩陀螺 · 绕圈划一下");
+              if (Math.abs(vel) < 0.004) { vel = 0; raf = 0; return; }
+            }
+            raf = requestAnimationFrame(frame);
+          }
+          function ensure() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+          var prevA = 0, prevT = 0, center = null;
+          function angleOf(info) {
+            return Math.atan2(info.y - center.y, info.x - center.x) * 180 / Math.PI;
+          }
+          gesture(b, {
+            down: function (info) {
+              var r = b.getBoundingClientRect();
+              center = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+              prevA = angleOf(info); prevT = performance.now();
+              dragging = true; vel = 0; ensure();
+            },
+            move: function (info) {
+              var a = angleOf(info), da = a - prevA;
+              if (da > 180) da -= 360; if (da < -180) da += 360;
+              var now = performance.now(), dt = Math.max(1, now - prevT);
+              ang = (ang + da) % 360; draw();
+              vel = vel * 0.55 + (da / dt) * 0.45;
+              prevA = a; prevT = now;
+              if (rpm() > 12) lab(d).textContent = "转速 " + rpm() + " 转/分";
+            },
+            up: function (info) {
+              dragging = false;
+              if (info.moved < 6) { /* 点一下推一把 */
+                vel = Math.min(2.6, Math.abs(vel) + 1.1) * (vel < 0 ? -1 : 1);
+                buzz(); tone(320, 640, 0.25, "sine", 0.04);
+              } else {
+                vel = Math.max(-3.2, Math.min(3.2, vel));
+                if (Math.abs(vel) > 0.25) { buzz(10); noise(0.3, 900, "bandpass", 0.03); }
+              }
+              ensure();
+            }
+          });
+          b.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              vel = Math.min(2.6, Math.abs(vel) + 1.1); ensure();
+            }
+          });
+          return d;
         }
+
+        /* 3 敲键盘：划过去连敲，电脑上真键盘 QWE/ASD 也能敲（面板开着时） */
+        var keyPressers = [];
+        function makeKeys() {
+          var d = toy("敲键盘 · 划过去连敲");
+          var box = document.createElement("div"); box.className = "rx-keys";
+          box.setAttribute("role", "group"); box.setAttribute("aria-label", "小键盘，点按或划过键帽");
+          stage(d).appendChild(box);
+          var letters = ["Q", "W", "E", "A", "S", "D"], keys = {}, n = 0, streak = 0, lastT = 0;
+          letters.forEach(function (L, i) {
+            var k = document.createElement("button");
+            k.type = "button"; k.className = "rx-key"; k.textContent = L;
+            k.setAttribute("aria-label", "键帽 " + L);
+            box.appendChild(k); keys[L] = k;
+            k.dataset.i = i;
+          });
+          function press(k) {
+            if (!k || k.classList.contains("down")) return;
+            k.classList.add("down");
+            setTimeout(function () { k.classList.remove("down"); }, 110);
+            var i = +k.dataset.i, now = performance.now();
+            streak = (now - lastT < 380) ? streak + 1 : 1; lastT = now; n++;
+            buzz(6);
+            noise(0.035, 1500 + i * 160, "bandpass", 0.09);
+            tone(210 + i * 26, 120 + i * 14, 0.07, "triangle", 0.09);
+            lab(d).textContent = streak >= 8 ? "连敲 " + streak + " 下 · 手速拉满" :
+              streak >= 4 ? "哒哒哒 · 连敲 " + streak : "敲键盘 · 已敲 " + n + " 下";
+          }
+          gesture(box, {
+            down: function (info) { press(underPoint(info.e, ".rx-key")); },
+            move: function (info) { press(underPoint(info.e, ".rx-key")); }
+          });
+          keyPressers.push(function (L) { if (keys[L]) press(keys[L]); });
+          return d;
+        }
+
+        /* 4 捏麻薯：按住压扁、左右拖晃，松手果冻弹回来 */
+        function makeMochi() {
+          var d = toy("捏麻薯 · 按住别松");
+          var b = btn("rx-mochi", "麻薯，按住压扁，左右拖，松手弹回来");
+          b.innerHTML = '<span class="rx-face" aria-hidden="true">•‿•</span>';
+          stage(d).appendChild(b);
+          var face = b.querySelector(".rx-face"), n = 0;
+          var words = ["软乎乎", "压力捏没了", "再捏两下", "手感一级棒", "脑子放空"];
+          gesture(b, {
+            down: function () {
+              face.textContent = ">_<"; buzz(12);
+              tone(300, 140, 0.22, "sine", 0.07);
+              if (!reduced) b.animate(
+                [{ transform: "scale(1,1)" }, { transform: "scale(1.22,.62)" }],
+                { duration: 320, easing: "cubic-bezier(.2,1.2,.36,1)", fill: "forwards" });
+              else b.style.transform = "scale(1.22,.62)";
+            },
+            move: function (info) {
+              var sway = Math.max(-16, Math.min(16, info.dx * 0.35));
+              b.style.transform = "translateX(" + sway + "px) scale(1.22,.62) skewX(" + (-sway * 0.35) + "deg)";
+            },
+            up: function (info) {
+              n++; face.textContent = "•‿•"; b.style.transform = "";
+              var held = Math.min(1, info.dt / 900);
+              tone(180 + held * 160, 520 + held * 320, 0.28, "sine", 0.08);
+              buzz(8);
+              if (!reduced) b.animate([
+                { transform: "scale(1.22,.62)" },
+                { transform: "scale(.88,1.18)", offset: 0.32 },
+                { transform: "scale(1.08,.92)", offset: 0.55 },
+                { transform: "scale(.97,1.04)", offset: 0.75 },
+                { transform: "scale(1,1)" }
+              ], { duration: 620, easing: "cubic-bezier(.2,1.3,.36,1)" });
+              lab(d).textContent = info.dt > 800 ? "捏了好久 · " + words[(n - 1) % words.length] :
+                "捏麻薯 · " + words[(n - 1) % words.length];
+            }
+          });
+          return d;
+        }
+
+        /* 5 敲木鱼：连敲音调往上爬 */
+        function makeFish() {
+          var d = toy("敲木鱼 · 功德 0"), n = 0, combo = 0, lastT = 0;
+          var b = btn("rx-fish", "敲木鱼，功德加一");
+          stage(d).appendChild(b);
+          b.addEventListener("click", function () {
+            n++;
+            var now = performance.now();
+            combo = (now - lastT < 650) ? Math.min(combo + 1, 14) : 0; lastT = now;
+            buzz(10);
+            var f = 620 * Math.pow(1.059, combo);
+            tone(f, f * 0.36, 0.16, "sine", 0.15);
+            tone(f * 2.1, f * 1.3, 0.05, "triangle", 0.045);
+            var p = document.createElement("span");
+            p.className = "rx-plus"; p.textContent = "功德 +1";
+            p.style.left = (38 + Math.random() * 24) + "%";
+            p.setAttribute("aria-hidden", "true");
+            d.appendChild(p);
+            setTimeout(function () { p.remove(); }, 950);
+            lab(d).textContent = n === 108 ? "圆满了 · 功德 108" :
+              combo >= 9 ? "连敲上头 · 功德 " + n :
+              n === 20 ? "心如止水 · 功德 20" :
+              n === 50 ? "考场不慌 · 功德 50" : "敲木鱼 · 功德 " + n;
+          });
+          return d;
+        }
+
+        /* 6 摇奶茶：左右摇珍珠在杯里乱撞，点一下吸一颗上来 */
+        function makeBoba() {
+          var d = toy("摇奶茶 · 左右摇");
+          var b = btn("rx-boba", "奶茶，左右拖着摇，点一下吸一颗珍珠");
+          b.innerHTML = '<span class="rx-straw" aria-hidden="true"></span><span class="rx-cup" aria-hidden="true"></span>';
+          stage(d).appendChild(b);
+          var cup = b.querySelector(".rx-cup"), W = 42, H = 50, R = 5;
+          var pearls = [], raf = 0, sips = 0;
+          for (var i = 0; i < 7; i++) {
+            var el = document.createElement("span");
+            el.className = "rx-pearl"; cup.appendChild(el);
+            pearls.push({ el: el, x: 7 + (i % 4) * 10, y: H - R - Math.floor(i / 4) * 10,
+                          vx: 0, vy: 0, busy: false });
+          }
+          function draw() {
+            pearls.forEach(function (p) {
+              if (p.busy) return;
+              p.el.style.left = (p.x - R) + "px"; p.el.style.top = (p.y - R) + "px";
+            });
+          }
+          draw();
+          function physics() {
+            var moving = false;
+            pearls.forEach(function (p) {
+              if (p.busy) return;
+              p.vy += 0.55; p.x += p.vx; p.y += p.vy;
+              if (p.x < R + 2) { p.x = R + 2; p.vx *= -0.62; }
+              if (p.x > W - R - 2) { p.x = W - R - 2; p.vx *= -0.62; }
+              if (p.y > H - R) { p.y = H - R; p.vy *= -0.45; p.vx *= 0.86; }
+              if (p.y < R + 6) { p.y = R + 6; p.vy *= -0.5; }
+              p.vx *= 0.985;
+              if (Math.abs(p.vx) > 0.08 || Math.abs(p.vy) > 0.35 || p.y < H - R - 0.5) moving = true;
+            });
+            /* 珍珠互相推开，别叠成一坨 */
+            for (var i = 0; i < pearls.length; i++) for (var j = i + 1; j < pearls.length; j++) {
+              var a = pearls[i], c = pearls[j];
+              if (a.busy || c.busy) continue;
+              var dx = c.x - a.x, dy = c.y - a.y, dist = Math.hypot(dx, dy);
+              if (dist > 0.01 && dist < R * 2) {
+                var push = (R * 2 - dist) / 2, ux = dx / dist, uy = dy / dist;
+                a.x -= ux * push; a.y -= uy * push; c.x += ux * push; c.y += uy * push;
+              }
+            }
+            draw();
+            raf = moving ? requestAnimationFrame(physics) : 0;
+          }
+          function kick(vx, vy) {
+            pearls.forEach(function (p) {
+              if (p.busy) return;
+              p.vx += vx * (0.7 + Math.random() * 0.6);
+              p.vy += vy * (0.6 + Math.random() * 0.7);
+            });
+            if (!raf && !reduced) raf = requestAnimationFrame(physics);
+          }
+          var lastX = 0, shakes = 0;
+          gesture(b, {
+            down: function (info) { lastX = info.x; },
+            move: function (info) {
+              var dx = info.x - lastX; lastX = info.x;
+              var sway = Math.max(-13, Math.min(13, info.dx * 0.4));
+              b.style.transform = "translateX(" + sway + "px) rotate(" + (sway * 0.55) + "deg)";
+              if (Math.abs(dx) > 3) {
+                kick(-dx * 0.16, -Math.abs(dx) * 0.1);
+                if (++shakes % 4 === 0) { buzz(5); noise(0.05, 3200, "highpass", 0.04); }
+                lab(d).textContent = "摇摇摇 · 珍珠乱撞";
+              }
+            },
+            up: function (info) {
+              b.style.transform = "";
+              if (info.moved >= 8) { kick(-info.dx * 0.03, -2.2); return; }
+              /* 点一下：吸一颗珍珠上吸管 */
+              var p = pearls.filter(function (x) { return !x.busy; })[0];
+              if (!p) return;
+              p.busy = true; sips++; buzz(8);
+              tone(420, 980, 0.34, "sine", 0.06);
+              p.el.classList.add("sipping");
+              p.el.style.left = "24px"; p.el.style.top = "-4px";
+              lab(d).textContent = sips % 7 === 0 ? "整杯吸完了 · 再来一杯" :
+                "吸到一颗珍珠 · " + sips;
+              setTimeout(function () {
+                p.el.classList.remove("sipping");
+                p.x = 8 + Math.random() * (W - 16); p.y = H - R; p.vx = 0; p.vy = 0;
+                p.busy = false; draw();
+              }, reduced ? 120 : 520);
+            }
+          });
+          return d;
+        }
+
+        /* 7 拨摇杆：拨到边咔哒，松手弹回中心 */
+        function makeStick() {
+          var d = toy("拨摇杆 · 拨到边");
+          var b = btn("rx-stick", "摇杆，拖着拨到边，松手弹回来");
+          b.innerHTML = '<span class="rx-knob2" aria-hidden="true"></span>';
+          stage(d).appendChild(b);
+          var knob = b.querySelector(".rx-knob2"), atEdge = false, n = 0;
+          var dirs = ["右", "右下", "下", "左下", "左", "左上", "上", "右上"];
+          gesture(b, {
+            move: function (info) {
+              var dx = info.dx, dy = info.dy, dist = Math.hypot(dx, dy), max = 17;
+              if (dist > max) { dx *= max / dist; dy *= max / dist; dist = max; }
+              knob.style.transform = "translate(" + dx + "px," + dy + "px)";
+              var edge = dist >= max - 0.5;
+              if (edge && !atEdge) {
+                atEdge = true; n++; buzz(10);
+                noise(0.03, 1800, "bandpass", 0.08);
+                tone(900, 600, 0.04, "square", 0.03);
+                var idx = Math.round(Math.atan2(dy, dx) / (Math.PI / 4) + 8) % 8;
+                lab(d).textContent = "拨到" + dirs[idx] + "了 · 咔哒 " + n;
+              } else if (!edge) atEdge = false;
+            },
+            up: function (info) {
+              atEdge = false;
+              var from = knob.style.transform || "translate(0,0)";
+              knob.style.transform = "";
+              if (!reduced && info.moved > 4) knob.animate([
+                { transform: from },
+                { transform: "translate(" + (-info.dx * 0.14) + "px," + (-info.dy * 0.14) + "px)", offset: 0.45 },
+                { transform: "translate(0,0)" }
+              ], { duration: 460, easing: "cubic-bezier(.2,1.5,.36,1)" });
+              if (info.moved > 4) tone(240, 520, 0.18, "sine", 0.05);
+              else lab(d).textContent = "拨摇杆 · 拖着拨到边";
+            }
+          });
+          return d;
+        }
+
+        /* 8 转旋钮：拖着转，一格一格咔哒；点一下转一格 */
+        function makeDial() {
+          var d = toy("转旋钮 · 一格一咔哒");
+          var b = btn("rx-dial", "旋钮，拖着转，一格一格咔哒，或点一下转一格");
+          b.innerHTML = '<span class="rx-dial-ring" aria-hidden="true"></span>' +
+            '<span class="rx-dial-knob" aria-hidden="true"></span>';
+          stage(d).appendChild(b);
+          var knob = b.querySelector(".rx-dial-knob");
+          var ang = 0, detent = 0, ticks = 0, prevA = 0, center = null;
+          function set(a) {
+            ang = a; knob.style.transform = "rotate(" + ang + "deg)";
+            var nd = Math.round(ang / 30);
+            if (nd !== detent) {
+              detent = nd; ticks++; buzz(6);
+              noise(0.025, 2100, "bandpass", 0.07);
+              lab(d).textContent = "咔哒咔哒 · " + ticks + " 格";
+            }
+          }
+          gesture(b, {
+            down: function (info) {
+              var r = b.getBoundingClientRect();
+              center = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+              prevA = Math.atan2(info.y - center.y, info.x - center.x) * 180 / Math.PI;
+            },
+            move: function (info) {
+              var a = Math.atan2(info.y - center.y, info.x - center.x) * 180 / Math.PI;
+              var da = a - prevA;
+              if (da > 180) da -= 360; if (da < -180) da += 360;
+              prevA = a; set(ang + da);
+            },
+            up: function (info) {
+              if (info.moved < 6) set((Math.round(ang / 30) + 1) * 30);
+              else set(Math.round(ang / 30) * 30); /* 松手吸到最近一格 */
+            }
+          });
+          return d;
+        }
+
+        /* 9 砸玻璃：点哪裂哪，砸满六下整块碎掉，压力清零 */
+        function makeSmash() {
+          var d = toy("砸玻璃 · 点哪裂哪"), hits = 0, panes = 0, busy = false;
+          var b = btn("rx-smash", "玻璃，点一下裂一处，砸满六下碎掉");
+          b.innerHTML = '<svg viewBox="0 0 64 58" aria-hidden="true"></svg>';
+          stage(d).appendChild(b);
+          var svg = b.querySelector("svg");
+          var NS = "http://www.w3.org/2000/svg";
+          function crack(x, y) {
+            var g = document.createElementNS(NS, "g");
+            g.setAttribute("stroke", "rgba(255,255,255,.92)");
+            g.setAttribute("stroke-width", "1.4");
+            g.setAttribute("fill", "none");
+            g.setAttribute("stroke-linecap", "round");
+            var spokes = 6 + Math.floor(Math.random() * 3);
+            for (var i = 0; i < spokes; i++) {
+              var a = (i / spokes) * Math.PI * 2 + Math.random() * 0.5;
+              var len = 9 + Math.random() * 15, px = x, py = y, pts = x + "," + y;
+              for (var s = 0; s < 3; s++) {
+                px += Math.cos(a + (Math.random() - 0.5) * 0.7) * (len / 3);
+                py += Math.sin(a + (Math.random() - 0.5) * 0.7) * (len / 3);
+                pts += " " + px.toFixed(1) + "," + py.toFixed(1);
+              }
+              var pl = document.createElementNS(NS, "polyline");
+              pl.setAttribute("points", pts); g.appendChild(pl);
+            }
+            var ring = document.createElementNS(NS, "circle");
+            ring.setAttribute("cx", x); ring.setAttribute("cy", y);
+            ring.setAttribute("r", 4 + Math.random() * 4);
+            ring.setAttribute("stroke-dasharray", "3 2.4");
+            g.appendChild(ring);
+            svg.appendChild(g);
+          }
+          b.addEventListener("click", function (e) {
+            if (busy) return;
+            var r = b.getBoundingClientRect();
+            var x = e.clientX ? (e.clientX - r.left) / r.width * 64 : 32;
+            var y = e.clientY ? (e.clientY - r.top) / r.height * 58 : 29;
+            hits++; buzz(14);
+            noise(0.09, 4200, "highpass", 0.13);
+            noise(0.05, 2600, "bandpass", 0.08, 0.02);
+            crack(x, y);
+            if (!reduced) {
+              b.classList.remove("shaking"); void b.offsetWidth;
+              b.classList.add("shaking");
+            }
+            if (hits < 6) {
+              lab(d).textContent = hits === 5 ? "再来一下就碎了" :
+                "砸玻璃 · 裂了 " + hits + " 处";
+              return;
+            }
+            busy = true; panes++; buzz([18, 40, 22]);
+            noise(0.4, 3800, "highpass", 0.16);
+            noise(0.3, 1800, "bandpass", 0.1, 0.05);
+            lab(d).textContent = "砸碎了！压力清零 · 第 " + panes + " 块";
+            if (!reduced) {
+              for (var i = 0; i < 12; i++) {
+                var sh = document.createElement("span");
+                sh.className = "rx-shard";
+                sh.style.left = (8 + Math.random() * 48) + "px";
+                sh.style.top = (6 + Math.random() * 42) + "px";
+                d.appendChild(sh);
+                sh.animate([
+                  { transform: "translate(0,0) rotate(0)", opacity: 1 },
+                  { transform: "translate(" + (Math.random() * 70 - 35) + "px," +
+                      (34 + Math.random() * 30) + "px) rotate(" +
+                      (Math.random() * 320 - 160) + "deg)", opacity: 0 }
+                ], { duration: 650 + Math.random() * 300, easing: "cubic-bezier(.2,.8,.4,1)" });
+                (function (el) { setTimeout(function () { el.remove(); }, 1000); })(sh);
+              }
+            }
+            setTimeout(function () {
+              svg.innerHTML = ""; hits = 0; busy = false;
+              lab(d).textContent = "换了块新的 · 继续砸";
+            }, reduced ? 500 : 1250);
+          });
+          return d;
+        }
+
+        var widget = document.getElementById("relaxWidget"),
+            panel = document.getElementById("relaxPanel"),
+            fab = document.getElementById("relaxFab"),
+            head = document.getElementById("relaxHead"),
+            grid = document.getElementById("relaxGrid"),
+            tab = document.getElementById("relaxTab"),
+            soundBtn = document.getElementById("relaxSound"),
+            sideBtn = document.getElementById("relaxSide");
+        if (!widget || !panel || !fab || !grid) return;
+        [makePop(), makeSpin(), makeKeys(),
+         makeMochi(), makeFish(), makeBoba(),
+         makeStick(), makeDial(), makeSmash()]
+          .forEach(function (t) { grid.appendChild(t); });
+        if (soundBtn) soundBtn.addEventListener("click", function () {
+          soundOn = !soundOn;
+          soundBtn.textContent = soundOn ? "音效开" : "音效关";
+          soundBtn.setAttribute("aria-pressed", String(soundOn));
+          if (soundOn) tone(880, 880, 0.1, "sine", 0.06);
+        });
+        /* 面板开着时，电脑真键盘 QWE/ASD 直接敲小键盘（不在输入框里时） */
+        document.addEventListener("keydown", function (e) {
+          if (panel.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+          var t = e.target;
+          if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+          var L = (e.key || "").toUpperCase();
+          if ("QWEASD".indexOf(L) >= 0 && L.length === 1) {
+            keyPressers.forEach(function (fn) { fn(L); });
+          }
+        });
+
+        /* ===== 停靠：拖到哪边停哪边，也可以点按钮换边 ===== */
+        var side = "left";           /* 当前停靠边 */
+        var positioned = false;      /* 是否已拖过/换过边（false = 默认左下角锚定） */
+        var EDGE = 14;
+        function edgeLeft() {
+          return side === "left" ? EDGE :
+            Math.max(6, window.innerWidth - widget.offsetWidth - EDGE);
+        }
+        function clampTop(y) {
+          return Math.min(Math.max(6, y),
+            Math.max(6, window.innerHeight - widget.offsetHeight - 10));
+        }
+        function applySideUI() {
+          widget.classList.toggle("dock-right", side === "right");
+          tab.classList.toggle("right", side === "right");
+          if (sideBtn) sideBtn.textContent = side === "left" ? "放右边 ›" : "‹ 放左边";
+          fab.setAttribute("aria-label",
+            "解压浮窗，点开捏两下；按住拖动可放到" + (side === "left" ? "右边" : "左边"));
+        }
+        function snapToSide(animate) {
+          var r = widget.getBoundingClientRect();
+          positioned = true;
+          widget.style.bottom = "auto";
+          widget.style.right = "auto";
+          if (animate && !reduced) {
+            widget.classList.add("rx-snap");
+            setTimeout(function () { widget.classList.remove("rx-snap"); }, 540);
+          }
+          widget.style.left = edgeLeft() + "px";
+          widget.style.top = clampTop(r.top) + "px";
+          applySideUI();
+        }
+        function setOpen(open) {
+          if (!positioned) { /* 默认锚定：左下角，面板向上展开 */
+            panel.hidden = !open;
+            fab.setAttribute("aria-expanded", String(open));
+            return;
+          }
+          var fabBefore = fab.getBoundingClientRect();
+          panel.hidden = !open;
+          fab.setAttribute("aria-expanded", String(open));
+          /* 圆钮位置不动，面板朝停靠边的反方向展开 */
+          widget.style.left = edgeLeft() + "px";
+          var fabAfter = fab.getBoundingClientRect();
+          var top = widget.getBoundingClientRect().top +
+            (fabBefore.top - fabAfter.top);
+          widget.style.top = clampTop(top) + "px";
+          widget.style.left = edgeLeft() + "px";
+        }
+        var suppressClickUntil = 0;
+        fab.addEventListener("click", function () {
+          if (Date.now() < suppressClickUntil) return; /* 刚拖完，这一下不算点 */
+          setOpen(panel.hidden);
+        });
+        document.getElementById("relaxCollapse").addEventListener("click", function () {
+          setOpen(false); fab.focus();
+        });
+        document.getElementById("relaxHide").addEventListener("click", function () {
+          var fabTop = fab.getBoundingClientRect().top;
+          setOpen(false); widget.hidden = true; tab.hidden = false;
+          tab.style.bottom = "auto";
+          tab.style.top = Math.min(Math.max(6, fabTop),
+            Math.max(6, window.innerHeight - 90)) + "px";
+          applySideUI(); tab.focus();
+        });
+        tab.addEventListener("click", function () {
+          tab.hidden = true; widget.hidden = false; fab.focus();
+        });
+        if (sideBtn) sideBtn.addEventListener("click", function () {
+          side = side === "left" ? "right" : "left";
+          buzz(8);
+          snapToSide(true);
+        });
+        /* 拖动：圆钮或面板标题栏按住拖；挪动超过 6px 才算拖，
+           松手按中心位置停到左/右边，高度留在原地 */
+        function makeDraggable(el) {
+          el.addEventListener("pointerdown", function (e) {
+            if (e.button !== undefined && e.button > 0) return;
+            if (e.target.closest("button") && e.target !== fab && !fab.contains(e.target)) return;
+            var r = widget.getBoundingClientRect();
+            var sx = e.clientX, sy = e.clientY, ox = r.left, oy = r.top, dragging = false;
+            function move(ev) {
+              var dx = ev.clientX - sx, dy = ev.clientY - sy;
+              if (!dragging && Math.hypot(dx, dy) < 6) return;
+              if (!dragging) {
+                dragging = true; positioned = true;
+                widget.classList.remove("rx-snap");
+                widget.style.bottom = "auto"; widget.style.right = "auto";
+              }
+              widget.style.left = Math.min(Math.max(6, ox + dx),
+                Math.max(6, window.innerWidth - widget.offsetWidth - 6)) + "px";
+              widget.style.top = clampTop(oy + dy) + "px";
+            }
+            function up() {
+              document.removeEventListener("pointermove", move);
+              document.removeEventListener("pointerup", up);
+              document.removeEventListener("pointercancel", up);
+              if (!dragging) return;
+              suppressClickUntil = Date.now() + 280;
+              var r2 = widget.getBoundingClientRect();
+              side = (r2.left + r2.width / 2) < window.innerWidth / 2 ? "left" : "right";
+              buzz(6);
+              snapToSide(true);
+            }
+            document.addEventListener("pointermove", move);
+            document.addEventListener("pointerup", up);
+            document.addEventListener("pointercancel", up);
+          });
+        }
+        makeDraggable(fab);
+        makeDraggable(head);
+        window.addEventListener("resize", function () {
+          if (positioned && !widget.hidden) snapToSide(false);
+        });
+        applySideUI();
       })();
     </script>
   </body>
