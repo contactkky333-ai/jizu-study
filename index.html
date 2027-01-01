@@ -2038,7 +2038,7 @@ body.fig-open .v32-tools{display:none!important}
       @media print{.back-fab{display:none!important}}
     </style>
     <style id="v37-exam-fold">
-      /* v37：概念讲解里「怎么考」折叠按钮 + 例题（答案再折一层，可换一题） */
+      /* v37：概念讲解里「怎么考」折叠按钮 + 例题（答案再折一层，按优先级排序） */
       .exam-fold{margin-top:16px}
       .exam-fold-btn{scroll-margin-top:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
         border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);
@@ -2066,6 +2066,75 @@ body.fig-open .v32-tools{display:none!important}
       .sheet-ex-next{border-color:var(--line);color:var(--muted)}
       .sheet-ex-reveal:active,.sheet-ex-next:active{background:var(--accent);color:#fff}
     </style>
+    <style id="v38-qpop">
+      /* v38：原题出处不再写编号让人去翻——直接给按钮，点开弹原题，按钮上标优先级 */
+      .exam-v{font-size:15px;line-height:1.75;min-width:0}
+      .qpop-note{color:var(--muted);font-size:14px;margin:0 0 8px}
+      .qpop-btns{display:flex;flex-wrap:wrap;gap:8px}
+      .qpop-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--accent);
+        background:var(--accent-soft);color:var(--ink);border-radius:999px;
+        padding:7px 14px 7px 8px;font:inherit;font-size:14.5px;font-weight:700;
+        cursor:pointer;min-height:44px;text-align:left;line-height:1.45}
+      .qpop-btn .badge{margin:0;flex:none}
+      .qpop-btn:active{background:var(--accent);color:#fff}
+      .qpop-arrow{color:var(--accent);font-weight:800;flex:none}
+      .qpop-btn:active .qpop-arrow{color:#fff}
+      .q-backdrop{z-index:10000}
+      .q-sheet{z-index:10001}
+      .q-sheet .sheet-ex{margin-top:4px}
+      .qpop-low{margin-top:8px}
+      .qpop-low-btn{border:1.5px dashed var(--line);background:transparent;color:var(--muted);
+        border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;
+        cursor:pointer;min-height:44px}
+      .qpop-low-btn:active{background:var(--accent);color:#fff}
+      .qpop-low-panel{margin-top:8px}
+      .qpop-low-panel[hidden]{display:none!important}
+      .sheet-ex + .sheet-ex{margin-top:12px}
+      @media (max-width:560px){.exam-v{font-size:14.5px}.qpop-btn{font-size:14px}}
+    </style>
+    <style id="v39-motion">
+      /* v39 非线性动画：弹层带一点回弹的缓出、折叠/答案淡入上移、按钮按压回弹；
+         全部只在用户没关动画时生效 */
+      @media (prefers-reduced-motion: no-preference){
+        .part-sheet{animation:sheetUp .44s cubic-bezier(.22,1.14,.36,1)}
+        .sheet-backdrop{animation:sheetFade .3s ease-out}
+        @keyframes sheetUp{from{transform:translateY(64px) scale(.985);opacity:.35}
+          60%{opacity:1}to{transform:translateY(0) scale(1);opacity:1}}
+        @keyframes sheetFade{from{opacity:0}to{opacity:1}}
+        @keyframes panelIn{from{opacity:0;transform:translateY(-8px)}
+          to{opacity:1;transform:translateY(0)}}
+        .exam-fold-panel:not([hidden]),.qpop-low-panel:not([hidden]),
+        .sheet-ex-a:not([hidden]){animation:panelIn .34s cubic-bezier(.22,1,.36,1)}
+        .exam-fold-panel>.sheet-ex{animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+        .exam-fold-panel>.sheet-ex:nth-of-type(2){animation-delay:.06s}
+        .exam-fold-panel>.sheet-ex:nth-of-type(3){animation-delay:.12s}
+        .exam-fold-panel>.sheet-ex:nth-of-type(4){animation-delay:.18s}
+        .qpop-btn,.qpop-low-btn,.exam-fold-btn,.sheet-ex-reveal,.sheet-close{
+          transition:transform .18s cubic-bezier(.34,1.56,.64,1),background-color .18s ease,color .18s ease}
+        .qpop-btn:active,.qpop-low-btn:active,.exam-fold-btn:active,
+        .sheet-ex-reveal:active,.sheet-close:active{transform:scale(.965)}
+        .qpop-arrow{display:inline-block;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+        .qpop-btn:hover .qpop-arrow,.qpop-btn:active .qpop-arrow{transform:translateX(3px)}
+      }
+    </style>
+    <style id="v40-center-sheet">
+      /* v40：弹层改屏幕居中（概念讲解 + 原题弹题），不再贴底 */
+      .part-sheet{left:50%;right:auto;bottom:auto;top:50%;
+        transform:translate(-50%,-50%);
+        width:min(680px,calc(100vw - 28px));max-width:none;margin:0;
+        max-height:min(86dvh,920px);border-radius:24px;
+        border-bottom:1px solid var(--line);
+        padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      @media (max-width:560px){
+        .part-sheet{width:calc(100vw - 22px);max-height:88dvh;border-radius:22px}
+      }
+      @media (prefers-reduced-motion: no-preference){
+        @keyframes sheetUp{
+          from{transform:translate(-50%,calc(-50% + 44px)) scale(.97);opacity:.3}
+          60%{opacity:1}
+          to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -2083,6 +2152,12 @@ body.fig-open .v32-tools{display:none!important}
             <button class="sheet-close" id="partSheetClose" type="button" aria-label="关闭讲解">✕ 关闭</button>
             <div class="part-detail" id="partDetail"></div>
           </div>
+      <div class="sheet-backdrop q-backdrop" id="qSheetBackdrop" hidden></div>
+      <div class="part-sheet q-sheet" id="qSheet" role="dialog" aria-modal="true" aria-label="原题" hidden>
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <button class="sheet-close" id="qSheetClose" type="button" aria-label="关闭题目">✕ 关闭</button>
+        <div class="part-detail" id="qDetail"></div>
+      </div>
 
       <!-- ============ 对话首页 ============ -->
       <div id="homeWrap">
@@ -2099,7 +2174,7 @@ body.fig-open .v32-tools{display:none!important}
             <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。金底是大题章。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-write">要写</span> 考试亲手写的名词、简答、伪代码骨架；<span class="badge b-var">练思想·变式</span> 同考点换问法，只看关键行；<span class="badge b-ins">保险</span> 低概率，时间紧跳过。</p>
             <p>刷法：先只做 ★ 和可能考，做错回看对应判据；最后扫速记，能闭卷说出为什么才算过关。</p>
-            <p><b>怎么点：</b>动画先播放走完一遍，也可点任意一拍单独看；图里的部件块、文中带点线的概念词、名词卡都能点，讲解从底部弹出（像什么、干什么），讲解里点「★ 怎么考？」还能看一道相关例题，不用上下滑找；配图点一下放大。题目先自己做，再点开答案。</p>
+            <p><b>怎么点：</b>动画先播放走完一遍，也可点任意一拍单独看；图里的部件块、文中带点线的概念词、名词卡都能点，讲解在屏幕中间弹出（像什么、干什么），讲解里点「★ 怎么考？」看相关例题（高优先级直接显示、低优先级折叠）；「原题出处」直接是按钮，点开就是原题（标了优先级），不用上下滑找；配图点一下放大。题目先自己做，再点开答案。</p>
           </div>
         </section>
 
@@ -2182,7 +2257,7 @@ body.fig-open .v32-tools{display:none!important}
             <tr><td>名词解释</td><td>微命令与微操作、微指令、微程序（复习课名词池里的本章词，范文在④，背下来能直接写）</td><td><a href="#ch3-micro">④</a> <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>问答</td><td>CPU 四部分、PC / IR 作用与取指—译码—执行循环、六个工作周期、三级时序、SUB R2,R3 微操作序列</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> <a href="#ch3-cycle">③</a> <a href="#ch3-ex">⑥</a></td></tr>
           </table>
-          <p style="color:var(--muted);font-size:14.5px">33 道题按这张表穿插在①–⑤每步末尾，学完一步马上做；每步顶部的「★ 考试怎么考」五格（题型、原题出处、认哪个词、怎么答拿分、易错点）直接摊开，学这步前扫一遍。</p>
+          <p style="color:var(--muted);font-size:14.5px">33 道题按这张表穿插在①–⑤每步末尾，学完一步马上做；每步顶部的「★ 考试怎么考」五格直接摊开，学这步前扫一遍；其中「原题出处」是按钮，点开直接弹原题做（每题标优先级），不用再去题库里翻编号。</p>
           <details class="more"><summary>覆盖核对：这一页 = 精简版第3章（考点 3.1–3.6）· 过关标准</summary>
           <table class="cmp">
             <tr><th>精简版考点</th><th>内容</th><th>在这页哪一步</th></tr>
@@ -6045,7 +6120,7 @@ void backtrack(int k) {
         grip.addEventListener("pointermove", function(e){
           if (y0 === null) return;
           var dy = Math.max(0, e.clientY - y0);
-          $("partSheet").style.transform = "translateY(" + dy + "px)";
+          $("partSheet").style.transform = "translate(-50%, calc(-50% + " + dy + "px))";
         });
         function end(e){
           if (y0 === null) return;
@@ -6056,10 +6131,10 @@ void backtrack(int k) {
         grip.addEventListener("pointerup", end);
         grip.addEventListener("pointercancel", end);
       })();
-      /* v37 概念讲解「怎么考」折叠：点开先看考法（部件五格），再给一道站内
-         现成例题——按概念词匹配、优先同一步的可能考原题；答案再折一层，
-         可换一题。题目全部取自页面已有练习，不新编。 */
-      var examFoldSeq = 0, examFoldPool = {};
+      /* v37 概念讲解「怎么考」折叠：点开先看考法（部件五格），再给站内
+         现成例题——按概念词匹配、按优先级排序，高优先级直接显示、
+         低优先级折叠；答案再折一层。题目全部取自页面已有练习，不新编。 */
+      var examFoldSeq = 0;
       function examTokens(name) {
         return String(name).split(/[\s\/、·≠=+＋（）()：:，,；;「」【】与]+/)
           .filter(function (t) { return t.length >= 2; });
@@ -6086,7 +6161,18 @@ void backtrack(int k) {
           scored.push({ ex: ex, score: score });
         });
         scored.sort(function (x, y) { return y.score - x.score; });
-        var pool = scored.slice(0, 6).map(function (x) { return x.ex; });
+        var seenQ = {}, deduped = [];
+        scored.forEach(function (x) {
+          var key = x.ex.querySelector(".q").textContent
+            .replace(/★\s*必做\s*\d+|可能考|练思想·变式|变式\s*\d+|保险\s*\d+|【[^】]*】|练：|题\d+（小练）|作业问答|小测选择|名词/g, "")
+            .replace(/\s+/g, "");
+          var colonAt = key.indexOf("：");
+          if (colonAt >= 0 && colonAt < 20 && key.length - colonAt > 12) key = key.slice(colonAt + 1);
+          key = key.slice(0, 16);
+          if (seenQ[key]) return;
+          seenQ[key] = 1; deduped.push(x);
+        });
+        var pool = deduped.slice(0, 6).map(function (x) { return x.ex; });
         if (pool.length) return { pool: pool, label: "例题" };
         /* 没对上词：给同一步的题并标「本节相关题」；速记卡没题时扩到本章 */
         var scopes = [[card, "本节相关题"],
@@ -6118,18 +6204,35 @@ void backtrack(int k) {
         var picked = pickExamQuestions(name, ctxEl), pool = picked.pool;
         if (!pool.length && !rowsHTML) return "";
         var id = "ef" + (++examFoldSeq);
-        examFoldPool[id] = { pool: pool, at: 0 };
-        return '<div class="exam-fold">' +
-          '<button type="button" class="exam-fold-btn" data-exam-fold="' + id + '" aria-expanded="false" aria-controls="' + id + '">' +
-          '<span>★ 怎么考？</span><span class="exam-fold-hint">点开看一道例题 ▾</span></button>' +
-          '<div class="exam-fold-panel" id="' + id + '" hidden>' +
-          (pool.length ?
-            '<div class="sheet-ex"><div class="sheet-ex-head"><b>' + picked.label + '</b><span>先自己做，再点答案</span></div>' +
-            '<div class="sheet-ex-body">' + sheetExHTML(pool[0]) + "</div>" +
+        /* 按优先级排序：可能考/必做直接显示，变式/保险折叠，不再换一题 */
+        var ranked = pool.map(function (ex, i) {
+          var bd = exBadge(ex);
+          return { ex: ex, rank: bd ? bd.rank : 1, i: i };
+        }).sort(function (x, y) { return x.rank - y.rank || x.i - y.i; });
+        var hi = ranked.filter(function (r) { return r.rank === 0; });
+        var lo = ranked.filter(function (r) { return r.rank > 0; });
+        if (!hi.length && lo.length) { hi = [lo[0]]; lo = lo.slice(1); }
+        function exBlock(r) {
+          return '<div class="sheet-ex"><div class="sheet-ex-head"><b>' + picked.label +
+            '</b><span>先自己做，再点答案</span></div>' +
+            '<div class="sheet-ex-body">' + sheetExHTML(r.ex) + "</div>" +
             '<div class="sheet-ex-btns">' +
             '<button type="button" class="sheet-ex-reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button>' +
-            (pool.length > 1 ? '<button type="button" class="sheet-ex-next" data-exam-next="' + id + '">换一题 ↻</button>' : "") +
-            "</div></div>" : "") +
+            "</div></div>";
+        }
+        var lowHTML = "";
+        if (lo.length) {
+          var lid = id + "low";
+          lowHTML = '<div class="qpop-low"><button type="button" class="qpop-low-btn" data-qlow="' + lid +
+            '" aria-expanded="false" aria-controls="' + lid + '">低优先级 ' + lo.length +
+            ' 道（变式/保险）▾</button><div class="qpop-low-panel" id="' + lid + '" hidden>' +
+            lo.map(exBlock).join("") + "</div></div>";
+        }
+        return '<div class="exam-fold">' +
+          '<button type="button" class="exam-fold-btn" data-exam-fold="' + id + '" aria-expanded="false" aria-controls="' + id + '">' +
+          '<span>★ 怎么考？</span><span class="exam-fold-hint">点开看例题（按优先级排）▾</span></button>' +
+          '<div class="exam-fold-panel" id="' + id + '" hidden>' +
+          hi.map(exBlock).join("") + lowHTML +
           (rowsHTML || "") +
           "</div></div>";
       }
@@ -6142,7 +6245,7 @@ void backtrack(int k) {
           var open = panel.hidden;
           panel.hidden = !open;
           fb.setAttribute("aria-expanded", open ? "true" : "false");
-          fb.querySelector(".exam-fold-hint").textContent = open ? "收起 ▴" : "点开看一道例题 ▾";
+          fb.querySelector(".exam-fold-hint").textContent = open ? "收起 ▴" : "点开看例题（按优先级排）▾";
           if (open) fb.scrollIntoView({ block: "start",
             behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           return;
@@ -6156,21 +6259,272 @@ void backtrack(int k) {
           rb.textContent = show ? "收起答案＋为什么 ▴" : "做完点开答案＋为什么 ▾";
           return;
         }
-        var nb = e.target.closest(".sheet-ex-next");
-        if (nb) {
-          var st = examFoldPool[nb.dataset.examNext];
-          if (!st || st.pool.length < 2) return;
-          st.at = (st.at + 1) % st.pool.length;
-          var box = nb.closest(".sheet-ex");
-          box.querySelector(".sheet-ex-body").innerHTML = sheetExHTML(st.pool[st.at]);
-          var r2 = box.querySelector(".sheet-ex-reveal");
-          r2.textContent = "做完点开答案＋为什么 ▾";
-          r2.setAttribute("aria-expanded", "false");
+      });
+
+      /* v38 原题弹题：原题出处不再写「练习必做13、14」让人去翻编号——
+         直接给按钮，点开弹原题（站内已有题，不新编），按钮和弹层都标优先级；
+         按优先级排序：可能考/必做直接显示，变式/保险折叠。 */
+      var QREFS = {
+        "part-regs": { qs: [["作业第3章第1题 · CPU四部分", "典型CPU包括哪几部分"]] },
+        "part-alu": { qs: [["作业第3章第1题 · CPU四部分", "典型CPU包括哪几部分"],
+                           ["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"]] },
+        "part-cu": { qs: [["作业第3章第1题 · CPU四部分", "典型CPU包括哪几部分"],
+                          ["小测原题 · 微程序存哪＋硬连线别名", "微程序存放在哪里？硬连线控制器又称什么"]] },
+        "part-bus": { qs: [["作业第3章第1题 · CPU四部分", "典型CPU包括哪几部分"],
+                           ["小测原题 · 三态门", "寄存器输出端接"],
+                           ["小测原题 · 系统总线三组", "系统总线分为"]] },
+        "part-pc": { qs: [["作业第3章第3题 · 循环过程＋PC/IR", "计算机运行程序遵循什么样的循环过程"],
+                          ["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"]] },
+        "part-ir": { qs: [["作业第3章第3题 · 循环过程＋PC/IR", "计算机运行程序遵循什么样的循环过程"],
+                          ["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"]] },
+        "part-mar": { qs: [["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"],
+                           ["MAR/MDR分别存什么", "MAR与MDR分别存放什么", "b-var", "练思想·变式"]] },
+        "part-mdr": { qs: [["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"],
+                           ["MAR/MDR分别存什么", "MAR与MDR分别存放什么", "b-var", "练思想·变式"]] },
+        "part-mem": { qs: [["指令和数据怎么区分", "指令和数据都存主存"],
+                           ["数据通路是指", "数据通路是指", "b-var", "练思想·变式"]] },
+        "part-cs": { qs: [["小测原题 · 微程序存哪＋硬连线别名", "微程序存放在哪里？硬连线控制器又称什么"],
+                          ["名词 · 微指令", "微指令是什么"],
+                          ["名词 · 微程序", "微程序是什么？下列对应关系"]] },
+        "ch3-parts": { qs: [["作业第3章第1题 · CPU四部分", "典型CPU包括哪几部分"],
+                            ["作业第3章第3题 · 循环过程＋PC/IR", "计算机运行程序遵循什么样的循环过程"],
+                            ["小测原题 · 三态门", "寄存器输出端接"],
+                            ["小测原题 · 系统总线三组", "系统总线分为"],
+                            ["MAR/MDR分别存什么", "MAR与MDR分别存放什么", "b-var", "练思想·变式"]] },
+        "ch3-dp": { qs: [["作业第3章第5题 · SUB微操作序列", "SUB R2,R3指令取指阶段"],
+                         ["作业第3章第3题 · 循环过程＋PC/IR", "计算机运行程序遵循什么样的循环过程"],
+                         ["MOV对照SUB", "写出单总线MOV R1,R2的微操作", "b-var", "练思想·变式"],
+                         ["数据通路是指", "数据通路是指", "b-var", "练思想·变式"]] },
+        "ch3-cycle": { qs: [["作业第3章第10题 · 六工作周期", "将指令周期分为哪几个工作周期"],
+                            ["作业第3章第11题 · 三级时序", "三级时序中的三级"],
+                            ["小测原题 · 节拍＝时钟周期", "一节拍脉冲持续"],
+                            ["小测原题 · 指令周期定义", "指令周期是指"],
+                            ["作业第3章第12题 · MIPS计算", "作业第3章第12题（暂缓题）", "b-ins", "保险"]] },
+        "ch3-micro": { note: "复习课名词池本章三词，老师点名。", qs: [
+                            ["名词 · 微命令与微操作", "微命令与微操作各是什么"],
+                            ["名词 · 微指令", "微指令是什么"],
+                            ["名词 · 微程序", "微程序是什么？下列对应关系"],
+                            ["小测原题 · 机器指令与微指令关系", "机器指令和微指令的关系是"]] },
+        "ch3-ctrl": { qs: [["小测原题 · 微程序存哪＋硬连线别名", "微程序存放在哪里？硬连线控制器又称什么"],
+                           ["两种控制器对比", "微程序控制器与组合逻辑控制器相比", "b-var", "练思想·变式"],
+                           ["字段编码位数", "字段直接编码中，7个互斥微命令", "b-var", "练思想·变式"],
+                           ["微周期是指", "微周期是指", "b-var", "练思想·变式"],
+                           ["流水线计算", "指令流水线分4段", "b-ins", "保险"]] },
+        "ch1-s1": { note: "层次按本书图1.1的1–5级。", qs: [
+                            ["作业第1章第5题 · 冯·诺依曼特点", "冯·诺依曼计算机的主要特点"],
+                            ["小测 · 基本原理", "遵循哪位科学家提出的基本原理"],
+                            ["指令和数据怎么区分", "指令和数据都存主存"]] },
+        "ch1-s2": { qs: [["作业第1章习题1 · 完整计算机系统", "一个完整的计算机系统包括哪些"],
+                         ["小测 · 不属于CPU的部件", "不属于CPU的部件是"],
+                         ["哪个不属于主机", "下列哪个不属于主机"]] },
+        "ch1-s3": { note: "第5章整章不考，但层次顺序照样要会排。", qs: [
+                            ["作业第1章第4题 · 层次结构划分", "计算机的层次结构如何划分"],
+                            ["层次第四级是什么", "计算机层次结构第四级是什么"],
+                            ["透明是什么意思", "看不见机器指令格式"]] },
+        "ch1-s4": { note: "复习课名词池本章三词。", qs: [
+                            ["名词 · 机器字长", "机器字长是什么"],
+                            ["名词 · 主频", "主频是什么？主频2GHz"],
+                            ["名词 · 运算速度", "运算速度是什么"]] },
+        "ch2-s1": { qs: [["教材例2.1 · 8位各码真值范围", "例2.1：设机器数字长为8位"],
+                         ["作业 · 8位各码表示范围", "8位无符号数、原码"]] },
+        "ch2-s2": { note: "必考句：减法＝补码二进制加法。", qs: [
+                            ["减法如何实现", "计算机中减法运算如何实现"],
+                            ["作业第2章第5题(4) · 补码求A−B", "用补码运算求A−B并判断是否溢出"]] },
+        "ch2-s3": { qs: [["教材例2.7型 · 算术移位具体数", "例2.7型"],
+                         ["补码算术右移2位", "补码 10110100 算术右移2位"],
+                         ["小测原题 · 逻辑左移1位", "二进制1001 1100逻辑左移1位"]] },
+        "ch2-s4": { note: "IEEE754 条件可略（非不考）。", qs: [
+                            ["作业第2章第6题 · 32位浮点范围", "字长32位浮点数"],
+                            ["IEEE754阶码与偏置", "IEEE754 单精度阶码几位", "b-ins", "保险"]] },
+        "ch2-s5": { qs: [["小测原题 · CRC信息码1100", "原始信息码1100"],
+                         ["作业第27题 · CRC编码", "作业第27题"]] },
+        "ch4-s1": { note: "不考任何具体指令，只认格式与寻址。", qs: [
+                            ["操作码6位有多少种操作", "操作码6位，最多能表示多少种操作"]] },
+        "ch4-s2": { qs: [["教材例4.2 · 物理地址计算", "教材例4.2"],
+                         ["小测 · 寄存器间接寻址", "操作数存储地址存放在寄存器中"],
+                         ["小测 · 相对寻址有效地址", "4E3CH"],
+                         ["小测原题 · 立即寻址", "操作数直接由指令给出"]] },
+        "ch4-s3": { note: "寄存器只认读，不考指令用法。", qs: [
+                            ["教材例4.2 · 物理地址计算", "教材例4.2"],
+                            ["教材例4.1 · 各段物理地址", "教材例4.1"]] },
+        "ch6-s1": { note: "ROM 非易失，老师口误句不背。", qs: [
+                            ["作业第6章第5题 · 易失/非易失", "哪些是易失性的"],
+                            ["小测原题 · SRAM与DRAM", "关于 SRAM 和 DRAM"]] },
+        "ch6-s2": { note: "往年题14前面几届都考；课后题1/3/5/7/8/9必做。", qs: [
+                            ["往年题14 · 1K×4组成2K×8", "1K×4 位 DRAM 芯片组成 2K×8"],
+                            ["作业第6章第7题 · 寻址范围", "字长 32 位，其存储容量为 4MB"],
+                            ["作业第6章第8题 · 芯片数与地址位", "24 位地址和 8 位字长"]] },
+        "ch6-s3": { note: "课件例6.1连接例，不是教材260页 Cache 例。", qs: [
+                            ["课件例6.1 · 连接大题", "0000H–5FFFH，其中"],
+                            ["作业第6章第12题 · 连接大题", "作业第6章第12题"]] },
+        "ch6-s4": { note: "复习课名词池：高速缓存、虚拟存储器；一致性六种降认读。", qs: [
+                            ["名词 · 高速缓存Cache", "解释 Cache 的概念"],
+                            ["名词 · 虚拟存储器", "名词解释：虚拟存储器"],
+                            ["名词 · 随机存储器", "名词解释：随机存储器"]] },
+        "ch6-s5": { qs: [["作业第6章第3题 · 存储器带宽", "什么是存储器的带宽"]] },
+        "ch7-s1": { note: "复习课名词池：I/O 接口、I/O 端口。", qs: [
+                            ["名词 · I/O接口", "名词解释：IO接口"],
+                            ["名词 · I/O端口", "名词解释：IO端口"]] },
+        "ch7-s2": { note: "总线定义与用途必背、总线仲裁一定会考。", qs: [
+                            ["问答 · 总线定义与用途", "什么是总线？总线有什么用途？三种总线"],
+                            ["仲裁 · 链式查询", "链式查询方式中，设备 0、1、2 同时发出总线请求（设备 0 离仲裁部件最近），最先获得总线控制权的是谁"],
+                            ["仲裁 · 计数器定时查询", "计数器定时查询方式中，若每次都从上次中止点"]] },
+        "ch7-s3": { qs: [["教材例7.1 · 屏蔽字大题", "题7.11-1"],
+                         ["作业第17题 · 中断轨迹图", "题7.11-2"],
+                         ["作业第21题 · 改处理优先级", "题7.11-3"]] },
+        "ch7-s4": { note: "DMA 例题与交替访问过程明确不考，只认判据。", qs: [
+                            ["DMA传送经过CPU吗", "DMA 数据传送经过 CPU 吗"]] }
+      };
+      function qNorm(t) { return String(t).replace(/\s+/g, ""); }
+      function priRank(text) {
+        if (/可能考|必做|必看|老师|点名|要写/.test(text)) return 0;
+        if (/保险/.test(text)) return 2;
+        return 1;
+      }
+      function exBadge(ex) {
+        var q = ex && ex.querySelector(".q"), b = q && q.querySelector(".badge");
+        if (!b) return null;
+        var text = b.textContent.trim().replace(/\s*\d+$/, "");
+        if (text === "变式") text = "练思想·变式";
+        return { cls: b.className.replace(/^badge\s*/, ""), text: text, rank: priRank(text) };
+      }
+      function findEx(find) {
+        var needle = qNorm(find), best = null, bestScore = -1;
+        document.querySelectorAll(".ex").forEach(function (ex) {
+          if (ex.closest("#partSheet,#qSheet")) return;
+          var q = ex.querySelector(".q"), a = ex.querySelector(".a");
+          if (!q || !a || qNorm(q.textContent).indexOf(needle) < 0) return;
+          var bd = exBadge(ex), score = bd ? (2 - bd.rank) * 10 : 0;
+          if (/可能考/.test(q.textContent)) score += 3;
+          if (score > bestScore) { bestScore = score; best = ex; }
+        });
+        return best;
+      }
+      function qpopBtnHTML(ref) {
+        var ex = findEx(ref[1]), bd = ex && exBadge(ex);
+        var cls = bd ? bd.cls : (ref[2] || "b-star");
+        var text = bd ? bd.text : (ref[3] || "可能考");
+        return '<button type="button" class="qpop-btn" data-qfind="' + esc(ref[1]) +
+          '" data-qlabel="' + esc(ref[0]) + '"><span class="badge ' + cls + '">' + esc(text) +
+          "</span>" + esc(ref[0]) + '<span class="qpop-arrow">弹题 ▸</span></button>';
+      }
+      var qpopSeq = 0;
+      function qpopHTML(key) {
+        var entry = QREFS[key];
+        if (!entry) return null;
+        var refs = entry.qs.map(function (ref, i) {
+          var ex = findEx(ref[1]), bd = ex && exBadge(ex);
+          var rank = bd ? bd.rank : priRank(ref[3] || "可能考");
+          return { ref: ref, rank: rank, i: i };
+        }).sort(function (x, y) { return x.rank - y.rank || x.i - y.i; });
+        var hi = refs.filter(function (r) { return r.rank === 0; });
+        var lo = refs.filter(function (r) { return r.rank > 0; });
+        if (!hi.length && lo.length) { hi = [lo[0]]; lo = lo.slice(1); }
+        var html = (entry.note ? '<p class="qpop-note">' + esc(entry.note) + "</p>" : "") +
+          '<div class="qpop-btns">' + hi.map(function (r) { return qpopBtnHTML(r.ref); }).join("") + "</div>";
+        if (lo.length) {
+          var id = "qlow" + (++qpopSeq);
+          html += '<div class="qpop-low"><button type="button" class="qpop-low-btn" data-qlow="' + id +
+            '" aria-expanded="false" aria-controls="' + id + '">低优先级 ' + lo.length +
+            ' 道（变式/保险）▾</button><div class="qpop-low-panel" id="' + id + '" hidden>' +
+            '<div class="qpop-btns">' + lo.map(function (r) { return qpopBtnHTML(r.ref); }).join("") +
+            "</div></div></div>";
+        }
+        return html;
+      }
+      var qOpen = false, qTrigger = null;
+      function closeQPop() {
+        if (!qOpen) return;
+        qOpen = false;
+        $("qSheet").hidden = true;
+        $("qSheetBackdrop").hidden = true;
+        if ($("partSheet").hidden) {
+          document.body.classList.remove("sheet-lock");
+          document.documentElement.style.overflow = "";
+        }
+        focusNoScroll(qTrigger);
+      }
+      function openQPop(label, find, trigger) {
+        var ex = findEx(find);
+        qTrigger = trigger || null;
+        var body;
+        if (ex) {
+          var bd = exBadge(ex);
+          var qHTML = ex.querySelector(".q").innerHTML
+            .replace(/<span class="badge[^"]*">[^<]*<\/span>/g, "")
+            .replace(/\s(id|tabindex|role|aria-haspopup|aria-label)="[^"]*"/g, "");
+          var aHTML = ex.querySelector(".a").innerHTML
+            .replace(/\s(id|tabindex|role|aria-haspopup|aria-label)="[^"]*"/g, "");
+          body = '<div class="sheet-ex"><div class="sheet-ex-head">' +
+            (bd ? '<span class="badge ' + bd.cls + '">' + esc(bd.text) + "</span>" : "") +
+            "<span>先自己做，再点答案</span></div>" +
+            '<div class="sheet-ex-q">' + qHTML + "</div>" +
+            '<div class="sheet-ex-a" hidden>' + aHTML + "</div>" +
+            '<div class="sheet-ex-btns"><button type="button" class="sheet-ex-reveal" aria-expanded="false">做完点开答案＋为什么 ▾</button></div></div>';
+        } else {
+          body = '<div class="sheet-ex"><div class="sheet-ex-q">' + esc(label) + "</div></div>";
+        }
+        $("qDetail").innerHTML = '<div class="sheet-kicker">原题 · 点开就做</div>' +
+          '<h3 class="sheet-title">' + esc(label) + "</h3>" + body;
+        qOpen = true;
+        $("qSheetBackdrop").hidden = false;
+        $("qSheet").hidden = false;
+        $("qSheet").scrollTop = 0;
+        document.body.classList.add("sheet-lock");
+        document.documentElement.style.overflow = "hidden";
+        focusNoScroll($("qSheetClose"));
+      }
+      document.body.appendChild($("qSheetBackdrop"));
+      document.body.appendChild($("qSheet"));
+      $("qSheetClose").addEventListener("click", closeQPop);
+      $("qSheetBackdrop").addEventListener("click", closeQPop);
+      document.addEventListener("keydown", function (e) {
+        if (qOpen && e.key === "Escape") { e.stopPropagation(); closeQPop(); }
+      }, true);
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest) return;
+        var qb = e.target.closest(".qpop-btn");
+        if (qb) { openQPop(qb.dataset.qlabel, qb.dataset.qfind, qb); return; }
+        var lb = e.target.closest(".qpop-low-btn");
+        if (lb) {
+          var panel = document.getElementById(lb.dataset.qlow);
+          if (!panel) return;
+          var open = panel.hidden;
+          panel.hidden = !open;
+          lb.setAttribute("aria-expanded", open ? "true" : "false");
+          lb.textContent = lb.textContent.replace(open ? "▾" : "▴", open ? "▴" : "▾");
         }
       });
+      /* 章节里的原题出处行：换成弹题按钮（等练习题都渲染完再找题标优先级） */
+      function enhanceQPopRows() {
+        document.querySelectorAll(".exam-row").forEach(function (row) {
+          if (row.closest("#partSheet,#qSheet") || row.dataset.qpop) return;
+          var k = row.querySelector(".exam-k");
+          if (!k || k.textContent.trim() !== "原题出处") return;
+          var card = row.closest("section.card");
+          var html = card && qpopHTML(card.id);
+          if (!html) return;
+          var p = row.querySelector("p");
+          if (!p) return;
+          var div = document.createElement("div");
+          div.className = "exam-v";
+          div.innerHTML = html;
+          p.replaceWith(div);
+          row.dataset.qpop = "1";
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", enhanceQPopRows);
+      } else { enhanceQPopRows(); }
+
       function partHTML(p, ctxEl) {
         var rows = '<div class="pd-exam"><div class="exam-head"><b>★ 考试怎么考</b><span>' + esc(p.name) + '</span></div><div class="exam-rows">' +
           p.exam.map(function (r) {
+            if (r[0] === "原题出处") {
+              var qh = qpopHTML("part-" + p.id);
+              if (qh) return '<div class="exam-row"><span class="exam-k">' + r[0] +
+                '</span><div class="exam-v">' + qh + "</div></div>";
+            }
             return '<div class="exam-row' + (r[0] === "易错点" ? " trap" : "") + '"><span class="exam-k">' + r[0] + "</span><p>" + r[1] + "</p></div>";
           }).join("") + "</div></div>";
         return '<div class="sheet-kicker">概念讲解</div>' +
@@ -6230,7 +6584,7 @@ void backtrack(int k) {
       }
       function conceptTarget(node) {
         if (!node || !node.closest) return null;
-        if (node.closest("#partSheet,button,a,summary,input,textarea,select,.beat-ctrl")) return null;
+        if (node.closest("#partSheet,#qSheet,button,a,summary,input,textarea,select,.beat-ctrl")) return null;
         return node.closest(".svg-node") || node.closest(".term") ||
                node.closest("mark.kw") || node.closest(".scene-st");
       }
