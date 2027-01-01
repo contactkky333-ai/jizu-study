@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v63-desktop-rhythm" />
+    <meta name="build-version" content="v64-align" />
     <link rel="icon" href="data:," />
     <title>期末复习</title>
     <style>
@@ -3649,6 +3649,156 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
       }
       @media (prefers-reduced-motion:reduce){
         #homeWrap .ny-fire:hover .ny-title{filter:none}
+      }
+    </style>
+
+    <style id="v64-align">
+      /* v64 整齐度对齐：不改内容与层级，只治参差——
+         同一卡内左右边缘一条线；同排卡片等高、按钮贴底对齐；
+         标签永不换行；单行胶囊与多行按钮分开（多行改左对齐圆角矩形）；
+         导航/筛选胶囊等宽铺满，不再左边挤、右边空。 */
+      h1,h2,h3,.ny-name,.home-title{text-wrap:balance}
+      p,li,.ex .q,.ny-name small,.ge-main small{text-wrap:pretty}
+      .card>*:first-child{margin-top:0}
+      .badge{display:inline-flex;align-items:center;min-height:26px;line-height:1.3;
+        vertical-align:middle}
+
+      /* 面包屑：去掉椭圆套椭圆，一条扁胶囊里文字同高对齐 */
+      .crumb{display:inline-flex;align-items:center;gap:2px;padding:4px 8px}
+      .crumb button{min-height:36px;padding:6px 12px;border:0;box-shadow:none;
+        background:transparent;border-radius:999px;line-height:1.3}
+      .crumb-sep{color:var(--muted);opacity:.55;padding:0 1px}
+      .crumb-now{padding:6px 10px 6px 6px;line-height:1.3}
+
+      /* 章节路线：等宽格子铺满整行，文字居中同高 */
+      .route-nav .rn-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+        gap:6px;width:100%}
+      .route-nav a{display:flex;align-items:center;justify-content:center;text-align:center;
+        min-height:42px;padding:7px 10px;white-space:nowrap;line-height:1.3}
+
+      /* 题型筛选：标签固定，胶囊等宽分满整条 */
+      .qtype-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+      .qtype-bar .qt-k{flex:none;margin-right:4px;white-space:nowrap}
+      .qtype-bar .qt-chip{flex:1 1 0;min-width:104px;text-align:center;min-height:42px}
+      .qtype-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+      .qtype-row .qt-k{flex:none;white-space:nowrap}
+      .qtype-row .qt-chip{flex:1 1 0;min-width:96px;max-width:240px;text-align:center;min-height:40px}
+
+      /* 一句话 / 口诀 / 必背提示：与卡内其他块同宽，右边缘对齐；
+         「一句话」签独占一行，不再挤占首行造成孤字 */
+      .oneline,.must,.mnemonic{width:100%;max-width:none;box-sizing:border-box}
+      .oneline .ol-k{display:block;width:fit-content;margin:0 0 10px}
+      .card p,.deep p{max-width:70em}
+      .card p.mnemonic,.card p.must,.card p.oneline{max-width:none}
+      .ny-name small,.ge-main small{text-wrap:balance}
+      .exam-box,.mem,.fig,.scene,details.more,details.deep,details.bank-fold,
+      details.trunk-low,.termgrid,.judge,.checklist{width:100%;box-sizing:border-box}
+
+      /* 考试怎么考：表格式行，左标签列定宽不换行，行间只有发丝线 */
+      .exam-box{padding:0;overflow:hidden}
+      .exam-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;
+        padding:14px 22px}
+      .exam-rows{padding:4px 22px 10px}
+      .exam-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;
+        align-items:start;padding:13px 0;background:transparent}
+      .exam-row + .exam-row{border-top:1px solid var(--hair)}
+      .exam-row:nth-child(even){background:transparent}
+      .exam-k{white-space:nowrap;word-break:keep-all;padding-top:1px;line-height:1.6}
+      .exam-row p{margin:0;max-width:none}
+      /* 原题弹题：多行按钮改左对齐圆角矩形，徽章与箭头两端对齐 */
+      .qpop-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+        border-radius:14px;padding:12px 16px;line-height:1.55;min-height:48px}
+      .qpop-btn .badge{flex:none;margin:0}
+      .qpop-btn .qpop-arrow{flex:none;margin-left:auto;white-space:nowrap}
+      .exam-row .qpop-btn + .qpop-btn{margin-top:8px}
+
+      /* 要背框：签与题型同高，标题占满剩余宽，速背链芯片同高 */
+      .mem-head{align-items:center;row-gap:8px}
+      .mem-k,.mem-type{display:inline-flex;align-items:center;min-height:28px;flex:none}
+      .mem-head b{flex:1 1 260px;min-width:0}
+      .backbone{align-items:center;row-gap:8px}
+      .bb-chip{display:inline-flex;align-items:center;min-height:30px;line-height:1.35}
+      .tk-std,.tk-noun{width:100%;box-sizing:border-box}
+
+      /* 同排等高：判据 / 术语 / 清单 / 题目卡，揭晓按钮贴底对齐 */
+      .judge,.termgrid,.checklist{align-items:stretch}
+      .judge li,.term,.checklist li{height:100%;box-sizing:border-box}
+      .drill,.practice,.bank-open,.source-card .source-drill{align-items:stretch}
+      .ex{display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+      .ex .q{margin-bottom:14px}
+      .ex .q .badge{margin:0 6px 8px 0}
+      .ex button.reveal,.reveal{align-self:flex-start;margin-top:auto;min-height:42px}
+      .ex .a{margin-top:12px;width:100%;box-sizing:border-box}
+      .ex-group-h{margin:30px 0 10px}
+      .drill>h3,.practice>h3,.bank-open>h3{margin-bottom:2px}
+
+      /* 折叠条：标题左、展开标记右，同一基线 */
+      details.more>summary,details.deep>summary,details.bank-fold>summary,
+      details.trunk-low>summary,details.quiet-fold>summary,details.intro-fold>summary,
+      details.exam-more>summary{display:flex;align-items:center;justify-content:space-between;
+        gap:14px;min-height:48px}
+      details.deep>summary::after,details.more>summary::after{float:none;flex:none}
+
+      /* 表格 / 代码：列顶对齐、内边距统一，不再 nowrap 挤爆 */
+      table.cmp{width:100%}
+      table.cmp th,table.cmp td{padding:11px 13px;vertical-align:top;line-height:1.62;
+        overflow-wrap:anywhere}
+      table.bank-tbl th,table.bank-tbl td{white-space:normal}
+      .tbl-wrap{margin:14px 0;border-radius:14px}
+      pre.code,.source-code{margin:14px 0;padding:14px 16px;border-radius:14px;
+        white-space:pre-wrap;overflow-wrap:anywhere}
+      .fig figcaption{text-align:left}
+      .scene-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+      .scene-st{text-align:center;height:100%;box-sizing:border-box}
+      .parts{align-items:stretch}
+      .part{height:100%;box-sizing:border-box}
+
+      /* 首页：说明折叠与瓷砖同宽；对话区定宽居中一条线 */
+      .home-how{max-width:none}
+      .home-how>summary{text-align:center}
+      .home-hero{max-width:980px;margin-left:auto;margin-right:auto}
+      #homeWrap .ny-name small{display:block}
+      #homeWrap .game-entry .ge-tag{margin-left:auto;text-align:right;white-space:nowrap}
+      .chat-chips{justify-content:center}
+
+      /* 科目页：编号定宽、右标签定宽右对齐，大题签与普通标签同宽 */
+      :is(#jizuWrap,#osWrap,#algoWrap) .ny-no{flex:none;width:40px}
+      :is(#jizuWrap,#osWrap,#algoWrap) .ny-tag{flex:none;min-width:122px;text-align:right;
+        white-space:nowrap}
+      :is(#jizuWrap,#osWrap,#algoWrap) .ny-item.star-item .ny-tag{text-align:center}
+      :is(#jizuWrap,#osWrap,#algoWrap) .ny-item{align-items:center}
+
+      .qpop-btn .qpop-arrow{font-size:0}
+      .qpop-btn .qpop-arrow::after{content:"\25B8";font-size:15px}
+      table.cmp th:first-child,table.cmp td:first-child{width:23%}
+      @media (min-width:1024px){
+        /* 考试地图桌面两列：行高成对对齐，奇数最后一行通栏 */
+        .exam-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+          column-gap:44px}
+        .exam-row{border-top:1px solid var(--hair)}
+        .exam-row:nth-child(-n+2){border-top:0}
+        .exam-row:last-child:nth-child(odd){grid-column:1/-1}
+        .judge{grid-auto-rows:1fr}
+      }
+      @media (max-width:640px){
+        .crumb button{min-height:36px;padding:6px 10px}
+        .route-nav .rn-links{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px}
+        .route-nav a{min-height:40px;padding:6px 4px}
+        .qtype-bar{gap:7px}
+        .qtype-bar .qt-k{flex-basis:100%;margin:0 0 1px}
+        .qtype-bar .qt-chip{flex:1 1 28%;min-width:0;min-height:42px;padding:7px 6px}
+        .qtype-row .qt-chip{min-width:0;max-width:none}
+        .exam-head{padding:12px 16px}
+        .exam-rows{padding:2px 16px 8px}
+        .exam-row{grid-template-columns:80px minmax(0,1fr);gap:12px;padding:12px 0}
+        .exam-k{font-size:13.5px}
+        .qpop-btn{padding:11px 13px;gap:8px}
+        .oneline .ol-k{margin-bottom:8px}
+        table.cmp th,table.cmp td{padding:9px 9px}
+        .scene-stage{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-no{width:30px}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-tag{min-width:88px}
+        #homeWrap .game-entry .ge-tag{display:none}
       }
     </style>
   </head>
