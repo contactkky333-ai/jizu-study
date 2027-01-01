@@ -2467,6 +2467,131 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
       .tk-noun b{font-size:16.5px}
       .tk-noun p{margin:5px 0 0;font-size:15.5px;line-height:1.68}
     </style>
+    <style id="game-style">
+      /* 游戏闯关：首页入口 + 一局10题（选择竞速 / 闪卡闯关，错题回炉） */
+      .game-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+        margin-top:16px;padding:16px 18px;border-radius:16px;font:inherit;color:#ececf1;
+        background:#17171f;border:1.5px solid #d9a441;
+        transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s ease}
+      .game-entry:hover{background:#1d1d28;transform:translateY(-2px)}
+      .game-entry:active{transform:scale(.99)}
+      .game-entry .ge-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+        background:#d9a441;color:#17171f;font-size:19px;font-weight:800;padding-left:3px}
+      .game-entry .ge-main{flex:1;min-width:0}
+      .game-entry .ge-main b{display:block;font-size:18px;letter-spacing:.01em}
+      .game-entry .ge-main small{display:block;margin-top:2px;font-size:13.5px;line-height:1.55;color:#b9b9c6}
+      .game-entry .ge-tag{flex:none;background:#d9a441;color:#17171f;font-weight:700;font-size:13px;
+        border-radius:999px;padding:6px 14px;white-space:nowrap}
+      @media (max-width:560px){.game-entry{padding:14px}.game-entry .ge-tag{display:none}
+        .game-entry .ge-main b{font-size:16.5px}}
+      #gameWrap{max-width:840px;margin:28px auto 0}
+      #gameWrap[hidden]{display:none}
+      .g-head h1{margin:0;font-size:30px;letter-spacing:-.02em}
+      .g-head p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
+      .g-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+        padding:20px;margin-top:18px;box-shadow:var(--shadow-card,0 8px 28px rgba(9,9,11,.06))}
+      .g-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      @media (max-width:560px){.g-modes{grid-template-columns:minmax(0,1fr)}}
+      .g-mode{text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:14px;
+        border:1.5px solid var(--line);background:var(--bg);padding:16px;min-height:104px;
+        transition:border-color .15s ease,transform .15s ease}
+      .g-mode:hover{transform:translateY(-2px)}
+      .g-mode[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+      .g-mode b{display:block;font-size:17.5px}
+      .g-mode small{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.6}
+      .g-mode .g-count{color:var(--accent);font-weight:700}
+      .g-label{margin:18px 0 8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+      .g-chips{display:flex;flex-wrap:wrap;gap:8px}
+      .g-chip{font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);
+        border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:46px}
+      .g-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .g-start{width:100%;margin-top:22px;border:0;border-radius:14px;cursor:pointer;font:inherit;
+        background:#17171f;color:#f3c96b;font-size:18px;font-weight:800;padding:16px;min-height:58px;
+        transition:transform .15s ease}
+      .g-start:hover{transform:translateY(-2px)} .g-start:active{transform:scale(.99)}
+      .g-xp{margin-top:14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:10px}
+      .g-xp .g-bar{flex:1}
+      .g-bar{height:8px;border-radius:99px;background:var(--chip-bg);overflow:hidden}
+      .g-bar i{display:block;height:100%;width:0;border-radius:99px;background:#d9a441;
+        transition:width .45s cubic-bezier(.2,.8,.2,1)}
+      .g-hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;
+        font-size:15px;font-weight:700}
+      .g-hud .g-lives{color:#c0392b;letter-spacing:2px;font-size:17px}
+      .g-hud .g-lives .off{color:var(--line)}
+      .g-hud .g-streak{color:#b97a0c}
+      .g-hud .g-score{margin-left:auto;font-family:var(--mono)}
+      .g-hud .g-sound{font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;
+        border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:38px}
+      .g-progress{margin-top:10px}
+      .g-timer{height:6px;border-radius:99px;background:var(--chip-bg);overflow:hidden;margin-top:8px}
+      .g-timer i{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px}
+      .g-timer.low i{background:#c0392b}
+      .g-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      .g-meta span{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;
+        background:var(--chip-bg);color:var(--muted)}
+      .g-meta .g-pri{background:#fdf3df;color:#8a5a00}
+      .g-meta .g-retry{background:#fdecea;color:#b3261e}
+      @media (prefers-color-scheme:dark){.g-meta .g-pri{background:#2c2413;color:#f2b544}
+        .g-meta .g-retry{background:#3a1d1a;color:#ff8a7a}}
+      .g-q{font-size:17.5px;line-height:1.75;overflow-wrap:anywhere}
+      .g-q pre,.g-answer pre{overflow-x:auto;font-size:13.5px;line-height:1.6}
+      .g-q table,.g-answer table{max-width:100%}
+      .g-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+      @media (max-width:640px){.g-opts{grid-template-columns:minmax(0,1fr)}}
+      .g-opt{display:flex;gap:11px;align-items:flex-start;text-align:left;font:inherit;cursor:pointer;
+        color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:13px;
+        padding:14px 15px;min-height:56px;font-size:15.5px;line-height:1.6;overflow-wrap:anywhere;
+        transition:border-color .13s ease,transform .13s ease,background .13s ease}
+      .g-opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+      .g-opt .g-letter{flex:none;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;
+        background:var(--chip-bg);font-weight:800;font-size:14px;margin-top:1px}
+      .g-opt.right{border-color:#1e7d46;background:rgba(30,125,70,.1)}
+      .g-opt.right .g-letter{background:#1e7d46;color:#fff}
+      .g-opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.09)}
+      .g-opt.wrong .g-letter{background:#c0392b;color:#fff}
+      .g-opt:disabled{cursor:default;opacity:.92}
+      .g-feedback{margin-top:18px;border-radius:13px;padding:14px 16px;font-size:16px;font-weight:700;display:none}
+      .g-feedback.show{display:block}
+      .g-feedback.ok{background:rgba(30,125,70,.12);color:#17663a}
+      .g-feedback.no{background:rgba(192,57,43,.1);color:#a93226}
+      @media (prefers-color-scheme:dark){.g-feedback.ok{color:#7ee2a8}.g-feedback.no{color:#ff8a7a}}
+      .g-answer{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:6px 16px;
+        font-size:15.5px;line-height:1.75;display:none;overflow-wrap:anywhere}
+      .g-answer.show{display:block}
+      .g-answer .fig{max-width:660px;margin:10px auto}
+      .g-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+      .g-btn{flex:1;min-width:150px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;
+        border-radius:13px;padding:15px;min-height:56px;border:1.5px solid var(--line);
+        background:var(--bg);color:var(--ink);transition:transform .13s ease}
+      .g-btn:hover{transform:translateY(-1px)} .g-btn:active{transform:scale(.99)}
+      .g-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      .g-btn.good{border-color:#1e7d46;color:#17663a}
+      .g-btn.bad{border-color:#c0392b;color:#a93226}
+      @media (prefers-color-scheme:dark){.g-btn.good{color:#7ee2a8}.g-btn.bad{color:#ff8a7a}}
+      .g-grade{font-size:64px;font-weight:900;line-height:1;color:#d9a441;text-align:center;margin:6px 0 2px}
+      .g-result{text-align:center;font-size:17px;font-weight:700}
+      .g-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+      @media (max-width:560px){.g-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      .g-stat{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center}
+      .g-stat b{display:block;font-size:21px;font-family:var(--mono)}
+      .g-stat small{color:var(--muted);font-size:12.5px}
+      .g-wrong-list{margin-top:18px;display:grid;gap:8px}
+      .g-wrong-item{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;cursor:pointer;
+        color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;
+        padding:12px 14px;min-height:52px;font-size:14.5px;line-height:1.55}
+      .g-wrong-item span{flex:1;min-width:0;overflow-wrap:anywhere}
+      .g-wrong-item em{flex:none;font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
+      .g-pop{animation:gPop .38s cubic-bezier(.2,1.4,.3,1)}
+      @keyframes gPop{0%{transform:scale(.96);opacity:.4}100%{transform:scale(1);opacity:1}}
+      .g-shake{animation:gShake .4s ease}
+      @keyframes gShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+      .g-burst{position:relative}
+      .g-particle{position:absolute;left:50%;top:38%;width:8px;height:8px;border-radius:2px;pointer-events:none;
+        animation:gBurst .85s cubic-bezier(.1,.8,.3,1) forwards}
+      @keyframes gBurst{to{transform:translate(var(--dx),var(--dy)) rotate(320deg);opacity:0}}
+      @media (prefers-reduced-motion:reduce){.g-pop,.g-shake,.g-particle{animation:none}
+        .game-entry,.g-mode,.g-opt,.g-btn,.g-start{transition:none}}
+    </style>
 </style></head>
   <body>
     <div class="wrap">
@@ -2501,6 +2626,11 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           </div>
           <hr class="ny-rule" />
           <div class="ny-list"><button class="ny-item star-item" data-go="jizu"><span class="ny-no">计</span><span class="ny-name">计算机组成<small>六章 · 计算 · 连接 · IO</small></span><span class="ny-tag star">三大题章</span></button><button class="ny-item star-item" data-go="os"><span class="ny-no">OS</span><span class="ny-name">操作系统<small>九章 + 论述 · 第2章不考</small></span><span class="ny-tag star">五大题章</span></button><button class="ny-item star-item" data-go="algo"><span class="ny-no">算</span><span class="ny-name">算法分析与设计<small>六章 · 机试 12 题</small></span><span class="ny-tag star">机试编程</span></button></div>
+          <button type="button" class="game-entry" data-go="game" aria-label="进入游戏闯关，边玩边复习">
+            <span class="ge-play" aria-hidden="true">▶</span>
+            <span class="ge-main"><b>游戏闯关 · 边玩边复习</b><small>选择竞速 / 闪卡闯关，从全站<span id="gameEntryCount">513</span>道题目里抽题——连对加分、答错扣命，错题回炉再考一遍。</small></span>
+            <span class="ge-tag">一局 10 题</span>
+          </button>
           <div class="subj-note" style="text-align:left">
             <p><b>要背的点直接标在各知识点里</b>：每节「一句话」下面的金框就是这一节要背的范文 / 骨架 / 模板，框头标了题型——名词解释照范文默、问答背骨架、大题背模板、选择只认判据。学到哪一节，就背哪一节的金框，再做下面的可能考题验证。</p>
             <p><b>从 0 开始，只看这里够用。</b>计组、OS 同在 1 月 4 日考，算法 1 月 7 日下午机试；先学哪科自己定，进一科就按菜单顺序走。</p>
@@ -2551,6 +2681,78 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         </section>
       </div>
 
+
+      <!-- ============ 游戏闯关 ============ -->
+      <div id="gameWrap" hidden>
+        <div class="g-head">
+          <h1>游戏闯关</h1>
+          <p>一局 10 题，全是站内题目。答对得分、连对加分，答错扣一条命（共 3 条）；错题会在本局末尾回炉再考一遍，回炉答对才算过关。</p>
+        </div>
+
+        <section class="g-panel" id="gameSetup" aria-label="选择玩法">
+          <div class="g-modes">
+            <button type="button" class="g-mode" id="gModeMcq" aria-pressed="true">
+              <b>选择竞速</b>
+              <small>限时 40 秒选一项，越快答对分越高。<span class="g-count" id="gMcqCount"></span></small>
+            </button>
+            <button type="button" class="g-mode" id="gModeFlash" aria-pressed="false">
+              <b>闪卡闯关</b>
+              <small>名词、问答、大题全覆盖：先在心里默答，再翻答案自评。<span class="g-count" id="gFlashCount"></span></small>
+            </button>
+          </div>
+          <p class="g-label">抽哪科</p>
+          <div class="g-chips" id="gSubjectChips">
+            <button type="button" class="g-chip" data-subj="all" aria-pressed="true">三科混合</button>
+            <button type="button" class="g-chip" data-subj="jizu" aria-pressed="false">计组</button>
+            <button type="button" class="g-chip" data-subj="os" aria-pressed="false">操作系统</button>
+            <button type="button" class="g-chip" data-subj="algo" aria-pressed="false">算法</button>
+          </div>
+          <p class="g-label">抽题范围</p>
+          <div class="g-chips" id="gPriChips">
+            <button type="button" class="g-chip" data-pri="high" aria-pressed="true">可能考 / 必做优先</button>
+            <button type="button" class="g-chip" data-pri="all" aria-pressed="false">全部随机（含变式、保险）</button>
+          </div>
+          <button type="button" class="g-start" id="gStart">开始闯关 ▶</button>
+          <div class="g-xp"><span id="gLevel">Lv.1</span><span class="g-bar"><i id="gXpBar"></i></span><span id="gXpText">经验 0</span></div>
+        </section>
+
+        <section id="gamePlay" hidden aria-label="答题区">
+          <div class="g-hud">
+            <span class="g-lives" id="gLives" aria-label="剩余生命"></span>
+            <span id="gRound">第 1 / 10 题</span>
+            <span class="g-streak" id="gStreak"></span>
+            <span class="g-score" id="gScore">0 分</span>
+            <button type="button" class="g-sound" id="gSound" aria-pressed="true">音效开</button>
+          </div>
+          <div class="g-bar g-progress"><i id="gProgressBar"></i></div>
+          <div class="g-timer" id="gTimer"><i id="gTimerBar"></i></div>
+          <div class="g-panel g-burst" id="gCard">
+            <div class="g-meta" id="gMeta"></div>
+            <div class="g-q" id="gQuestion"></div>
+            <div class="g-opts" id="gOptions"></div>
+            <div class="g-feedback" id="gFeedback" role="status"></div>
+            <div class="g-answer" id="gAnswer"></div>
+            <div class="g-actions" id="gActions"></div>
+          </div>
+        </section>
+
+        <section class="g-panel" id="gameEnd" hidden aria-label="本局结算">
+          <div class="g-grade" id="gGrade">S</div>
+          <p class="g-result" id="gResult"></p>
+          <div class="g-stats">
+            <div class="g-stat"><b id="gStatScore">0</b><small>本局得分</small></div>
+            <div class="g-stat"><b id="gStatAcc">0%</b><small>首答正确率</small></div>
+            <div class="g-stat"><b id="gStatStreak">0</b><small>最高连对</small></div>
+            <div class="g-stat"><b id="gStatWrong">0</b><small>错题（已回炉）</small></div>
+          </div>
+          <div class="g-wrong-list" id="gWrongList"></div>
+          <div class="g-actions">
+            <button type="button" class="g-btn primary" id="gAgain">再来一局</button>
+            <button type="button" class="g-btn" id="gChange">换个玩法</button>
+            <button type="button" class="g-btn" id="gHome">回首页</button>
+          </div>
+        </section>
+      </div>
 
       <!-- ============ 算式工具子目录 ============ -->
       <div id="toolsWrap" hidden>
@@ -7223,10 +7425,10 @@ return 0;
         return sim.steps.map(function (st) { return divStepExplain(st, state.div.genBits, state.mode); });
       }
 
-      var MODE_NAMES = { jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
+      var MODE_NAMES = { game: "游戏闯关", jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
       function render() {
         var mode = state.mode;
-        ["home","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
+        ["home","game","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
           "os1","os3","os4","os5","os6","os7","os8","os9","os10","os11",
           "al1","al2","al3","al4","al5","al6","osTool","algoTool"].forEach(function (m) {
           $(m + "Wrap").hidden = mode !== m;
@@ -9043,6 +9245,7 @@ return 0;
       document.querySelectorAll("[data-go]").forEach(function (card) {
         card.addEventListener("click", function () { goTo(card.dataset.go, card.dataset.anchor); });
       });
+      window.__goTo = goTo;
       (function () {
         var now = new Date(), h = now.getHours();
         var g = (now.getMonth() === 0 && now.getDate() <= 3) ? "新年快乐"
@@ -9059,6 +9262,7 @@ return 0;
         }, 3600);
       })();
       var INTENTS = [
+        { keys: ["游戏", "闯关", "边玩边", "玩一局", "打游戏"], mode: "game", name: "游戏闯关", say: "好，进游戏闯关：一局 10 题全是站内题目，选择竞速或闪卡闯关，连对加分、错题回炉。" },
         { keys: ["先背", "主干", "速背", "必背", "拿分", "要背"], mode: "jizu", name: "计组（要背点在各节金框里）", say: "要背的点都穿插在各知识点里了：进任意一章，每节一句话下面的金框就是要背的范文、骨架或模板，框头标了题型。学到哪节背哪节，再做可能考题验证。" },
         { keys: ["计组虚拟存储器", "计组虚存"], mode: "ch6", anchor: "ch6-s4", name: "计组第6章 · Cache 与虚拟存储器", say: "计组这里考名词：虚拟存储器是主存与辅存构成的逻辑地址空间，扩容量。带你去第6章④。" },
         { keys: ["os虚拟存储器", "操作系统虚拟存储器", "os虚存"], mode: "os8", name: "OS 第8章 · 虚拟存储", say: "OS 这里考页面置换和缺页处理：FIFO、LRU、OPT 三种换法。带你去第8章。" },
@@ -9685,6 +9889,414 @@ return 0;
           lead.parentElement.insertBefore(d, lead);
           d.appendChild(lead);
         });
+      })();
+    </script>
+    <script>
+      /* 游戏闯关：题库直接抽站内 .ex 原题（不另编题）。
+         玩法借鉴开源 Kahoot 类项目（ClassQuiz 等）的限时答题+连对加分，
+         与 Anki/Leitner 的错题回炉：答错的题本局末尾再考一遍。 */
+      (function () {
+        var wrap = document.getElementById("gameWrap");
+        if (!wrap) return;
+        function $(id) { return document.getElementById(id); }
+        var CHAPTER = { ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章",
+          ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章",
+          os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章",
+          os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章",
+          al4: "算法第4章", al5: "算法第5章", al6: "算法第6章" };
+        function subjOf(mode) { return /^ch/.test(mode) ? "jizu" : /^os/.test(mode) ? "os" : /^al/.test(mode) ? "algo" : ""; }
+        function norm(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+        function cleanClone(el) {
+          var c = el.cloneNode(true);
+          c.querySelectorAll(".badge,.reveal").forEach(function (n) { n.remove(); });
+          c.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+          return c;
+        }
+        function parseAnswer(aText) {
+          var cands = {}, m, re;
+          re = /(?:^|[。；;])\s*(?:答|答案)\s*[:：]?\s*(?:选\s*)?([A-D])(?=[。．：:、，,；;])/g;
+          var head = aText.slice(0, 220);
+          while ((m = re.exec(head))) cands[m[1]] = 1;
+          re = /选\s*([A-D])(?=[。．、，,；;])/g;
+          var head2 = aText.slice(0, 90);
+          while ((m = re.exec(head2))) cands[m[1]] = 1;
+          var keys = Object.keys(cands);
+          return keys.length === 1 ? keys[0] : null;
+        }
+        function parseMcq(qEl, qText, aText) {
+          if (qEl.querySelector("figure,table,pre,img")) return null;
+          var m = qText.match(/(?:^|[^A-Za-z0-9])A[.．、]\s*(.+?)\s*B[.．、]\s*(.+?)\s*C[.．、]\s*(.+?)(?:\s*D[.．、]\s*(.+))?$/);
+          if (!m) return null;
+          var stem = qText.slice(0, m.index + (m[0].charAt(0) === "A" ? 0 : 1)).trim();
+          var opts = [m[1], m[2], m[3], m[4]].filter(function (o) { return o && o.trim(); })
+            .map(function (o) { return o.trim(); });
+          if (stem.length < 4 || opts.length < 3) return null;
+          var ans = parseAnswer(aText);
+          if (!ans || ans.charCodeAt(0) - 65 >= opts.length) return null;
+          return { stem: stem, opts: opts, ans: ans.charCodeAt(0) - 65 };
+        }
+        var bank = [], seen = {};
+        document.querySelectorAll(".ex:not(.source-ex)").forEach(function (ex) {
+          var qEl = ex.querySelector(".q"), aEl = ex.querySelector(".a");
+          var holder = ex.closest('[id$="Wrap"]');
+          if (!qEl || !aEl || !holder) return;
+          var mode = holder.id.replace(/Wrap$/, "");
+          var subj = subjOf(mode);
+          if (!subj || !CHAPTER[mode]) return;
+          var badge = qEl.querySelector(".badge");
+          var priLabel = badge ? norm(badge.textContent) : "练思想·变式";
+          var pri = /可能考|必做/.test(priLabel) ? 2 : /保险/.test(priLabel) ? 0 : 1;
+          var qClone = cleanClone(qEl), aClone = cleanClone(aEl);
+          var qText = norm(qClone.textContent), aText = norm(aClone.textContent);
+          if (qText.length < 6 || aText.length < 2 || seen[qText]) return;
+          seen[qText] = 1;
+          bank.push({ mode: mode, subj: subj, chapter: CHAPTER[mode], pri: pri, priLabel: priLabel,
+            qHTML: qClone.innerHTML, aHTML: aClone.innerHTML, qText: qText,
+            flashOk: aText.length >= 12 && !/^见(上方|上文|判据)/.test(aText),
+            mcq: parseMcq(qEl, qText, aText) });
+        });
+        var entryCount = $("gameEntryCount");
+        if (entryCount) entryCount.textContent = bank.length;
+
+        var settings = { mode: "mcq", subj: "all", pri: "high" };
+        var xp = 0, soundOn = true, audioCtx = null;
+        var S = null; /* 本局状态 */
+
+        function pool() {
+          return bank.filter(function (q) {
+            if (settings.subj !== "all" && q.subj !== settings.subj) return false;
+            return settings.mode === "mcq" ? !!q.mcq : q.flashOk;
+          });
+        }
+        function shuffle(a) {
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+          }
+          return a;
+        }
+        function refreshCounts() {
+          var mcq = 0, flash = 0;
+          bank.forEach(function (q) {
+            if (settings.subj !== "all" && q.subj !== settings.subj) return;
+            if (q.mcq) mcq++;
+            if (q.flashOk) flash++;
+          });
+          $("gMcqCount").textContent = "本池 " + mcq + " 题。";
+          $("gFlashCount").textContent = "本池 " + flash + " 题。";
+        }
+        function refreshXp() {
+          var lv = Math.floor(xp / 500) + 1;
+          $("gLevel").textContent = "Lv." + lv;
+          $("gXpBar").style.width = ((xp % 500) / 5) + "%";
+          $("gXpText").textContent = "经验 " + xp + " · 距 Lv." + (lv + 1) + " 还差 " + (500 - xp % 500);
+        }
+        function beep(freqs) {
+          if (!soundOn) return;
+          try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            freqs.forEach(function (f, i) {
+              var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+              o.type = "sine"; o.frequency.value = f;
+              g.gain.setValueAtTime(0.12, audioCtx.currentTime + i * 0.11);
+              g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.11 + 0.16);
+              o.connect(g); g.connect(audioCtx.destination);
+              o.start(audioCtx.currentTime + i * 0.11);
+              o.stop(audioCtx.currentTime + i * 0.11 + 0.18);
+            });
+          } catch (e) { /* 无声也能玩 */ }
+        }
+        function burst() {
+          var card = $("gCard"), colors = ["#d9a441", "#5e6ad2", "#1e7d46", "#c0392b"];
+          for (var i = 0; i < 18; i++) {
+            var p = document.createElement("span");
+            p.className = "g-particle";
+            p.style.background = colors[i % colors.length];
+            p.style.setProperty("--dx", (Math.random() * 320 - 160) + "px");
+            p.style.setProperty("--dy", (Math.random() * 240 - 170) + "px");
+            card.appendChild(p);
+            (function (el) { setTimeout(function () { el.remove(); }, 900); })(p);
+          }
+        }
+        function stopTimer() { if (S && S.timer) { clearInterval(S.timer); S.timer = null; } }
+        function startTimer() {
+          stopTimer();
+          var bar = $("gTimerBar"), box = $("gTimer");
+          function paint() {
+            bar.style.width = Math.max(0, S.remain / S.totalTime * 100) + "%";
+            box.classList.toggle("low", S.remain <= 10000);
+          }
+          paint();
+          S.timer = setInterval(function () {
+            S.remain -= 100;
+            if (S.remain <= 0) { S.remain = 0; paint(); stopTimer(); onTimeout(); return; }
+            paint();
+          }, 100);
+        }
+        function hud() {
+          var lives = "";
+          for (var i = 0; i < 3; i++) lives += i < S.lives ? "♥" : '<span class="off">♥</span>';
+          $("gLives").innerHTML = lives;
+          var item = S.queue[S.idx];
+          $("gRound").textContent = item && item.retry
+            ? "回炉题 · 还剩 " + (S.queue.length - S.idx) + " 题"
+            : "第 " + (S.idx + 1) + " / " + S.total + " 题";
+          $("gStreak").textContent = S.streak >= 2 ? "连对 ×" + S.streak : "";
+          $("gScore").textContent = S.score + " 分";
+          $("gProgressBar").style.width = Math.min(100, S.idx / Math.max(1, S.queue.length) * 100) + "%";
+        }
+        function meta(q, retry) {
+          var box = $("gMeta"); box.innerHTML = "";
+          [q.chapter, q.priLabel, settings.mode === "mcq" ? "选择题" : "闪卡"].forEach(function (t, i) {
+            var s = document.createElement("span");
+            if (i === 1 && q.pri === 2) s.className = "g-pri";
+            s.textContent = t; box.appendChild(s);
+          });
+          if (retry) {
+            var r = document.createElement("span");
+            r.className = "g-retry"; r.textContent = "错题回炉";
+            box.appendChild(r);
+          }
+        }
+        function actions(list) {
+          var box = $("gActions"); box.innerHTML = "";
+          list.forEach(function (a) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "g-btn" + (a.cls ? " " + a.cls : "");
+            b.textContent = a.label;
+            b.addEventListener("click", a.fn);
+            box.appendChild(b);
+          });
+          return box;
+        }
+        function showQuestion() {
+          var item = S.queue[S.idx], q = item.q;
+          S.answered = false; S.revealed = false;
+          S.totalTime = settings.mode === "mcq" ? 40000 : 75000;
+          S.remain = S.totalTime;
+          meta(q, item.retry);
+          var fb = $("gFeedback"); fb.className = "g-feedback"; fb.textContent = "";
+          var ans = $("gAnswer"); ans.className = "g-answer"; ans.innerHTML = "";
+          var opts = $("gOptions"); opts.innerHTML = "";
+          $("gActions").innerHTML = "";
+          var card = $("gCard");
+          card.classList.remove("g-pop", "g-shake"); void card.offsetWidth; card.classList.add("g-pop");
+          if (settings.mode === "mcq") {
+            $("gQuestion").textContent = q.mcq.stem;
+            q.mcq.opts.forEach(function (text, i) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "g-opt";
+              var letter = document.createElement("span");
+              letter.className = "g-letter"; letter.textContent = "ABCD"[i];
+              var span = document.createElement("span"); span.textContent = text;
+              b.appendChild(letter); b.appendChild(span);
+              b.addEventListener("click", function () { answerMcq(i); });
+              opts.appendChild(b);
+            });
+          } else {
+            $("gQuestion").innerHTML = q.qHTML;
+            actions([{ label: "默答完了，翻答案", cls: "primary", fn: function () { revealFlash(false); } }]);
+          }
+          hud();
+          startTimer();
+          card.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+        function settle(correct, feedbackText) {
+          var item = S.queue[S.idx], q = item.q;
+          S.answered = true;
+          stopTimer();
+          if (!item.retry) {
+            S.firstTotal++;
+            if (correct) S.firstCorrect++;
+          }
+          var gained = 0;
+          if (correct) {
+            S.streak++; S.maxStreak = Math.max(S.maxStreak, S.streak);
+            gained = 100 + Math.round(S.remain / S.totalTime * 50) + Math.min(50, (S.streak - 1) * 10);
+            S.score += gained;
+            beep(S.streak >= 3 ? [660, 880, 1100] : [660, 880]);
+            if (S.streak >= 3) burst();
+          } else {
+            S.streak = 0; S.lives--;
+            if (S.wrong.indexOf(q) < 0) S.wrong.push(q);
+            if (!item.retry) S.queue.push({ q: q, retry: true });
+            beep([240, 170]);
+            var card = $("gCard");
+            card.classList.remove("g-shake"); void card.offsetWidth; card.classList.add("g-shake");
+          }
+          var fb = $("gFeedback");
+          fb.className = "g-feedback show " + (correct ? "ok" : "no");
+          fb.textContent = feedbackText + (correct ? " +" + gained + " 分" : S.lives > 0 ? "，扣一条命，这题稍后回炉" : "，命用完了");
+          var ans = $("gAnswer");
+          ans.innerHTML = q.aHTML; ans.className = "g-answer show";
+          var last = S.lives <= 0 || S.idx + 1 >= S.queue.length;
+          actions([{ label: last ? "看结算 →" : "下一题 →", cls: "primary", fn: next }]);
+          hud();
+          fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+        function answerMcq(i) {
+          if (!S || S.answered) return;
+          var q = S.queue[S.idx].q;
+          var btns = $("gOptions").querySelectorAll(".g-opt");
+          btns.forEach(function (b, j) {
+            b.disabled = true;
+            if (j === q.mcq.ans) b.classList.add("right");
+            else if (j === i) b.classList.add("wrong");
+          });
+          if (i < 0) settle(false, "时间到，正确答案是 " + "ABCD"[q.mcq.ans]);
+          else if (i === q.mcq.ans) settle(true, "答对了");
+          else settle(false, "答错了，正确答案是 " + "ABCD"[q.mcq.ans]);
+        }
+        function revealFlash(timeout) {
+          if (!S || S.revealed || S.answered) return;
+          S.revealed = true;
+          var q = S.queue[S.idx].q;
+          var ans = $("gAnswer");
+          ans.innerHTML = q.aHTML; ans.className = "g-answer show";
+          if (timeout) {
+            stopTimer();
+            var fb = $("gFeedback");
+            fb.className = "g-feedback show no";
+            fb.textContent = "时间到，先看答案，对照完再自评";
+          }
+          actions([
+            { label: "会了 ✓", cls: "good", fn: function () { settle(true, "默对了"); } },
+            { label: "没会 ✕", cls: "bad", fn: function () { settle(false, "没关系，看完讲解回炉再默"); } }
+          ]);
+          ans.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+        function onTimeout() {
+          if (!S || S.answered) return;
+          if (settings.mode === "mcq") answerMcq(-1);
+          else revealFlash(true);
+        }
+        function next() {
+          S.idx++;
+          if (S.lives <= 0 || S.idx >= S.queue.length) endGame();
+          else showQuestion();
+        }
+        function endGame() {
+          stopTimer();
+          $("gamePlay").hidden = true;
+          $("gameEnd").hidden = false;
+          var acc = S.firstTotal ? Math.round(S.firstCorrect / S.firstTotal * 100) : 0;
+          var grade = acc >= 90 ? "S" : acc >= 75 ? "A" : acc >= 60 ? "B" : "C";
+          $("gGrade").textContent = grade;
+          $("gResult").textContent = S.lives <= 0
+            ? "三条命用完了，止步第 " + Math.min(S.idx + 1, S.total) + " 题。错题都在下面，点回去学完再来。"
+            : acc === 100 ? "全对通关，这批题已经拿下了。"
+            : "通关。错题回炉都过了一遍，点下面能回原章再看讲解。";
+          $("gStatScore").textContent = S.score;
+          $("gStatAcc").textContent = acc + "%";
+          $("gStatStreak").textContent = S.maxStreak;
+          $("gStatWrong").textContent = S.wrong.length;
+          var list = $("gWrongList"); list.innerHTML = "";
+          S.wrong.forEach(function (q) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "g-wrong-item";
+            var s = document.createElement("span");
+            s.textContent = (q.mcq && settings.mode === "mcq" ? q.mcq.stem : q.qText).slice(0, 72) + "…";
+            var em = document.createElement("em");
+            em.textContent = q.chapter + " →";
+            b.appendChild(s); b.appendChild(em);
+            b.addEventListener("click", function () { if (window.__goTo) window.__goTo(q.mode); });
+            list.appendChild(b);
+          });
+          xp += S.score; refreshXp();
+          if (grade === "S" || grade === "A") { beep([660, 880, 1100, 1320]); }
+          $("gameEnd").scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+        function startGame() {
+          var p = pool();
+          if (!p.length) { $("gStart").textContent = "这个池子没题，换个科目试试"; return; }
+          $("gStart").textContent = "开始闯关 ▶";
+          var ordered;
+          if (settings.pri === "high") {
+            ordered = shuffle(p.filter(function (q) { return q.pri === 2; }))
+              .concat(shuffle(p.filter(function (q) { return q.pri === 1; })))
+              .concat(shuffle(p.filter(function (q) { return q.pri === 0; })));
+          } else ordered = shuffle(p.slice());
+          var picked = ordered.slice(0, 10);
+          S = { queue: picked.map(function (q) { return { q: q, retry: false }; }),
+            idx: 0, total: picked.length, lives: 3, score: 0, streak: 0, maxStreak: 0,
+            firstCorrect: 0, firstTotal: 0, wrong: [], answered: false, revealed: false,
+            timer: null, remain: 0, totalTime: 1 };
+          $("gameSetup").hidden = true;
+          $("gameEnd").hidden = true;
+          $("gamePlay").hidden = false;
+          beep([520]);
+          showQuestion();
+        }
+        function toSetup() {
+          stopTimer(); S = null;
+          $("gamePlay").hidden = true;
+          $("gameEnd").hidden = true;
+          $("gameSetup").hidden = false;
+          refreshCounts(); refreshXp();
+        }
+        /* 设置区 */
+        function setMode(mode) {
+          settings.mode = mode;
+          $("gModeMcq").setAttribute("aria-pressed", mode === "mcq");
+          $("gModeFlash").setAttribute("aria-pressed", mode === "flash");
+        }
+        $("gModeMcq").addEventListener("click", function () { setMode("mcq"); });
+        $("gModeFlash").addEventListener("click", function () { setMode("flash"); });
+        $("gSubjectChips").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-subj]"); if (!b) return;
+          settings.subj = b.dataset.subj;
+          this.querySelectorAll("[data-subj]").forEach(function (c) {
+            c.setAttribute("aria-pressed", c === b);
+          });
+          refreshCounts();
+        });
+        $("gPriChips").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-pri]"); if (!b) return;
+          settings.pri = b.dataset.pri;
+          this.querySelectorAll("[data-pri]").forEach(function (c) {
+            c.setAttribute("aria-pressed", c === b);
+          });
+        });
+        $("gStart").addEventListener("click", startGame);
+        $("gAgain").addEventListener("click", startGame);
+        $("gChange").addEventListener("click", toSetup);
+        $("gHome").addEventListener("click", function () { if (window.__goTo) window.__goTo("home"); });
+        $("gSound").addEventListener("click", function () {
+          soundOn = !soundOn;
+          this.textContent = soundOn ? "音效开" : "音效关";
+          this.setAttribute("aria-pressed", soundOn);
+        });
+        /* 答案里若有跳章按钮，照常能跳 */
+        wrap.addEventListener("click", function (e) {
+          var b = e.target.closest && e.target.closest("#gAnswer [data-go], #gQuestion [data-go]");
+          if (b && window.__goTo) window.__goTo(b.dataset.go, b.dataset.anchor);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (wrap.hidden || $("gamePlay").hidden || !S) return;
+          if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+          if (!S.answered && settings.mode === "mcq") {
+            var k = e.key.toUpperCase(), i = "ABCD".indexOf(k);
+            if (i < 0 && /^[1-4]$/.test(k)) i = Number(k) - 1;
+            var btns = $("gOptions").querySelectorAll(".g-opt");
+            if (i >= 0 && btns[i]) { btns[i].click(); return; }
+          }
+          if (S.answered && e.key === "Enter") {
+            var nextBtn = $("gActions").querySelector(".g-btn");
+            if (nextBtn) nextBtn.click();
+          }
+        });
+        /* 离开游戏页停表，回来续上；切后台不偷时间 */
+        new MutationObserver(function () {
+          if (!S) return;
+          if (wrap.hidden) stopTimer();
+          else if (!$("gamePlay").hidden && !S.answered) startTimer();
+        }).observe(wrap, { attributes: true, attributeFilter: ["hidden"] });
+        document.addEventListener("visibilitychange", function () {
+          if (!S || wrap.hidden || S.answered) return;
+          if (document.hidden) stopTimer();
+          else if (!$("gamePlay").hidden) startTimer();
+        });
+        refreshCounts(); refreshXp();
       })();
     </script>
 </body>
