@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v83-coverage-check" />
+    <meta name="build-version" content="v85-desktop" />
     <link rel="icon" href="data:," />
     <title>期末复习</title>
     <style>
@@ -4828,6 +4828,71 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         .exam-rows>.exam-row:first-child p{font-size:15.5px}
         .exam-row.trap{margin:8px -8px 2px;padding:12px 8px;
           grid-template-columns:66px minmax(0,1fr)}
+      }
+    </style>
+
+    <style id="v85-desktop">
+      /* ===== v85 电脑界面优化（只动 >=1024px，手机版一字不动）=====
+         ①版心 1240→1320/1440，宽屏不再两边空一大截；
+         ②首页游戏/刷题两条全宽横幅改并排两列，一屏看全入口；
+         ③章节卡正文行宽 47em→54em、图 660→800，卡片右半不再空着；
+         ④刷题选题页改「标签左、选项右」表单式排布，答题区收至 1020 居中、选项两列；
+         ⑤桌面专属 hover 反馈（瓷砖/章节行/胶囊），触屏不触发。 */
+      @media (min-width:1024px){
+        .wrap{max-width:1320px;padding:34px 48px 104px}
+        /* 首页：入口并排 */
+        #homeWrap .home-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+          column-gap:16px;row-gap:16px;align-items:stretch}
+        #homeWrap .ny-head,#homeWrap .home-tiles,#homeWrap .home-how{grid-column:1/-1}
+        #homeWrap .home-tiles{margin-top:8px;gap:16px}
+        #homeWrap .game-entry,#homeWrap .qb-entry{margin-top:0;height:100%}
+        #homeWrap .home-how{margin-top:2px}
+        .home-hero{max-width:880px}
+        .guess-grid{gap:18px}
+        /* 章节页：用满卡片宽度 */
+        section.card,.card{padding:40px 48px}
+        .card p,.intro-plain{max-width:54em}
+        .card p{font-size:17px}
+        .lead{max-width:50em}
+        .fig{max-width:800px}
+        .ch3-head p{max-width:48em}
+        .drill,.practice,.bank-open,.source-card .source-drill{gap:18px}
+        /* 刷题：选题表单式 + 答题居中 */
+        #qbSetup{display:grid;grid-template-columns:150px minmax(0,1fr);
+          column-gap:28px;row-gap:20px;align-items:start;padding:32px 36px}
+        #qbSetup .qb-label{padding-top:11px;margin:0}
+        #qbSetup .qb-presets{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+        #qbSetup .qb-start,#qbSetup .qb-match{grid-column:1/-1}
+        #qbSetup .qb-start{justify-self:start;min-width:300px}
+        #qbRun,#qbEnd{max-width:1020px;margin-left:auto;margin-right:auto}
+        .qb-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .qb-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+        /* 弹层与返回钮：桌面尺寸 */
+        .part-sheet{max-width:880px}
+        .back-fab{right:28px;bottom:28px}
+        .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+      }
+      @media (min-width:1680px){
+        .wrap{max-width:1440px}
+      }
+      @media (min-width:1024px) and (hover:hover) and (pointer:fine){
+        #homeWrap .ny-item.star-item,#homeWrap .game-entry,#homeWrap .qb-entry,
+        .tool-card,.guess-card{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+        #homeWrap .ny-item.star-item:hover{transform:translateY(-2px);
+          box-shadow:0 10px 28px rgba(0,0,0,.07)}
+        #homeWrap .game-entry:hover,#homeWrap .qb-entry:hover{transform:translateY(-2px);
+          box-shadow:0 12px 30px rgba(0,0,0,.12)}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-item{border-radius:14px;
+          transition:background .15s ease}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-item:hover{background:var(--panel)}
+        .tool-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+        .qb-chip,.qt-chip,.route-nav a{transition:background .15s ease,color .15s ease,border-color .15s ease}
+        .qb-chip:hover,.qt-chip:hover{border-color:var(--accent)}
+        .qb-opt:hover,.g-opt:hover{border-color:var(--accent)}
+      }
+      @media (prefers-reduced-motion:reduce){
+        #homeWrap .ny-item.star-item,#homeWrap .game-entry,#homeWrap .qb-entry,
+        .tool-card{transition:none}
       }
     </style>
   </head>
