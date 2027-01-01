@@ -2550,7 +2550,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <h3>考试地图：本章就这三种题型，逐项对上</h3>
           <table class="cmp exam-map">
             <tr><th>题型</th><th>考什么（老师点名 + 作业 / 小测原题）</th><th>在哪学</th></tr>
-            <tr><td>选择</td><td>三态门、系统总线三组、六周期哪两个必有、节拍＝时钟周期、指令周期定义、两种控制器别名与优缺点、字段编码位数、微程序存控存</td><td><a href="#ch3-parts">①</a> <a href="#ch3-cycle">③</a> <a href="#ch3-micro">④</a> <a href="#ch3-ctrl">⑤</a> <a href="#ch3-ex">⑥</a></td></tr>
+            <tr><td>选择</td><td>数据通路定义、三态门、系统总线三组、六周期哪两个必有、节拍＝时钟周期、指令周期定义、两种控制器别名与优缺点、字段编码位数、微程序存控存</td><td><a href="#ch3-parts">①</a> <a href="#ch3-cycle">③</a> <a href="#ch3-micro">④</a> <a href="#ch3-ctrl">⑤</a> <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>名词解释</td><td>微命令与微操作、微指令、微程序（要会写的名词，范文在④，背下来能直接写）</td><td><a href="#ch3-micro">④</a> <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>问答</td><td>CPU 四部分、PC / IR 作用与取指—译码—执行循环、六个工作周期、三级时序、SUB R2,R3 微操作序列</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> <a href="#ch3-cycle">③</a> <a href="#ch3-ex">⑥</a></td></tr>
           </table>
@@ -2560,7 +2560,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <tr><th>考点</th><th>内容</th><th>在这页哪一步</th></tr>
             <tr><td>3.1–3.3 名词三词</td><td>微命令与微操作、微指令、微程序：范文 + 评分词 + 关系句</td><td><a href="#ch3-micro">④</a> 学 + 可能考默写，<a href="#ch3-ex">⑥</a> 自查，<a href="#ch3-memo">⑦</a> 骨架自查</td></tr>
             <tr><td>3.4 六周期与三级时序</td><td>FT/ST/DT/ET/IT/DMAT 判据、三级时序、指令周期定义；作业第12题 MIPS 计算为保险</td><td><a href="#ch3-cycle">③</a> + <a href="#ch3-ex">⑥</a></td></tr>
-            <tr><td>3.5 CPU 与单总线数据通路</td><td>CPU 四部分、三态门、取指—译码—执行、PC/IR、SUB R2,R3 六步、MOV 对照、双/三总线认读</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> + <a href="#ch3-ex">⑥</a></td></tr>
+            <tr><td>3.5 CPU 与单总线数据通路</td><td>CPU 四部分、数据通路定义、三态门、取指—译码—执行、PC/IR、SUB R2,R3 六步、MOV 对照、双/三总线认读</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> + <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>3.6 保险补注</td><td>字段编码位数、两种控制器对比、流水线、控存/微周期/分支、控制方式四种、指令与数据区分</td><td><a href="#ch3-ctrl">⑤</a> 变式/保险折叠里练</td></tr>
           </table>
           <div class="must"><b>过关标准：</b>可能考 17 道闭卷全对、三个名词能默写、⑦五副问答骨架能说全，就算过完第3章。变式 19 道同考点换问法，保险 4 道时间紧可跳。本页只覆盖第3章；微程序设计、双/三总线细节只认读。</div></details>
@@ -2625,7 +2625,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="exam-rows">
           <div class="exam-row"><span class="exam-k">题型</span><p><b>问答为主 + 选择</b>。问答直接问「典型 CPU 包括哪几部分？用四个动词概括」；选择考三态门、系统总线三组，MAR / MDR、PC / IR 成对辨认。</p></div>
           <div class="exam-row"><span class="exam-k">原题出处</span><p>作业第3章<b>第1题</b>（CPU 四部分）、<b>第3题</b>（PC / IR）；小测原题：三态门、系统总线三组。下面直接练可能考题，MAR / MDR 放在低优先级题里。</p></div>
-          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>选择题先圈<b>动词</b>再对部件：<mark class="kw">暂存</mark>→寄存器组、<mark class="kw">算</mark>→ALU、<mark class="kw">指挥 / 产生微命令</mark>→控制器、<mark class="kw">传送</mark>→内部总线；看到<mark class="kw">高阻态 / 避免冲突</mark>→三态门；<mark class="kw">地址 / 数据 / 控制</mark>三组→系统总线；<mark class="kw">下一条</mark>→PC、<mark class="kw">当前条</mark>→IR、存<mark class="kw">地址</mark>→MAR、存<mark class="kw">数据</mark>→MDR。</p></div>
+          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>选择题先圈<b>动词</b>再对部件：<mark class="kw">暂存</mark>→寄存器组、<mark class="kw">算</mark>→ALU、<mark class="kw">指挥 / 产生微命令</mark>→控制器、<mark class="kw">传送</mark>→内部总线；看到<mark class="kw">高阻态 / 避免冲突</mark>→三态门；<mark class="kw">地址 / 数据 / 控制</mark>三组→系统总线；<mark class="kw">下一条</mark>→PC、<mark class="kw">当前条</mark>→IR、存<mark class="kw">地址</mark>→MAR、存<mark class="kw">数据</mark>→MDR；<mark class="kw">数据通路</mark>→数据在寄存器与 ALU 之间传送的路径（CPU 内部），别选系统总线三组线。</p></div>
           <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>问答按「<b>存、算、指、传</b>」分四行写：每行「部件名 + 动词 + 一句作用」，最后补一句三态门防冲突，四部分的分就拿满。类比词（货架、店长、传送带）只帮记，<b>卷面写正名和定义</b>。</p></div>
           <div class="exam-row trap"><span class="exam-k">易错点</span><p>粗分「运算器 + 控制器」和细分为四部分<b>不矛盾</b>，问四部分就写四部分；<b>ALU 只算不存，寄存器只暂存不算</b>，两者合起来才是运算器；PC/IR/MAR/MDR 都是寄存器，别和「寄存器组」重复计数；<mark class="kw">内部总线 ≠ 系统总线</mark>；三态门是开关、由控制器发控制信号决定开哪个；<b>指令译码器在控制器里面</b>认操作码，不属于寄存器组、也不是第五部分；管「选谁」的是选寄存器/芯片的那种选择译码器，别和指令译码器混；PC / IR、MAR / MDR 写反即错。</p></div>
           </div></div>
@@ -2660,10 +2660,11 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <figcaption><b>主干：</b>发送的寄存器 → <b>三态门</b>（同一时刻只开一个发送者）→ <b>内部总线</b>（一拍一个数据）；IR、MAR 在这张图里是接收方，MAR 再把地址送到系统地址总线。运算先入 A、算完落 C、再写回。虚线只画了开三态门的控制信号，其余控制信号省略不画。内部总线 ≠ 系统总线（地址 / 数据 / 控制）。</figcaption>
           </figure>
           <div class="must"><b>判据（这里最容易绕晕，分清三件事）：</b>①<mark class="kw">三态门</mark>是寄存器输出端的开关，<b>控制器发控制信号决定开哪个</b>，开的那个上总线，关着的呈<mark class="kw">高阻态</mark>相当于断开；②<mark class="kw">指令译码器</mark>在<b>控制器里面</b>，认 IR 里的操作码（译码这一步），它<b>不暂存、不属于寄存器组、也不是四部分之外的第五部分</b>；③管「选谁」的是选寄存器/芯片的<b>选择译码器</b>（如第6章 74LS138 选片），和指令译码器是两种东西。问「输出端接什么」选三态门，问「谁对指令译码」选控制器。</div>
+          <div class="must"><b>先认词，后面做题要用：<mark class="kw">数据通路</mark>＝数据在寄存器与 ALU 之间传送的路径。</b>书上 3.2 原话：CPU 分数据部分和控制部分，<b>数据部分即数据通路，包括寄存器和 ALU</b>；控制器（控制部分）向数据通路发控制信号，指挥数据往哪走。说人话：上面图里寄存器经三态门上内部总线、进 ALU、结果落 C 再写回寄存器，<b>这一整套数据走的路就是数据通路</b>，它在 CPU 内部。选择题就这么判：问「数据通路是指」选「<b>数据在寄存器与 ALU 之间传送的路径</b>」；「系统总线的三组线」是 CPU 与主存、I/O 之间楼外的线，「控制信号的集合」是控制器发的口令（控制通路），「主存到外设的通道」是 I/O 通路——这三个都不是数据通路。</div>
           <details class="deep"><summary>深讲：为什么 · 例子 · 易混对照（卡住再看）</summary><h4>为什么 / 怎么来的</h4><p>为什么 CPU 要拆成四部分？因为做一单外卖需要四种角色缺一不可：货架格子暂存（寄存器组）、加工台干活（ALU）、店长发号令（控制器）、传送带搬运（内部总线）。粗分说「运算器+控制器」，细分为四部分并不矛盾：服务运算的寄存器（通用寄存器、ACC、暂存器 A/C）与 ALU 在运算器一侧，PC/IR 是控制类寄存器、MAR/MDR 是访存接口，所以第3章干脆把所有寄存器单列为「寄存器组」，不硬塞进某一侧。单总线一拍只能传一个数据，所以每个寄存器输出端要接三态门，轮到谁谁才上总线，避免撞车。</p><h4>走个例子</h4><p>走一遍取指：PC 把地址送上总线进 MAR（三态门只开 PC 的），主存把指令送回 MDR，再进 IR。每一拍总线上只有一个发送者，这就是三态门存在的理由：不送时呈高阻态，相当于从总线上断开。</p><h4>易混对照</h4><div class="vs"><div class="vs-row"><div class="vs-cell"><b>PC</b>：下一条指令的地址（书签）</div><div class="vs-cell"><b>IR</b>：当前正在执行的指令（手里的外卖单）</div></div><div class="vs-row"><div class="vs-cell"><b>MAR</b>：存要访问的地址</div><div class="vs-cell"><b>MDR</b>：存读出/要写入的数据</div></div></div><p class="selfcheck">自查：指令译码器在哪、干什么？谁决定开哪个三态门？（答：指令译码器在控制器里面，认 IR 的操作码，不暂存、不属于寄存器组；开哪个三态门由控制器发的控制信号决定，选寄存器/芯片的是选择译码器。）</p></details>
           <details class="more"><summary>认读补充：CPU五功能 · 主要寄存器名字</summary>
           <p><b>CPU五功能</b>（选择认读，不用当判据背）：指令控制、操作控制、时间控制、数据加工、处理中断。</p>
-          <p><b>主要寄存器只记名字：</b>PC 程序计数器、IR 指令寄存器、MAR（地址寄存器）、MDR（数据寄存器）、ACC 累加器。数据通路就是数据在寄存器与 ALU 之间传送的路径。寄存器只到名称级，不背每个寄存器的详细用途。</p>
+          <p><b>主要寄存器只记名字：</b>PC 程序计数器、IR 指令寄存器、MAR（地址寄存器）、MDR（数据寄存器）、ACC 累加器。寄存器只到名称级，不背每个寄存器的详细用途。</p>
           </details>
           <div class="bank-open" id="ch3-parts-bank"><h3 class="bank-phase">★ 可能考 3 道 · 先练这一批（直接做）</h3>
             <h3 class="bank-kp">3.5 CPU微操作与单总线数据通路（3道）</h3>
@@ -2750,12 +2751,13 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="sec-head"><h2>② 指令怎么跑：SUB R2,R3 一步步走</h2></div>
           <div><span class="badge b-star">★ 必做</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>这条 SUB 干完共六拍：<b>前三拍拿外卖单（取指），后三拍照着做（执行）</b>。单总线一拍只传一个数据，所以要分拍走（换一条指令，执行拍数会变，如 MOV 只需一拍）。</div>
+          <div class="must" style="margin-top:14px"><b>这一节走的路，名字叫<mark class="kw">单总线数据通路</mark>。</b>拆开看：<b>数据通路</b>＝数据在寄存器与 ALU 之间传送的路径（①刚认过）；<b>单总线</b>＝这条路径靠的是 <b>CPU 内部只有一条内部总线</b>，所有寄存器和 ALU 都挂在它上面，所以一拍只能传一个数据。它说的不是楼外那组系统总线（地址 / 数据 / 控制，CPU 与主存、I/O 之间）；后面说的双总线、三总线，也是说 CPU 内部数据通路有几条总线。下面六拍数据走的路，就是这条单总线数据通路。</div>
           <p class="goal" style="margin-top:14px"><b>先说清符号，不然这张图没法看：</b></p>
           <div class="sym-legend" aria-label="微操作符号说明：括号、箭头、暂存器A和C、方括号">
             <div><b>(PC) 括号＝盒子里的数</b><br>PC 是盒子名（寄存器）；PC 里存着 2000H 时，(PC) 就是 2000H 这个数。箭头右边没括号的 MAR，是要接收的盒子。</div>
             <div><b>→ 箭头＝抄送</b><br>把左边的数抄到右边盒子里，盖掉右边原来的旧数；左边盒子里的原数还在，没被搬走。</div>
             <div><b>A、C＝ALU 旁的临时小盒</b><br>A 先放被减数（进加工台之前），C 先放算完的结果（写回之前）；取指时 C 还临时放 PC+1。它们不是 R2、R3 那种存操作数的格子。</div>
-            <div><b>主存[MAR] 方括号＝按地址取格子</b><br>MAR 里存的是 2000H，就去主存 2000H 那一格，把里面存的指令取出来。</div>
+            <div><b>M[MAR] 方括号＝按地址取格子，M 就是主存</b><br>M 是主存的代号（书上图3.2 就标「主存 M」），M[MAR] 和「主存[MAR]」是同一写法。MAR 里存的是 2000H，就去主存 2000H 那一格，把里面存的指令取出来，送进 MDR。</div>
             <div class="sym-read"><b>照着读两句：</b>① (PC)→MAR 读作「把 PC 里存的地址抄送到 MAR」；⑤ (A)−(R3)→C 读作「A 里的数减 R3 里的数，结果放进 C」。</div>
           </div>
 <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：SUB R2,R3 六拍微操作：取指三拍与执行三拍"><svg viewBox="0 0 560 272" role="img" aria-label="SUB R2,R3 六拍微操作：取指三拍与执行三拍"><defs><marker id="fga-ch3-dp" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-lab" x="24" y="34" text-anchor="start">取指 FT</text><text class="f-s" x="120" y="34" text-anchor="start">每条指令都一样：抄地址、取指令、交 IR</text><rect class="f-box" x="24" y="48" width="164" height="62" rx="11"/><text class="f-t" x="106.0" y="75.0" text-anchor="middle">① (PC)→MAR</text><text class="f-s" x="106.0" y="100.0" text-anchor="middle">PC+1 的结果先放 C</text><rect class="f-box" x="198" y="48" width="164" height="62" rx="11"/><text class="f-t" x="280.0" y="75.0" text-anchor="middle">② (C)→PC</text><text class="f-s" x="280.0" y="100.0" text-anchor="middle">主存[MAR]→MDR</text><rect class="f-box" x="372" y="48" width="164" height="62" rx="11"/><text class="f-t" x="454.0" y="75.0" text-anchor="middle">③ (MDR)→IR</text><text class="f-s" x="454.0" y="100.0" text-anchor="middle">译码看懂</text><path class="f-arr" d="M190 79 L194 79" marker-end="url(#fga-ch3-dp)"/><path class="f-arr" d="M364 79 L368 79" marker-end="url(#fga-ch3-dp)"/><text class="f-warm-t" x="24" y="150" text-anchor="start">执行 ET</text><text class="f-s" x="120" y="150" text-anchor="start">单总线一拍只传一个数据，两个操作数分拍走</text><rect class="f-box f-warm" x="24" y="164" width="164" height="62" rx="11"/><text class="f-t" x="106.0" y="191.0" text-anchor="middle">④ (R2)→A</text><text class="f-s" x="106.0" y="216.0" text-anchor="middle">被减数先放 A</text><rect class="f-box f-warm" x="198" y="164" width="164" height="62" rx="11"/><text class="f-t" x="280.0" y="191.0" text-anchor="middle">⑤ (A)−(R3)→C</text><text class="f-s" x="280.0" y="216.0" text-anchor="middle">结果先放 C</text><rect class="f-box f-warm" x="372" y="164" width="164" height="62" rx="11"/><text class="f-t" x="454.0" y="191.0" text-anchor="middle">⑥ (C)→R2</text><text class="f-s" x="454.0" y="216.0" text-anchor="middle">写回 R2</text><path class="f-arr" d="M190 195 L194 195" marker-end="url(#fga-ch3-dp)"/><path class="f-arr" d="M364 195 L368 195" marker-end="url(#fga-ch3-dp)"/><text class="f-s" x="280" y="256" text-anchor="middle">口诀：抄地址、取指令、交外卖单；被减数先入 A、算完落 C、写回 R2</text></svg></button><figcaption><b>看图记：</b>六拍照顺序默：取指<b>①PC→MAR ②主存→MDR ③MDR→IR</b>；执行<b>④被减数入 A ⑤相减落 C ⑥写回</b>。</figcaption></figure>
@@ -2765,7 +2767,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="exam-rows">
           <div class="exam-row"><span class="exam-k">题型</span><p><b>问答写微操作序列</b>为主：给一条指令（如 SUB R2,R3），写取指 + 执行的微操作；选择变式考 MOV 对照、数据通路定义，双 / 三总线只作保险认读。</p></div>
           <div class="exam-row"><span class="exam-k">原题出处</span><p>作业第3章<b>第5题</b>（SUB R2,R3 微操作序列）、<b>第3题</b>（循环过程 + PC / IR）。下面直接练可能考题；MOV 对照、数据通路放在低优先级题里。</p></div>
-          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>题面出现<mark class="kw">单总线 + 运算指令</mark>，立刻套路：<mark class="kw">一拍只传一个数据</mark>→一个操作数先入暂存器 A、结果先落 C、再写回；<mark class="kw">传送指令</mark>（MOV）→一拍直达不经 ALU；<mark class="kw">取指</mark>三步每条指令都一样，不随指令变。</p></div>
+          <div class="exam-row"><span class="exam-k">认词 · 套路</span><p>题面出现<mark class="kw">单总线 + 运算指令</mark>，立刻套路：<mark class="kw">一拍只传一个数据</mark>→一个操作数先入暂存器 A、结果先落 C、再写回；<mark class="kw">传送指令</mark>（MOV）→一拍直达不经 ALU；<mark class="kw">取指</mark>三步每条指令都一样，不随指令变；问<mark class="kw">数据通路</mark>→选「数据在寄存器与 ALU 之间传送的路径」，系统总线三组线、控制信号集合都是干扰项。</p></div>
           <div class="exam-row"><span class="exam-k">怎么答拿分</span><p>分「取指 / 执行」两段、<b>编号写六步</b>，每步写箭头式（如 (PC)→MAR）；最后补理由句：「单总线一拍只传一个数据、每拍只开一个三态门，所以两个操作数必须分拍」。步骤顺序对、A / C 两级暂存不漏，就是满分写法。</p></div>
           <div class="exam-row trap"><span class="exam-k">易错点</span><p><mark class="kw">被减数先放 A</mark>，先入减数方向就反了；结果不能直接写回 R2（那一拍总线被 R3 占着，必须先落 C）；PC+1 先落 C、下一拍才回 PC；MOV 别套 A / C 多写两步。</p></div>
           </div></div>
@@ -2790,7 +2792,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           </div>
           <p class="mnemonic"><b>口诀：抄地址、取指令、交外卖单；被减数先入 A、算完落 C、写回 R2。</b>六拍的微操作序列照这个顺序默。</p>
           <h3>对照：MOV R1,R2 为什么只要一拍？</h3>
-          <p><span class="mono">MOV R1,R2</span> 是传送类：<span class="mono">R2_OUT、CP_R1</span> 一拍直达，不经 ALU。SUB 是运算类，必须经 A、C 两级暂存共三拍。记住：<b>传送一拍直达，运算经 A 入、C 出</b>。</p>
+          <p><span class="mono">MOV R1,R2</span> 是传送类，一拍直达、不经 ALU，<b>卷面写 <span class="mono">R2out、R1in</span> 就够，不用画箭头</b>。为什么：这两个是控制器发的控制信号名，<b>out＝开这个寄存器的三态门、把数送上内部总线</b>（R2out：R2 送出），<b>in＝让这个寄存器在这一拍把总线上的数收下打入</b>（R1in：R1 收下）——谁送、谁收已经写在信号名里，箭头是多余的。箭头式 <span class="mono">(R2)→R1</span> 说的是同一件事（数据从哪到哪），帮你理解；题目问微操作 / 控制信号序列时，按信号式 <span class="mono">R2out、R1in</span> 写。书上图3.2 和上面动画里标成 <span class="mono">R2_OUT、CP_R1</span>，是同一类信号的另一种标法：<span class="mono">_OUT＝out</span>（送上总线）、<span class="mono">CP_＝in</span>（收下打入），认得就行，卷面写哪种都指同一个动作。SUB 是运算类，必须经 A、C 两级暂存共三拍。记住：<b>传送一拍直达，运算经 A 入、C 出</b>。</p>
           <h3>循环过程（作业第3章第3题）</h3>
           <p>计算机运行程序遵循 <b>取指 → 译码 → 执行</b> 的循环，周而复始（教材 3.1.3 就这么写）。<b>PC 管「下一条」</b>：存放下一条指令的地址，每取完一条自动递增，保证顺序执行；<b>IR 管「当前条」</b>：存放当前正在执行的指令，供控制器内的指令译码器译码、发出控制信号。写反即错。</p><p><b>别被第1章的叫法绕晕：</b>第1章把中间这一步叫「分析阶段」，第3章叫「译码」，书里明说译码「或称为分析指令」——同一步、两个名字。第3章的题（作业第3题）按书答<b>取指→译码→执行</b>。</p>
           <details class="more"><summary>认读：双 / 三总线（结构细节不考）</summary>
