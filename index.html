@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="build-version" content="v37-exam-fold" />
+    <meta name="build-version" content="v41-stable-sheet" />
     <link rel="icon" href="data:," />
     <title>期末复习</title>
     <style>
@@ -2135,6 +2135,35 @@ body.fig-open .v32-tools{display:none!important}
           to{transform:translate(-50%,-50%) scale(1);opacity:1}}
       }
     </style>
+    <style id="v41-stable-sheet">
+      /* v41：点「怎么考」概念不许被顶上去。居中弹层一旦变高就会重新居中、
+         整块上跳；所以展开前先把顶边钉在原位（JS 量好位置再加这个类），
+         弹层只向下长高、占满下方界面，概念和按钮纹丝不动。
+         收起也不缩回去，避免来回弹；关掉重开才恢复居中。 */
+      .part-sheet.sheet-pinned{transform:translateX(-50%);max-height:none;animation:none;
+        transition:height .48s cubic-bezier(.22,1,.36,1)}
+      @media (prefers-reduced-motion: reduce){
+        .part-sheet.sheet-pinned{transition:none}
+      }
+    </style>
+    <style id="v42-exam-direct">
+      /* v42：概念讲解不用再点「怎么考」——界面本来简洁，打开就直接摊开：
+         可能考例题在最上、考法五格紧跟；只有不简洁的（低优先级题、答案、
+         原题弹题）才留二级按钮折叠。没有展开跳动，概念位置纹丝不动。 */
+      .exam-direct{margin-top:18px}
+      .exam-direct-head{display:flex;align-items:baseline;justify-content:space-between;
+        gap:12px;margin-bottom:2px}
+      .exam-direct-head b{color:var(--accent);font-size:17px;font-weight:800}
+      .exam-direct-head span{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
+      .exam-direct .pd-exam{margin-top:12px}
+      .exam-direct>.pd-exam:first-child{margin-top:0}
+      @media (prefers-reduced-motion: no-preference){
+        .exam-direct>.sheet-ex{animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+        .exam-direct>.sheet-ex:nth-of-type(2){animation-delay:.06s}
+        .exam-direct>.sheet-ex:nth-of-type(3){animation-delay:.12s}
+        .exam-direct>.sheet-ex:nth-of-type(4){animation-delay:.18s}
+      }
+    </style>
 </head>
   <body>
     <div class="wrap">
@@ -2174,7 +2203,7 @@ body.fig-open .v32-tools{display:none!important}
             <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。金底是大题章。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-write">要写</span> 考试亲手写的名词、简答、伪代码骨架；<span class="badge b-var">练思想·变式</span> 同考点换问法，只看关键行；<span class="badge b-ins">保险</span> 低概率，时间紧跳过。</p>
             <p>刷法：先只做 ★ 和可能考，做错回看对应判据；最后扫速记，能闭卷说出为什么才算过关。</p>
-            <p><b>怎么点：</b>动画先播放走完一遍，也可点任意一拍单独看；图里的部件块、文中带点线的概念词、名词卡都能点，讲解在屏幕中间弹出（像什么、干什么），讲解里点「★ 怎么考？」看相关例题（高优先级直接显示、低优先级折叠）；「原题出处」直接是按钮，点开就是原题（标了优先级），不用上下滑找；配图点一下放大。题目先自己做，再点开答案。</p>
+            <p><b>怎么点：</b>动画先播放走完一遍，也可点任意一拍单独看；图里的部件块、文中带点线的概念词、名词卡都能点，讲解在屏幕中间弹出（像什么、干什么），不用再点按钮：相关例题直接跟在讲解下面（可能考题在最上、低优先级折叠成二级按钮）；「原题出处」直接是按钮，点开就是原题（标了优先级），不用上下滑找；配图点一下放大。题目先自己做，再点开答案。</p>
           </div>
         </section>
 
@@ -6081,12 +6110,44 @@ void backtrack(int k) {
         if(!el||!el.focus)return;
         try{el.focus({preventScroll:true});}catch(e){el.focus();}
       }
+      /* v41 稳定展开：点答案/低优先级等二级按钮前，先把弹层顶边钉在
+         当前位置，只向下长高占满下方——概念和按钮不被重新居中顶上去。
+         收起不缩回（免得来回弹），关掉或重开时 unpin 恢复居中。 */
+      function pinSheet(sheet){
+        if(!sheet || sheet.classList.contains("sheet-pinned")) return;
+        var r = sheet.getBoundingClientRect();
+        sheet.style.top = r.top + "px";
+        sheet.style.height = r.height + "px";
+        sheet.classList.add("sheet-pinned");
+        void sheet.offsetHeight; /* 先落定当前高度，向下长高才有过渡 */
+        sheet.style.height = "calc(100dvh - " + Math.round(r.top) +
+          "px - max(12px, var(--bottom-padding, 0px)))";
+      }
+      function unpinSheet(sheet){
+        if(!sheet) return;
+        sheet.classList.remove("sheet-pinned");
+        sheet.style.top = ""; sheet.style.height = ""; sheet.style.transform = "";
+      }
+      function revealInSheet(sheet, el){
+        /* 平时零滚动：展开内容就在按钮下方。只在长高后仍几乎看不见时，
+           才在弹层内轻轻滚一点点，不把概念一把推走。 */
+        if(!sheet || !el) return;
+        setTimeout(function(){
+          if(sheet.hidden || el.hidden) return;
+          var sr = sheet.getBoundingClientRect(), er = el.getBoundingClientRect();
+          var visible = sr.bottom - er.top;
+          if(visible >= 150) return;
+          var reduce = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          sheet.scrollBy({ top: 230 - visible, behavior: reduce ? "auto" : "smooth" });
+        }, 500);
+      }
       function closePartSheet() {
         if (!sheetOpen) return;
         sheetOpen = false;
         $("partSheet").hidden = true;
         $("partSheetBackdrop").hidden = true;
-        $("partSheet").style.transform = "";
+        unpinSheet($("partSheet"));
         document.body.classList.remove("sheet-lock");
         document.documentElement.style.overflow = "";
         focusNoScroll(lastTrigger);
@@ -6098,6 +6159,7 @@ void backtrack(int k) {
         lastTrigger = trigger || null;
         $("partDetail").innerHTML = html;
         sheetOpen = true;
+        unpinSheet($("partSheet")); /* 新概念重新居中，不继承上一个的钉位 */
         $("partSheetBackdrop").hidden = false;
         $("partSheet").hidden = false;
         $("partSheet").scrollTop = 0;
@@ -6120,7 +6182,9 @@ void backtrack(int k) {
         grip.addEventListener("pointermove", function(e){
           if (y0 === null) return;
           var dy = Math.max(0, e.clientY - y0);
-          $("partSheet").style.transform = "translate(-50%, calc(-50% + " + dy + "px))";
+          $("partSheet").style.transform = $("partSheet").classList.contains("sheet-pinned")
+            ? "translate(-50%," + dy + "px)"
+            : "translate(-50%, calc(-50% + " + dy + "px))";
         });
         function end(e){
           if (y0 === null) return;
@@ -6131,9 +6195,10 @@ void backtrack(int k) {
         grip.addEventListener("pointerup", end);
         grip.addEventListener("pointercancel", end);
       })();
-      /* v37 概念讲解「怎么考」折叠：点开先看考法（部件五格），再给站内
-         现成例题——按概念词匹配、按优先级排序，高优先级直接显示、
-         低优先级折叠；答案再折一层。题目全部取自页面已有练习，不新编。 */
+      /* v42 概念讲解直接摊开「怎么考」：不再设折叠按钮，打开讲解就看到
+         站内现成例题——按概念词匹配、按优先级排序，可能考题在最上、
+         考法五格紧跟；只有低优先级题和答案留二级按钮折叠。
+         题目全部取自页面已有练习，不新编。 */
       var examFoldSeq = 0;
       function examTokens(name) {
         return String(name).split(/[\s\/、·≠=+＋（）()：:，,；;「」【】与]+/)
@@ -6200,10 +6265,10 @@ void backtrack(int k) {
         return '<div class="sheet-ex-q">' + clean(q.innerHTML) + "</div>" +
           '<div class="sheet-ex-a" hidden>' + clean(a.innerHTML) + "</div>";
       }
-      function examFoldHTML(name, ctxEl, rowsHTML) {
+      function examDirectHTML(name, ctxEl, rowsHTML) {
         var picked = pickExamQuestions(name, ctxEl), pool = picked.pool;
         if (!pool.length && !rowsHTML) return "";
-        var id = "ef" + (++examFoldSeq);
+        var id = "ed" + (++examFoldSeq);
         /* 按优先级排序：可能考/必做直接显示，变式/保险折叠，不再换一题 */
         var ranked = pool.map(function (ex, i) {
           var bd = exBadge(ex);
@@ -6228,35 +6293,30 @@ void backtrack(int k) {
             ' 道（变式/保险）▾</button><div class="qpop-low-panel" id="' + lid + '" hidden>' +
             lo.map(exBlock).join("") + "</div></div>";
         }
-        return '<div class="exam-fold">' +
-          '<button type="button" class="exam-fold-btn" data-exam-fold="' + id + '" aria-expanded="false" aria-controls="' + id + '">' +
-          '<span>★ 怎么考？</span><span class="exam-fold-hint">点开看例题（按优先级排）▾</span></button>' +
-          '<div class="exam-fold-panel" id="' + id + '" hidden>' +
-          hi.map(exBlock).join("") + lowHTML +
-          (rowsHTML || "") +
-          "</div></div>";
+        /* 重要的放上面、直接显示：可能考例题最重要，先做题；考法五格
+           紧跟其后（认词/怎么答/易错对完题再看）；低优先级折叠垫底。
+           只有例题时给一行小标题；只有五格时五格自带标题，不重复。 */
+        var head = hi.length
+          ? '<div class="exam-direct-head"><b>★ 怎么考</b>' +
+            '<span>先做可能考题，再看考法</span></div>'
+          : "";
+        return '<div class="exam-direct">' + head +
+          hi.map(exBlock).join("") +
+          (rowsHTML || "") + lowHTML +
+          "</div>";
       }
       document.addEventListener("click", function (e) {
         if (!e.target.closest) return;
-        var fb = e.target.closest(".exam-fold-btn");
-        if (fb) {
-          var panel = document.getElementById(fb.dataset.examFold);
-          if (!panel) return;
-          var open = panel.hidden;
-          panel.hidden = !open;
-          fb.setAttribute("aria-expanded", open ? "true" : "false");
-          fb.querySelector(".exam-fold-hint").textContent = open ? "收起 ▴" : "点开看例题（按优先级排）▾";
-          if (open) fb.scrollIntoView({ block: "start",
-            behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-          return;
-        }
         var rb = e.target.closest(".sheet-ex-reveal");
         if (rb) {
           var ans = rb.closest(".sheet-ex").querySelector(".sheet-ex-a");
           var show = ans.hidden;
+          var rSheet = rb.closest(".part-sheet");
+          if (show) pinSheet(rSheet); /* 答案展开同样只占下方，不顶走题目 */
           ans.hidden = !show;
           rb.setAttribute("aria-expanded", show ? "true" : "false");
           rb.textContent = show ? "收起答案＋为什么 ▴" : "做完点开答案＋为什么 ▾";
+          if (show) revealInSheet(rSheet, ans);
           return;
         }
       });
@@ -6438,6 +6498,7 @@ void backtrack(int k) {
         qOpen = false;
         $("qSheet").hidden = true;
         $("qSheetBackdrop").hidden = true;
+        unpinSheet($("qSheet"));
         if ($("partSheet").hidden) {
           document.body.classList.remove("sheet-lock");
           document.documentElement.style.overflow = "";
@@ -6467,6 +6528,7 @@ void backtrack(int k) {
         $("qDetail").innerHTML = '<div class="sheet-kicker">原题 · 点开就做</div>' +
           '<h3 class="sheet-title">' + esc(label) + "</h3>" + body;
         qOpen = true;
+        unpinSheet($("qSheet")); /* 新题重新居中 */
         $("qSheetBackdrop").hidden = false;
         $("qSheet").hidden = false;
         $("qSheet").scrollTop = 0;
@@ -6490,9 +6552,12 @@ void backtrack(int k) {
           var panel = document.getElementById(lb.dataset.qlow);
           if (!panel) return;
           var open = panel.hidden;
+          var lSheet = lb.closest(".part-sheet");
+          if (open) pinSheet(lSheet); /* 弹层内展开只占下方；页面里无弹层则无事 */
           panel.hidden = !open;
           lb.setAttribute("aria-expanded", open ? "true" : "false");
           lb.textContent = lb.textContent.replace(open ? "▾" : "▴", open ? "▴" : "▾");
+          if (open) revealInSheet(lSheet, panel);
         }
       });
       /* 章节里的原题出处行：换成弹题按钮（等练习题都渲染完再找题标优先级） */
@@ -6532,7 +6597,7 @@ void backtrack(int k) {
           '<p class="sheet-sub">' + esc(p.verb) + '</p>' +
           "<div>" + p.text + "</div>" +
           '<div class="pd-row"><span class="pd-k">像什么：</span>' + p.analogy + "</div>" +
-          examFoldHTML(p.name, ctxEl, rows);
+          examDirectHTML(p.name, ctxEl, rows);
       }
       function showPart(p, trigger) {
         document.querySelectorAll(".svg-node").forEach(function (g) {
@@ -6547,7 +6612,7 @@ void backtrack(int k) {
           .map(function(c){return c.outerHTML;}).join("");
         return '<div class="sheet-kicker">名词讲解</div><h3 class="sheet-title">' +
           esc(title) + "</h3>" + (body || "<p>" + esc(term.textContent.trim()) + "</p>") +
-          examFoldHTML(title, term);
+          examDirectHTML(title, term);
       }
       function kwHTML(kw) {
         var text = kw.textContent.trim();
@@ -6569,7 +6634,7 @@ void backtrack(int k) {
         return '<div class="sheet-kicker">' + (trap ? "易错点" : "概念讲解") + '</div>' +
           '<h3 class="sheet-title">' + esc(text) + '</h3>' +
           '<div class="sheet-context">' + ctxHTML + "</div>" +
-          examFoldHTML(text, kw);
+          examDirectHTML(text, kw);
       }
       function stationHTML(st) {
         var b = st.querySelector("b"), sm = st.querySelector("small");
@@ -6580,7 +6645,7 @@ void backtrack(int k) {
           esc(stName) + "</h3>" +
           (sm ? '<p class="sheet-sub">' + esc(sm.textContent.trim()) + "</p>" : "") +
           (cap && cap.textContent.trim() ? '<div class="sheet-context">' + cap.innerHTML + "</div>" : "") +
-          examFoldHTML(stName, st);
+          examDirectHTML(stName, st);
       }
       function conceptTarget(node) {
         if (!node || !node.closest) return null;
