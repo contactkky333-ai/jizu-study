@@ -4791,6 +4791,45 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         .crumb,.route-nav,.back-fab,.qtype-bar{display:none}
       }
     </style>
+    <style id="v70-exam-head">
+      /* ===== v70「考试怎么考」层级 =====
+         原来通用标题最大、这节的考法结论是小号灰字，五五行同等权重。
+         改：结论升为大标题（最重点字最大、最靠前），「★ 考试怎么考」
+         降为小号蓝标签；头部浅蓝带给这块一个扫读身份，和白卡题目/图分开；
+         题型行正文略放大；易错点整行浅红块，不再只有标签红。
+         颜色仍只用黑白灰+蓝+易错红，内容与顺序一字不动。 */
+      .exam-box{padding:0 20px 14px}
+      .exam-box .exam-head{flex-direction:column;align-items:flex-start;gap:4px;
+        margin:0 -20px;padding:16px 20px 14px;background:var(--accent-soft);
+        border-radius:16px 16px 0 0}
+      .exam-head b{color:var(--accent);font-size:12.5px;font-weight:700;
+        letter-spacing:.1em;line-height:1.4}
+      .exam-head span{color:var(--ink);font-size:20px;font-weight:750;
+        line-height:1.42;letter-spacing:-.01em}
+      .pd-exam .exam-head{flex-direction:column;align-items:flex-start;gap:3px;
+        padding:14px 16px 6px}
+      .pd-exam .exam-head b{font-size:12.5px}
+      .pd-exam .exam-head span{font-size:17px}
+      .exam-k{color:var(--ink);font-size:13.5px;font-weight:700;
+        letter-spacing:.03em;padding-top:3px}
+      .exam-rows>.exam-row:first-child p{font-size:16px;line-height:1.72}
+      .exam-row.trap{background:var(--k-trap-bg);border-top:0;border-radius:12px;
+        margin:8px -12px 2px;padding:13px 12px;
+        grid-template-columns:84px minmax(0,1fr)}
+      .pd-exam .exam-row.trap{margin:6px 8px 10px;padding:12px 8px;
+        grid-template-columns:84px minmax(0,1fr)}
+      @media (max-width:560px){
+        .pd-exam .exam-row.trap{grid-template-columns:64px minmax(0,1fr)}}
+      @media (max-width:640px){
+        .exam-box{padding:0 15px 12px}
+        .exam-box .exam-head{margin:0 -15px;padding:14px 15px 12px;
+          border-radius:15px 15px 0 0}
+        .exam-head span{font-size:18.5px}
+        .exam-rows>.exam-row:first-child p{font-size:15.5px}
+        .exam-row.trap{margin:8px -8px 2px;padding:12px 8px;
+          grid-template-columns:66px minmax(0,1fr)}
+      }
+    </style>
   </head>
   <body>
     <div class="wrap">
