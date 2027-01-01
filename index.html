@@ -2442,7 +2442,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
 @media (max-width:560px){.source-card .source-drill .ex{box-shadow:3px 3px 0 var(--accent-soft);padding:14px}.source-code{font-size:12.5px}}
 </style>
     <style id="mem-inline">
-      /* ★ 要背：穿插在各知识点里（每节一句话下方金框，框头标题型） */
+      /* ★ 要背：穿插在各知识点里（每节一句话下方蓝框，框头标题型） */
       .mem{background:var(--amber-bg);border:2px solid var(--amber);border-radius:16px;
         padding:14px 16px;margin:14px 0}
       .mem-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
@@ -2594,10 +2594,8 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
     </style>
 </style>
     <style id="v55-backbone-color">
-      /* v55 重点主干颜色区分（全站统一语义色）：
-         紫＝主干词（定义骨架、必须写出的词） 青＝关系/流程（对应、组成、→）
-         橙＝数字/公式/限定条件（必、只、至少、=） 红＝易错否定（不是、不能、别）
-         金＝要背/要写框与速背主干链。加粗不再是白色一片。 */
+      /* v55 语义色打标（配色已由 v59 收敛为蓝＝主干/要背、红＝易错，
+         关系/数字为黑字加粗；此处变量为历史层，以 v59 为准） */
       :root{
         --k-main:#5b4bc4; --k-main-bg:#eeebff;
         --k-rel:#0b7285;  --k-rel-bg:#e0f2f5;
@@ -2648,7 +2646,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         border-radius:4px;padding:0 4px}
       .trap mark.kw,.exam-row.trap mark.kw{background:var(--k-trap-bg);color:var(--k-trap)}
       .exam-row.trap b{color:var(--k-trap);text-decoration-color:var(--k-trap-bg)}
-      /* 要背金框：金边金底，和普通紫框分开 */
+      /* 要背蓝框：金边金底，和普通紫框分开 */
       .mem{border:2px solid var(--k-gold-solid);background:var(--k-gold-bg)}
       .mem-k{background:var(--k-gold-solid);color:#1d1503}
       .mem-type{border-color:var(--k-gold-solid);color:var(--k-gold)}
@@ -2923,7 +2921,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
     <style id="v58-apple">
       /* v58 苹果官网式：开放画布 + #f5f5f7 大面瓷砖 + 大标题大留白 + 毛玻璃导航。
          主干第一眼：首页只剩标题/三科/优先级一行，说明折叠；
-         章节页一句话放大成主干陈述，金框速背紧随，考试地图/深讲/变式降为第二层。
+         章节页一句话放大成主干陈述，蓝框速背紧随，考试地图/深讲/变式降为第二层。
          覆盖不删：所有内容保留，只是层级和密度重排。 */
       :root{
         --bg:#fbfbfd; --panel:#ffffff; --tile:#f5f5f7; --ink:#1d1d1f; --muted:#6e6e73;
@@ -3124,7 +3122,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         border-radius:0;vertical-align:baseline}
       @media (max-width:640px){.oneline{font-size:19.5px}}
       .goal{font-size:14.5px;color:var(--muted);line-height:1.7}
-      /* 要背金框：紧随主干，速背链放大 */
+      /* 要背蓝框：紧随主干，速背链放大 */
       .mem{background:var(--k-gold-bg);border:1px solid var(--gold-line);
         border-radius:22px;padding:26px 28px;margin:24px 0}
       @media (max-width:640px){.mem{padding:22px 20px}}
@@ -3193,6 +3191,124 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         .home-how{border:0}
       }
     </style>
+
+    <style id="v59-wide-twocolor">
+      /* v59 电脑版铺满 + 颜色收敛：
+         桌面不再 1024px 居中窄栏，整幅铺开，靠多列排布用满宽度；
+         颜色只留两种色相——蓝（主干词/要背框/可点）与红（易错/答错），
+         其余全是黑白灰。关系/数字限定改黑字加粗，不再青/橙/紫/金跳色。 */
+      :root{
+        --k-main:#0066cc; --k-main-bg:#eef5fd;
+        --k-rel:#1d1d1f;  --k-rel-bg:#f5f5f7;
+        --k-num:#1d1d1f;  --k-num-bg:#f5f5f7;
+        --k-trap:#d70015; --k-trap-bg:#fdecec;
+        --k-gold:#0066cc; --k-gold-solid:#0071e3; --k-gold-bg:#eef5fd;
+        --gold-line:#c9e2f8;
+        --fig-warm:#0066cc; --fig-warm-bg:#d9ebfb; --fig-green:#0066cc;
+      }
+      @media (prefers-color-scheme:dark){
+        :root{
+          --k-main:#2997ff; --k-main-bg:rgba(41,151,255,.14);
+          --k-rel:#f5f5f7;  --k-rel-bg:#1d1d1f;
+          --k-num:#f5f5f7;  --k-num-bg:#1d1d1f;
+          --k-trap:#ff6961; --k-trap-bg:rgba(255,105,97,.12);
+          --k-gold:#2997ff; --k-gold-solid:#0071e3; --k-gold-bg:rgba(41,151,255,.12);
+          --gold-line:rgba(41,151,255,.35);
+          --fig-warm:#2997ff; --fig-warm-bg:rgba(41,151,255,.24); --fig-green:#2997ff;
+        }
+      }
+      /* 要背签改蓝底白字；认词高亮并入蓝；速背链只剩蓝/灰/红 */
+      .mem-k,.b-mem{background:var(--accent-solid);color:#fff}
+      mark.kw{background:var(--accent-soft);color:var(--accent)}
+      .trap mark.kw,.exam-row.trap mark.kw{background:var(--k-trap-bg);color:var(--k-trap)}
+      /* 游戏：答对并入蓝，答错保留红，不再绿/橙/金 */
+      .g-opt.right{border-color:var(--accent);background:var(--accent-soft)}
+      .g-opt.right .g-letter{background:var(--accent-solid);color:#fff}
+      .g-feedback.ok{background:var(--accent-soft);color:var(--accent)}
+      .g-btn.good{border-color:var(--accent);color:var(--accent)}
+      .g-hud .g-streak{color:var(--accent)}
+      .g-meta .g-pri{background:var(--accent-soft);color:var(--accent)}
+      .g-grade{color:var(--accent)}
+      @media (prefers-color-scheme:dark){
+        .g-feedback.ok{color:var(--accent)}
+        .g-btn.good{color:var(--accent)}
+      }
+
+      /* ---------- 电脑版：整幅铺满 ---------- */
+      @media (min-width:1024px){
+        .wrap{max-width:none;padding:36px clamp(36px,4vw,76px) 104px}
+        #homeWrap,#toolsWrap,#gameWrap{max-width:none}
+        /* 首页：大标题 + 三科大瓷砖铺满整行 */
+        #homeWrap .ny-menu{padding-top:72px}
+        #homeWrap .ny-title{font-size:76px}
+        .home-sub{font-size:23px;max-width:42em}
+        #homeWrap .home-tiles{gap:20px;margin-top:60px}
+        #homeWrap .ny-item,#homeWrap .ny-item.star-item{min-height:308px;padding:40px 38px 34px}
+        #homeWrap .ny-name{font-size:33px}
+        #homeWrap .ny-name small{font-size:16.5px}
+        #homeWrap .game-entry{padding:38px 42px;margin-top:20px}
+        .home-how{max-width:980px}
+        .home-hero{max-width:920px}
+        .guess-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+        /* 科目页：章节菜单两列铺满 */
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-title{font-size:58px}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-list{
+          display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+          column-gap:64px;padding:14px 40px}
+        :is(#jizuWrap,#osWrap,#algoWrap) .ny-item{min-height:84px}
+        :is(#jizuWrap,#osWrap,#algoWrap) .subj-note{max-width:72em}
+        /* 章节页：卡片整幅，内部多列用满宽度 */
+        .ch3-head{padding-top:64px}
+        .ch3-head h1{font-size:58px}
+        .ch3-head p{font-size:20px;max-width:56em}
+        section.card,.card{padding:56px 64px;border-radius:32px}
+        .card p,.deep p{max-width:74em}
+        .oneline{font-size:25px;max-width:52em}
+        .judge{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+        .exam-rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+        .termgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+        .checklist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        /* 题目两列并排，不再一列长队 */
+        .drill,.practice,.bank-open,.source-card .source-drill{
+          display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+          gap:18px;align-items:start}
+        .drill>h3,.practice>h3,.practice>.pr-hint,
+        .bank-open>h3,.source-card .source-drill>h3{grid-column:1/-1}
+        .drill .ex,.practice .ex,.bank-open .ex,
+        .source-card .source-drill .ex{margin:0}
+        .bank-open .ex{background:var(--panel);border:0;border-radius:20px;padding:22px 24px}
+        /* 图放大一档居中，动画舞台同样 */
+        .fig,.ex .a .fig,.sheet-ex-a .fig,.g-answer .fig{max-width:980px;margin-left:auto;margin-right:auto}
+        .svg-wrap{max-width:980px;margin-left:auto;margin-right:auto}
+        .scene{max-width:1180px;margin-left:auto;margin-right:auto}
+        .part-sheet{max-width:900px}
+        /* 游戏与工具：内容区放宽，选项两列 */
+        #gameWrap .card,#toolsWrap .card{padding:48px 56px}
+      }
+      @media (min-width:1800px){
+        .drill,.practice,.bank-open,.source-card .source-drill{
+          grid-template-columns:repeat(3,minmax(0,1fr))}
+        .termgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+        .exam-rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+      }
+    </style>
+      <style id="v60-fold-notes">
+      /* v60 说明清理：没必要的删、必要的折叠。
+         首页只剩日期/三科/游戏/对话；科目范围说明折成一行；
+         每章导语第一眼只剩一句话+口诀+图，范围/题型/过关标准合并一折，
+         题型仍在每节标题行与每道题签上可见。 */
+      details.quiet-fold{border-top:1px solid var(--hair);margin-top:20px}
+      details.quiet-fold>summary{cursor:pointer;list-style:none;padding:14px 4px;
+        font-size:15px;font-weight:500;color:var(--muted)}
+      details.quiet-fold>summary::-webkit-details-marker{display:none}
+      details.quiet-fold>summary::after{content:" ＋";color:var(--accent);font-weight:600}
+      details.quiet-fold[open]>summary::after{content:" －"}
+      details.quiet-fold .subj-note{margin:0 4px 14px}
+      details.intro-fold .lead{margin-top:16px}
+      details.intro-fold>h3{margin:20px 0 10px}
+      details.intro-fold .intro-fold-h{font-size:17px}
+      .home-how{margin-top:10px}
+    </style>
   </head>
   <body>
     <div class="wrap">
@@ -3224,23 +3340,23 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <button type="button" class="ny-fire" id="nyFire" aria-label="Happy 2027，点一下放烟花" title="点一下放烟花">
               <span class="ny-title">Happy <span class="ny-year">2027</span></span>
             </button>
-            <p class="home-sub">计组 · OS <b>1 月 4 日</b>考，算法 <b>1 月 7 日</b>下午机试。<br class="home-sub-br" />先攻大题章，金框是要背的，★ 和可能考先做。</p>
+            <p class="home-sub">计组 · OS <b>1 月 4 日</b>考，算法 <b>1 月 7 日</b>下午机试。<br class="home-sub-br" />先攻大题章，蓝框是要背的，★ 和可能考先做。</p>
           </div>
           <div class="ny-list home-tiles"><button class="ny-item star-item" data-go="jizu"><span class="ny-no">1 月 4 日 · 笔试</span><span class="ny-name">计算机组成<small>先攻第 2 / 6 / 7 章大题：补码计算、芯片连接、IO 屏蔽字；再补第 1 / 3 / 4 章名词问答。</small></span><span class="ny-tag star">三大题章 ›</span></button><button class="ny-item star-item" data-go="os"><span class="ny-no">1 月 4 日 · 笔试</span><span class="ny-name">操作系统<small>先攻五大题：调度、PV、银行家、地址转换、页面置换；论述二选一，鸿蒙首选。</small></span><span class="ny-tag star">五大题章 ›</span></button><button class="ny-item star-item" data-go="algo"><span class="ny-no">1 月 7 日 · 机试</span><span class="ny-name">算法分析与设计<small>12 题抽 4–5 道换题面：二分、快排、矩阵链、背包、0-1 背包骨架先背熟，填空认书版。</small></span><span class="ny-tag star">机试编程 ›</span></button></div>
           <button type="button" class="game-entry" data-go="game" aria-label="进入游戏闯关，边玩边复习">
             <span class="ge-play" aria-hidden="true">▶</span>
-            <span class="ge-main"><b>游戏闯关 · 边玩边复习</b><small>选择竞速 / 闪卡闯关，从全站<span id="gameEntryCount">513</span>道题目里抽题——连对加分、答错扣命，错题回炉再考一遍。</small></span>
+            <span class="ge-main"><b>游戏闯关 · 边玩边复习</b><small>选择竞速 / 闪卡闯关 · 全站<span id="gameEntryCount">513</span>题抽题，错题回炉</small></span>
             <span class="ge-tag">一局 10 题 ›</span>
           </button>
-          <p class="home-priority"><span><b>★ / 可能考</b> 先做</span><span><b>金框</b> 是要背的</span><span><b>变式</b> 只看关键行</span><span><b>保险</b> 时间紧可跳</span></p>
+          
           <details class="home-how">
             <summary>怎么用这个站 · 颜色和标签说明</summary>
             <div class="subj-note" style="text-align:left">
-            <p><b>要背的点直接标在各知识点里</b>：每节「一句话」下面的金框就是这一节要背的范文 / 骨架 / 模板，框头标了题型——名词解释照范文默、问答背骨架、大题背模板、选择只认判据。学到哪一节，就背哪一节的金框，再做下面的可能考题验证。</p>
-            <p>颜色这样看：<span class="lg-main">紫＝主干词</span>（定义骨架、必须写出的词）、<span class="lg-rel">青＝关系 / 流程</span>（对应、组成、→）、<span class="lg-num">橙＝数字 / 公式 / 限定</span>（必、只、至少、＝）、<span class="lg-trap">红＝易错否定</span>（不是、不能、别）。<span class="lg-gold">金框</span>顶部先背「速背主干」那串什么＋什么＋什么，再读下面的范文。</p>
-            <p><b>从 0 开始，只看这里够用。</b>计组、OS 同在 1 月 4 日考，算法 1 月 7 日下午机试；先学哪科自己定，进一科就按菜单顺序走。</p>
-            <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。蓝色标签是大题章。</p>
-            <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-mem">★ 要背</span> 金框，标题型，学到这节就背它；
+            <p><b>要背的点直接标在各知识点里</b>：每节「一句话」下面的蓝框就是这一节要背的范文 / 骨架 / 模板，框头标了题型——名词解释照范文默、问答背骨架、大题背模板、选择只认判据。学到哪一节，就背哪一节的蓝框，再做下面的可能考题验证。</p>
+            <p>颜色只看两种：<span class="lg-main">蓝＝主干词和要背框</span>（定义骨架、必须写出的词）、<span class="lg-trap">红＝易错否定</span>（不是、不能、别）；其余黑字加粗是关系、数字和限定（对应、组成、必、只、至少）。<span class="lg-gold">蓝框</span>顶部先背「速背主干」那串什么＋什么＋什么，再读下面的范文。</p>
+            
+            
+            <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-mem">★ 要背</span> 蓝框，标题型，学到这节就背它；
             <span class="badge b-write">要写</span> 考试亲手写的名词、简答、伪代码骨架；<span class="badge b-var">练思想·变式</span> 同考点换问法，只看关键行；<span class="badge b-ins">保险</span> 低概率，时间紧跳过。</p>
             <p>刷法：先只做 ★ 和可能考，做错回看对应判据；最后扫速记，能闭卷说出为什么才算过关。</p>
             <p><b>怎么点：</b>图块、点线词、名词卡都能点——讲解居中弹出，例题跟在下面；「原题出处」点开就是题。先做，再看答案。</p>
@@ -3265,7 +3381,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="ny-head"><span class="ny-title">计组</span></div>
           <hr class="ny-rule" />
           <div class="ny-list"><button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">概论<small>存储程序、五大部件</small></span><span class="ny-tag">选择·名词·问答</span></button><button class="ny-item star-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">信息表示与运算<small>补码、移位、乘除、CRC</small></span><span class="ny-tag star">计算大题</span></button><button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">CPU 怎么工作<small>取指→译码→执行七步</small></span><span class="ny-tag">问答·选择</span></button><button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">指令系统<small>指令格式、寻址、分段</small></span><span class="ny-tag">认读·计算</span></button><button class="ny-item star-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-tag star">连接大题</span></button><button class="ny-item star-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">I/O 系统<small>总线必背、仲裁、屏蔽字</small></span><span class="ny-tag star">IO 大题</span></button><button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>CRC · 除法 · BCD · 移位</small></span><span class="ny-tag">随开随算</span></button></div>
-          <p class="subj-note">第5章汇编语言层老师明确整章不考，不上菜单。时间紧先练第2、6、7章大题，再补第1、3、4章名词问答；每节金框是要背的点，标了题型。</p>
+          <details class="quiet-fold"><summary>范围说明 · 先练什么</summary><p class="subj-note">第5章汇编语言层老师明确整章不考，不上菜单。时间紧先练第2、6、7章大题，再补第1、3、4章名词问答；每节蓝框是要背的点，标了题型。</p></details>
         </section>
       </div>
 
@@ -3274,7 +3390,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="ny-head"><span class="ny-title">操作系统</span></div>
           <hr class="ny-rule" />
           <div class="ny-list"><button class="ny-item" data-go="os1"><span class="ny-no">01</span><span class="ny-name">操作系统概述<small>管家、三特征、批处理分时实时</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item" data-go="os3"><span class="ny-no">03</span><span class="ny-name">进程管理<small>进程 PCB、三态四边、线程</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os4"><span class="ny-no">04</span><span class="ny-name">中断和处理机调度<small>FCFS/SJF/HRRN/剥夺优先级</small></span><span class="ny-tag star">调度大题</span></button><button class="ny-item star-item" data-go="os5"><span class="ny-no">05</span><span class="ny-name">互斥、同步和通信<small>信号量 PV、生产者消费者</small></span><span class="ny-tag star">PV 大题</span></button><button class="ny-item star-item" data-go="os6"><span class="ny-no">06</span><span class="ny-name">死锁<small>四条件、银行家算法</small></span><span class="ny-tag star">银行家大题</span></button><button class="ny-item star-item" data-go="os7"><span class="ny-no">07</span><span class="ny-name">内存管理<small>分区分配、分页地址转换</small></span><span class="ny-tag star">地址大题</span></button><button class="ny-item star-item" data-go="os8"><span class="ny-no">08</span><span class="ny-name">虚拟存储管理<small>缺页、FIFO/LRU/OPT 置换</small></span><span class="ny-tag star">置换大题</span></button><button class="ny-item" data-go="os9"><span class="ny-no">09</span><span class="ny-name">设备管理<small>DMA、SPOOLing、磁盘调度</small></span><span class="ny-tag">选择·小题</span></button><button class="ny-item" data-go="os10"><span class="ny-no">10</span><span class="ny-name">文件管理<small>物理结构、目录、位示图</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os11"><span class="ny-no">论</span><span class="ny-name">论述题<small>前沿技术二选一 · 鸿蒙首选</small></span><span class="ny-tag star">论述二选一</span></button><button class="ny-item" data-go="osTool"><span class="ny-no">✦</span><span class="ny-name">OS 工具<small>页面置换步进 · 调度速算</small></span><span class="ny-tag">随开随算</span></button></div>
-          <p class="subj-note">范围以黄老师资料 + 录音为准，<b>第2章明确不考</b>不上菜单。时间紧先练蓝色标签五章大题和论述，再补第1、3、9、10章选择简答；每节金框是要背的点，标了题型。</p>
+          <details class="quiet-fold"><summary>范围说明 · 先练什么</summary><p class="subj-note">范围以黄老师资料 + 录音为准，<b>第2章明确不考</b>不上菜单。时间紧先练蓝色标签五章大题和论述，再补第1、3、9、10章选择简答；每节蓝框是要背的点，标了题型。</p></details>
         </section>
       </div>
 
@@ -3283,7 +3399,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           <div class="ny-head"><span class="ny-title">算法</span></div>
           <hr class="ny-rule" />
           <div class="ny-list"><button class="ny-item" data-go="al1"><span class="ny-no">01</span><span class="ny-name">算法概述<small>四特性、复杂度记号</small></span><span class="ny-tag">单选</span></button><button class="ny-item star-item" data-go="al2"><span class="ny-no">02</span><span class="ny-name">递归与分治<small>二分、快排、合并逆序对</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al3"><span class="ny-no">03</span><span class="ny-name">动态规划<small>矩阵链、LCS、数字三角形</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al4"><span class="ny-no">04</span><span class="ny-name">贪心算法<small>会议安排、背包、程序存储</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al5"><span class="ny-no">05</span><span class="ny-name">回溯法<small>0-1 背包、TSP、n 后</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item" data-go="al6"><span class="ny-no">06</span><span class="ny-name">分支限界法<small>只考 6.1/6.2、五方法对照</small></span><span class="ny-tag">单选</span></button><button class="ny-item" data-go="algoTool"><span class="ny-no">✦</span><span class="ny-name">算法工具<small>二分查找步进演示</small></span><span class="ny-tag">随开随算</span></button></div>
-          <p class="subj-note">机试 2027-01-07 下午：单选 20 分、程序填空 40 分、编程 40 分，<b>12 题抽 4–5 道换题面、思想不变</b>。填空认王晓东书版写法，编程套骨架；每节金框是这题要背的关键行。机试保底：编程按步骤给分，写不出完整代码就把思想和伪代码写成注释；先做会的、最后攻难题，填空核心步骤的空先抢。</p>
+          <details class="quiet-fold"><summary>机试说明 · 分值与保底</summary><p class="subj-note">机试 2027-01-07 下午：单选 20 分、程序填空 40 分、编程 40 分，<b>12 题抽 4–5 道换题面、思想不变</b>。填空认王晓东书版写法，编程套骨架；每节蓝框是这题要背的关键行。机试保底：编程按步骤给分，写不出完整代码就把思想和伪代码写成注释；先做会的、最后攻难题，填空核心步骤的空先抢。</p></details>
         </section>
       </div>
 
@@ -3292,7 +3408,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
       <div id="gameWrap" hidden>
         <div class="g-head">
           <h1>游戏闯关</h1>
-          <p>一局 10 题，全是站内题目。答对得分、连对加分，答错扣一条命（共 3 条）；错题会在本局末尾回炉再考一遍，回炉答对才算过关。</p>
+          <p>一局 10 题 · 答对得分、连对加分，答错扣命（3 条），错题局末回炉。</p>
         </div>
 
         <section class="g-panel" id="gameSetup" aria-label="选择玩法">
@@ -3363,7 +3479,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
       <!-- ============ 算式工具子目录 ============ -->
       <div id="toolsWrap" hidden>
         <h1 class="tools-h">算式工具</h1>
-        <p class="goal">四个小工具，各自独立。</p>
+        
         <div class="tools-grid">
           <button class="tool-card" data-go="crc"><span class="t-k">CRC</span><b>CRC 模2除法</b><small>只看最高位：是 1 就异或。异或不借位、不比大小，竖式一步步算。</small></button>
           <button class="tool-card" data-go="normal"><span class="t-k">DIV</span><b>正常二进制除法</b><small>先比大小：够减商 1 并借位减，不够商 0。和 CRC 对照看。</small></button>
@@ -3389,10 +3505,11 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         </nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>店长拿到外卖单发号令，加工台照着做——这就是 CPU 在不停地「取指 → 译码 → 执行」。</b></div>
-          <p class="lead" style="margin-top:14px">把 CPU 想成一家小店，三步正好对上：<b>取指</b>＝店长先拿到外卖单（指令）；<b>译码</b>＝店长看清外卖单上点了什么；<b>执行</b>＝店长喊口令，加工台（ALU）干活，货架格子（寄存器）随手放东西，传送带（内部总线）负责搬运。做完一单外卖，马上接下一单，一直循环。</p>
           <p class="mnemonic"><b>口诀：拿外卖单、看外卖单、照着做。</b>后面七步，就是把这家店的人、动作和口令一个个看清。</p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">把 CPU 想成一家小店，三步正好对上：<b>取指</b>＝店长先拿到外卖单（指令）；<b>译码</b>＝店长看清外卖单上点了什么；<b>执行</b>＝店长喊口令，加工台（ALU）干活，货架格子（寄存器）随手放东西，传送带（内部总线）负责搬运。做完一单外卖，马上接下一单，一直循环。</p>
           <h3>考试地图：本章就这三种题型，逐项对上</h3>
           <table class="cmp exam-map">
             <tr><th>题型</th><th>考什么（老师点名 + 作业 / 小测原题）</th><th>在哪学</th></tr>
@@ -3400,8 +3517,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <tr><td>名词解释</td><td>微命令与微操作、微指令、微程序（要会写的名词，范文在④，背下来能直接写）</td><td><a href="#ch3-micro">④</a> <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>问答</td><td>CPU 四部分、PC / IR 作用与取指—译码—执行循环、六个工作周期、三级时序、SUB R2,R3 微操作序列</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> <a href="#ch3-cycle">③</a> <a href="#ch3-ex">⑥</a></td></tr>
           </table>
-          <p style="color:var(--muted);font-size:14.5px">40 道题只排一遍：39 道按优先级穿插在①–⑤每步末尾（可能考 16 道直接显示先做，变式 19 道与保险 4 道折在每步后面），⑥再放 1 道可能考综合默写，合计可能考 17 道；深讲也折着，卡住再看。「原题出处」是按钮，点开直接弹原题做（每题标优先级），不用翻编号。</p>
-          <details class="more"><summary>本章考点对照（3.1–3.6）· 过关标准</summary>
+          <h3 class="intro-fold-h">本章考点对照（3.1–3.6）· 过关标准</h3>
           <table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在这页哪一步</th></tr>
             <tr><td>3.1–3.3 名词三词</td><td>微命令与微操作、微指令、微程序：范文 + 评分词 + 关系句</td><td><a href="#ch3-micro">④</a> 学 + 可能考默写，<a href="#ch3-ex">⑥</a> 自查，<a href="#ch3-memo">⑦</a> 骨架自查</td></tr>
@@ -3409,7 +3525,8 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             <tr><td>3.5 CPU 与单总线数据通路</td><td>CPU 四部分、数据通路定义、三态门、取指—译码—执行、PC/IR、SUB R2,R3 六步、MOV 对照、双/三总线认读</td><td><a href="#ch3-parts">①</a> <a href="#ch3-dp">②</a> + <a href="#ch3-ex">⑥</a></td></tr>
             <tr><td>3.6 保险补注</td><td>字段编码位数、两种控制器对比、流水线、控存/微周期/分支、控制方式四种、指令与数据区分</td><td><a href="#ch3-ctrl">⑤</a> 变式/保险折叠里练</td></tr>
           </table>
-          <div class="must"><b>过关标准：</b>可能考 17 道闭卷全对、三个名词能默写、⑦五副问答骨架能说全，就算过完第3章。变式 19 道同考点换问法，保险 4 道时间紧可跳。本页只覆盖第3章；微程序设计、双/三总线细节只认读。</div></details>
+          <div class="must"><b>过关标准：</b>可能考 17 道闭卷全对、三个名词能默写、⑦五副问答骨架能说全，就算过完第3章。变式 19 道同考点换问法，保险 4 道时间紧可跳。本页只覆盖第3章；微程序设计、双/三总线细节只认读。</div>
+          </details>
         </section>
 
         <section class="card" id="ch3-parts">
@@ -3874,8 +3991,8 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
         <section class="card" id="ch3-ex">
           <div class="sec-head"><h2>⑥ 自测汇总：题都在前面，这里闭卷查</h2></div>
           <div><span class="badge b-star">★ 必做</span></div>
-          <div class="oneline"><span class="ol-k">一句话</span>39 道题已经按优先级穿插在①–⑤每步末尾，学完一步做一步；这步做<b>汇总自测</b>：按表闭卷重做各步可能考，再做下面 1 道综合默写（第 40 道），错哪道回哪一步。</div>
-          <p class="goal">自测顺序：<b>★可能考 17 道闭卷全对</b> → 变式 19 道换问法还认得出 → 保险 4 道有时间再看。</p>
+          <div class="oneline"><span class="ol-k">一句话</span>按表闭卷重做各步<b>可能考</b>，再做 1 道综合默写，错哪道回哪一步。</div>
+          
           <table class="cmp selftest">
             <tr><th>在哪做</th><th>★ 可能考（闭卷先刷）</th><th>变式 / 保险（折叠）</th><th></th></tr>
             <tr><td>① 认识组件</td><td>3 道：四部分 · 三态门 · 系统总线</td><td>变式 1 道 MAR/MDR</td><td><a href="#ch3-parts">去做 →</a></td></tr>
@@ -3928,10 +4045,11 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
         </div></nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>外卖单先全部存进店里，店长照单自动做——这就是存储程序：程序和数据先装入主存，CPU 自动取指执行。</b></div>
-          <p class="lead" style="margin-top:14px">整章就回答三个问题：计算机<b>靠什么自动工作</b>（存储程序）、<b>由什么组成</b>（硬件五大部件 + 软件）、<b>怎么衡量快慢</b>（字长、主频、运算速度）。后面五步逐个看清。</p>
           <p class="mnemonic"><b>口诀：先存后做、五大部件、层次分明、指标三词。</b></p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">整章就回答三个问题：计算机<b>靠什么自动工作</b>（存储程序）、<b>由什么组成</b>（硬件五大部件 + 软件）、<b>怎么衡量快慢</b>（字长、主频、运算速度）。后面五步逐个看清。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr>
@@ -3939,7 +4057,7 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
             <tr><td>名词解释</td><td>机器字长、运算速度、主频（要会写的三个名词，范文在④）</td><td><a href="#ch1-s4">④</a></td></tr>
             <tr><td>问答</td><td>冯·诺依曼特点、存储程序原理、硬件/软件组成、层次结构</td><td><a href="#ch1-s1">①</a> <a href="#ch1-s2">②</a> <a href="#ch1-s3">③</a></td></tr>
           </table></div>
-          <details class="more"><summary>本章考点对照（第1章）</summary>
+          <h3 class="intro-fold-h">本章考点对照（第1章）</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr>
             <tr><td>存储程序与冯·诺依曼</td><td>八点特点、二进制、指令数据同存主存、顺序控制</td><td><a href="#ch1-s1">①</a></td></tr>
@@ -3947,7 +4065,8 @@ MOV 这类传送指令一拍直达，不用进 A / C。</div></div>
             <tr><td>层次结构</td><td>本书图1.1的1–5级、透明性、体系结构/组成/实现</td><td><a href="#ch1-s3">③</a></td></tr>
             <tr><td>性能指标名词</td><td>机器字长、运算速度、主频、MIPS 计算</td><td><a href="#ch1-s4">④</a></td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>三个名词能默写、冯·诺依曼八点能说全、每步 ★必做闭卷全对。</div></details>
+          <div class="must"><b>过关标准：</b>三个名词能默写、冯·诺依曼八点能说全、每步 ★必做闭卷全对。</div>
+          </details>
         </section>
 
         <section class="card" id="ch1-s1">
@@ -4159,10 +4278,11 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         </div></nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>店里所有东西都写成 0 和 1：负数用补码写，减法变加法算——记住这一句，本章大题就通了一半。</b></div>
-          <p class="lead" style="margin-top:14px">外卖单上的数量、价格、编号全是二进制。怎么表示负数（补码）、怎么算（加减乘除移位）、小数点放哪（定点/浮点）、写错了怎么发现（校验码），就是本章六步。</p>
           <p class="mnemonic"><b>口诀：负数取补、减法变加、右移补符号、校验看余数。</b></p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">外卖单上的数量、价格、编号全是二进制。怎么表示负数（补码）、怎么算（加减乘除移位）、小数点放哪（定点/浮点）、写错了怎么发现（校验码），就是本章六步。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr>
@@ -4170,7 +4290,7 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>选择</td><td>真值范围、溢出判据、移位补位、浮点表示、BCD/ASCII、奇偶校验</td><td><a href="#ch2-s1">①</a> <a href="#ch2-s4">④</a> <a href="#ch2-s5">⑤</a></td></tr>
             <tr><td>问答</td><td>为什么用补码、定点与浮点比较、指令格式与寻址方式认读</td><td><a href="#ch2-s2">②</a> <a href="#ch2-s4">④</a></td></tr>
           </table></div>
-          <details class="more"><summary>本章考点对照（第2章）</summary>
+          <h3 class="intro-fold-h">本章考点对照（第2章）</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr>
             <tr><td>数制与机器数</td><td>进制转换、原码/反码/补码/移码、例2.1 真值范围</td><td><a href="#ch2-s1">①</a></td></tr>
@@ -4178,7 +4298,8 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>浮点</td><td>阶码尾数、规格化、IEEE754 表示（条件可略，备一道手算保险）</td><td><a href="#ch2-s4">④</a></td></tr>
             <tr><td>编码校验</td><td>BCD 校正、ASCII、奇偶校验、CRC（7,4）码</td><td><a href="#ch2-s5">⑤</a> + 算式工具</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>补码加减、移位、CRC 三类计算闭卷能算对；「减法＝补码二进制加法」能脱口而出。竖式分步练在首页「算式工具」。</div></details>
+          <div class="must"><b>过关标准：</b>补码加减、移位、CRC 三类计算闭卷能算对；「减法＝补码二进制加法」能脱口而出。竖式分步练在首页「算式工具」。</div>
+          </details>
         </section>
 
         <section class="card" id="ch2-s1">
@@ -4245,7 +4366,7 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
 ④ 判溢出：同号相加结果变号 = 溢出；异号相加永不溢出；
    变形补码双符号位 00/11 正常、01 正溢、10 负溢。最后用真值验算。
 8 位范围：无符号 0~255；原码/反码 −127~+127；补码 −128~+127（0 唯一）。</div></div>
-<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：补码加减竖式：45减13，减法变加法，符号位一起算"><svg viewBox="0 0 560 252" role="img" aria-label="补码加减竖式：45减13，减法变加法，符号位一起算"><defs><marker id="fga-ch2-s2" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-mono" x="120" y="44" text-anchor="middle">[45]补</text><rect class="f-sign" x="180" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="218" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="256" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="332" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="370" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="408" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="446" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="44.0" text-anchor="middle">1</text><text class="f-mono" x="120" y="98" text-anchor="middle">+ [−13]补</text><rect class="f-sign" x="180" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="218" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="256" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="332" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="98.0" text-anchor="middle">0</text><rect class="f-bit" x="370" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="98.0" text-anchor="middle">0</text><rect class="f-bit" x="408" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="446" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="98.0" text-anchor="middle">1</text><path class="f-line" d="M104 122 L492 122"/><text class="f-mono" x="120" y="152" text-anchor="middle">= [32]补</text><rect class="f-sign" x="180" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="218" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="256" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="152.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="332" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="370" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="408" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="446" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="152.0" text-anchor="middle">0</text><text class="f-s" x="280" y="196" text-anchor="middle">45 − 13：减数取补码后直接相加，符号位（橙格）一起参加运算</text><text class="f-s" x="280" y="224" text-anchor="middle">变形补码双符号位：00 正、11 负、01 正溢、10 负溢</text></svg></button><figcaption><b>看图记：</b>必考句：<b>减法＝补码二进制加法</b>，[A−B]补=[A]补+[−B]补，符号位一起算。</figcaption></figure>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：补码加减竖式：45减13，减法变加法，符号位一起算"><svg viewBox="0 0 560 252" role="img" aria-label="补码加减竖式：45减13，减法变加法，符号位一起算"><defs><marker id="fga-ch2-s2" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><text class="f-mono" x="120" y="44" text-anchor="middle">[45]补</text><rect class="f-sign" x="180" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="218" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="256" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="332" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="370" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="44.0" text-anchor="middle">1</text><rect class="f-bit" x="408" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="44.0" text-anchor="middle">0</text><rect class="f-bit" x="446" y="18" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="44.0" text-anchor="middle">1</text><text class="f-mono" x="120" y="98" text-anchor="middle">+ [−13]补</text><rect class="f-sign" x="180" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="218" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="256" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="332" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="98.0" text-anchor="middle">0</text><rect class="f-bit" x="370" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="98.0" text-anchor="middle">0</text><rect class="f-bit" x="408" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="98.0" text-anchor="middle">1</text><rect class="f-bit" x="446" y="72" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="98.0" text-anchor="middle">1</text><path class="f-line" d="M104 122 L492 122"/><text class="f-mono" x="120" y="152" text-anchor="middle">= [32]补</text><rect class="f-sign" x="180" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="197.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="218" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="235.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="256" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="273.5" y="152.0" text-anchor="middle">1</text><rect class="f-bit" x="294" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="311.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="332" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="349.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="370" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="387.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="408" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="425.5" y="152.0" text-anchor="middle">0</text><rect class="f-bit" x="446" y="126" width="35" height="40" rx="6"/><text class="f-mono" x="463.5" y="152.0" text-anchor="middle">0</text><text class="f-s" x="280" y="196" text-anchor="middle">45 − 13：减数取补码后直接相加，符号位（蓝格）一起参加运算</text><text class="f-s" x="280" y="224" text-anchor="middle">变形补码双符号位：00 正、11 负、01 正溢、10 负溢</text></svg></button><figcaption><b>看图记：</b>必考句：<b>减法＝补码二进制加法</b>，[A−B]补=[A]补+[−B]补，符号位一起算。</figcaption></figure>
           <div class="scene" data-scene="ch2sub"></div>
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>第2章计算大题主力</span></div><div class="exam-rows">
             <div class="exam-row"><span class="exam-k">题型</span><p><b>计算大题</b>：给 A、B 求 [A±B]<sub>补</sub> 并还原真值、判断溢出。</p></div>
@@ -4478,10 +4599,11 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         </div></nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>外卖单上写两件事：做什么（操作码）+ 东西在哪（地址码）；寻址方式就是「按什么规矩找到东西」。</b></div>
-          <p class="lead" style="margin-top:14px">第3章看店长怎么照单做事，本章看外卖单本身怎么填、地址怎么写。东西可能直接写在单上、放在格子里、或在仓库某个位置——每种找法一个名字、一个 EA 公式。</p>
           <p class="mnemonic"><b>口诀：操作码定做什么，寻址方式定在哪，EA 算出有效地址。</b></p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">第3章看店长怎么照单做事，本章看外卖单本身怎么填、地址怎么写。东西可能直接写在单上、放在格子里、或在仓库某个位置——每种找法一个名字、一个 EA 公式。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr>
@@ -4489,14 +4611,15 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>计算</td><td>有效地址 EA、物理地址=段基址×16+偏移（例4.2 同型）</td><td><a href="#ch4-s2">②</a> <a href="#ch4-s3">③</a></td></tr>
             <tr><td>问答</td><td>寻址方式分类与特点、为什么分段</td><td><a href="#ch4-s2">②</a> <a href="#ch4-s3">③</a></td></tr>
           </table></div>
-          <details class="more"><summary>本章考点对照（第4章）</summary>
+          <h3 class="intro-fold-h">本章考点对照（第4章）</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr>
             <tr><td>指令格式</td><td>操作码/地址码、定长变长、地址个数</td><td><a href="#ch4-s1">①</a></td></tr>
             <tr><td>寻址方式</td><td>立即/直接/寄存器/间接/相对/基址/变址，EA 公式，例4.2</td><td><a href="#ch4-s2">②</a></td></tr>
             <tr><td>存储管理</td><td>分段、段寄存器、物理地址计算、寄存器结构认读</td><td><a href="#ch4-s3">③</a></td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>给寻址方式能写 EA 公式并算数；物理地址计算闭卷对；具体指令不用背。</div></details>
+          <div class="must"><b>过关标准：</b>给寻址方式能写 EA 公式并算数；物理地址计算闭卷对；具体指令不用背。</div>
+          </details>
         </section>
 
         <section class="card" id="ch4-s1">
@@ -4669,10 +4792,11 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         </div></nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>仓库分层：手边货架（Cache）快而小，楼外大仓（主存）居中，远处总仓（辅存）大而慢——拼仓库时先数芯片、再分地址。</b></div>
-          <p class="lead" style="margin-top:14px">本章大题就一件事：给小芯片拼出要的容量，画连接、写每组地址范围、写片选逻辑。本章要会写四个名词：高速缓存、随机存储器、虚拟存储器、存储器带宽。</p>
           <p class="mnemonic"><b>口诀：位扩拼宽、字扩拼深、低位进片内、高位做片选。</b></p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章大题就一件事：给小芯片拼出要的容量，画连接、写每组地址范围、写片选逻辑。本章要会写四个名词：高速缓存、随机存储器、虚拟存储器、存储器带宽。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr>
@@ -4680,7 +4804,7 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>名词解释</td><td>高速缓存、随机存储器、虚拟存储器、存储器带宽</td><td><a href="#ch6-s4">④</a> <a href="#ch6-s5">⑤</a></td></tr>
             <tr><td>选择</td><td>RAM/ROM、SRAM/DRAM 刷新、层次判读、Cache 认读</td><td><a href="#ch6-s1">①</a> <a href="#ch6-s4">④</a></td></tr>
           </table></div>
-          <details class="more"><summary>本章考点对照（第6章）</summary>
+          <h3 class="intro-fold-h">本章考点对照（第6章）</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr>
             <tr><td>存储层次与分类</td><td>Cache-主存-辅存、RAM/ROM、SRAM/DRAM</td><td><a href="#ch6-s1">①</a></td></tr>
@@ -4688,7 +4812,8 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>Cache/虚拟存储器</td><td>名词范文；原理与组织只认读</td><td><a href="#ch6-s4">④</a></td></tr>
             <tr><td>带宽与指标</td><td>存储器带宽名词与计算</td><td><a href="#ch6-s5">⑤</a></td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>往年题14 与例6.1 闭卷能写芯片数、地址线分工、每组范围、片选式；四个名词能默写。</div></details>
+          <div class="must"><b>过关标准：</b>往年题14 与例6.1 闭卷能写芯片数、地址线分工、每组范围、片选式；四个名词能默写。</div>
+          </details>
         </section>
 
         <section class="card" id="ch6-s1">
@@ -4991,10 +5116,11 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         </div></nav>
 
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>外设像外面的供应商：接口是收货窗口，端口是窗口上的格子，总线是马路，中断是供应商按铃，DMA 是供应商自己把货搬进仓库。</b></div>
-          <p class="lead" style="margin-top:14px">本章回答：外设怎么连进来（接口/端口）、数据走哪条路（总线与仲裁）、谁主动（查询/中断/DMA/通道）。大题落在中断屏蔽字与轨迹图。</p>
           <p class="mnemonic"><b>口诀：接口连外设、总线分三组、仲裁定先后、中断看屏蔽。</b></p>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章回答：外设怎么连进来（接口/端口）、数据走哪条路（总线与仲裁）、谁主动（查询/中断/DMA/通道）。大题落在中断屏蔽字与轨迹图。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr>
@@ -5003,7 +5129,7 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>名词解释</td><td>I/O 接口、I/O 端口</td><td><a href="#ch7-s1">①</a></td></tr>
             <tr><td>选择</td><td>端口编址、中断/DMA 判读、通道三类</td><td><a href="#ch7-s1">①</a> <a href="#ch7-s4">④</a></td></tr>
           </table></div>
-          <details class="more"><summary>本章考点对照（第7章）</summary>
+          <h3 class="intro-fold-h">本章考点对照（第7章）</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr>
             <tr><td>接口与端口</td><td>接口功能组成、端口编址两种方式、名词范文</td><td><a href="#ch7-s1">①</a></td></tr>
@@ -5011,7 +5137,8 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
             <tr><td>程序中断</td><td>中断过程、优先级、屏蔽字、例7.1 轨迹</td><td><a href="#ch7-s3">③</a></td></tr>
             <tr><td>DMA 与通道</td><td>DMA 过程、周期挪用、通道三类</td><td><a href="#ch7-s4">④</a></td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>总线定义用途默写、仲裁三方式说清、屏蔽字题闭卷能排轨迹、两名词默写。</div></details>
+          <div class="must"><b>过关标准：</b>总线定义用途默写、仲裁三方式说清、屏蔽字题闭卷能排轨迹、两名词默写。</div>
+          </details>
         </section>
 
         <section class="card" id="ch7-s1">
@@ -5604,20 +5731,22 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第1章</div><h1>操作系统概述</h1><p>本章不出大题，靠选择、判断、简答拿分。第2章老师明确不考，直接跳过。</p></header>
         <nav class="route-nav" aria-label="操作系统概述学习路线"><div class="rn-links"><a href="#os1-s1">① OS是什么</a><a href="#os1-s2">② 发展分类</a><a href="#os1-s3">③ 四大特征</a><a href="#os1-source">★ 补漏+原题</a><a href="#os1-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>操作系统是管家：管 CPU、内存、设备、文件四摊事，让多个程序轮流用一台机器，还互不打架。</b></div>
-          <p class="lead" style="margin-top:14px">整章回答三个问题：OS <b>是什么</b>（管家 + 接口）、<b>怎么来的</b>（批处理→分时→实时）、<b>凭什么</b>（并发、共享、异步三特征）。后面四步逐个看清。</p>
           <p class="mnemonic"><b>口诀：一个管家、四摊事、三特征。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：程序不直接碰硬件，先找操作系统这个管家——管家分配资源、排顺序、拦冲突。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：程序不直接碰硬件，先找操作系统这个管家——管家分配资源、排顺序、拦冲突。"><defs><marker id="figArrowos1f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">用户/程序</text><text class="f-s" x="79" y="82" text-anchor="middle">提需求</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos1f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">操作系统</text><text class="f-s" x="280" y="82" text-anchor="middle">管家调度</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos1f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">硬件</text><text class="f-s" x="481" y="82" text-anchor="middle">CPU·内存·设备</text></svg></button><figcaption><b>看图记：</b>程序不直接碰硬件，先找<b>操作系统</b>这个管家——管家分配资源、排顺序、拦冲突。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">整章回答三个问题：OS <b>是什么</b>（管家 + 接口）、<b>怎么来的</b>（批处理→分时→实时）、<b>凭什么</b>（并发、共享、异步三特征）。后面四步逐个看清。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>选择/判断</td><td>OS 定义与目标、批处理/分时/实时区分、三特征、宏内核与微内核</td><td>① ② ③</td></tr><tr><td>简答/名词</td><td>什么是操作系统、并发与并行区别、OS 四大功能</td><td>① ③</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>OS 定义与功能</td><td>资源管理者、用户与硬件接口、虚拟机</td><td>①</td></tr><tr><td>发展与分类</td><td>多道批处理、分时、实时、通用 OS</td><td>②</td></tr><tr><td>三特征</td><td>并发、共享、异步</td><td>③</td></tr><tr><td>结构与硬件环境</td><td>宏/强内核、微内核、中断与通道</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>能默写 OS 定义四要素、说清批处理/分时/实时各解决什么问题、并发≠并行一句话讲清。</div></details>
+          <div class="must"><b>过关标准：</b>能默写 OS 定义四要素、说清批处理/分时/实时各解决什么问题、并发≠并行一句话讲清。</div>
+          </details>
         </section>
         
         <section class="card" id="os1-s1">
@@ -5678,20 +5807,22 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第3章</div><h1>进程管理</h1><p>进程状态与就绪计数是选择题重灾区，判据背死。</p></header>
         <nav class="route-nav" aria-label="进程管理学习路线"><div class="rn-links"><a href="#os3-s1">① 进程与PCB</a><a href="#os3-s2">② 状态转换</a><a href="#os3-s3">③ 进程控制</a><a href="#os3-s4">④ 线程</a><a href="#os3-source">★ 补漏+原题</a><a href="#os3-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>进程是程序的一次执行：程序是菜谱，进程是照菜谱做菜的这一锅，PCB 是这锅的身份证。</b></div>
-          <p class="lead" style="margin-top:14px">本章把「程序怎么变成能被调度的活物」讲清：<b>进程概念与 PCB</b>、<b>三状态转换</b>、<b>创建/阻塞/唤醒</b>、<b>线程</b>。状态转换图和就绪计数公式是本章的命。</p>
           <p class="mnemonic"><b>口诀：程序静态、进程动态；就绪运行阻塞，三态只走四条边。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：程序是静态文本，进程是它的一次动态执行，PCB 记录进程的全部状态——OS 管进程就是管 PCB。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：程序是静态文本，进程是它的一次动态执行，PCB 记录进程的全部状态——OS 管进程就是管 PCB。"><defs><marker id="figArrowos3f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">程序</text><text class="f-s" x="79" y="82" text-anchor="middle">静态菜谱</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos3f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">进程</text><text class="f-s" x="280" y="82" text-anchor="middle">动态一锅</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos3f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">PCB</text><text class="f-s" x="481" y="82" text-anchor="middle">身份证</text></svg></button><figcaption><b>看图记：</b>程序是静态文本，<b>进程</b>是它的一次动态执行，<b>PCB</b> 记录进程的全部状态——OS 管进程就是管 PCB。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章把「程序怎么变成能被调度的活物」讲清：<b>进程概念与 PCB</b>、<b>三状态转换</b>、<b>创建/阻塞/唤醒</b>、<b>线程</b>。状态转换图和就绪计数公式是本章的命。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>选择/判断</td><td>进程与程序区别、PCB 内容、状态转换合法性、就绪计数、线程与进程区别</td><td>① ② ④</td></tr><tr><td>简答/名词</td><td>什么是进程、PCB 作用、为什么引入线程</td><td>① ④</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>进程概念</td><td>动态性、并发性、独立性、异步性、结构性</td><td>①</td></tr><tr><td>PCB 与状态</td><td>三基本状态、四条转换边、就绪计数判据</td><td>① ②</td></tr><tr><td>进程控制</td><td>创建、终止、阻塞、唤醒、原语</td><td>③</td></tr><tr><td>线程</td><td>TCB、与进程区别、实现方式</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>状态转换四条边能默画、就绪计数判据一句说清、进程 vs 程序 vs 线程三组对照不混。</div></details>
+          <div class="must"><b>过关标准：</b>状态转换四条边能默画、就绪计数判据一句说清、进程 vs 程序 vs 线程三组对照不混。</div>
+          </details>
         </section>
         
         <section class="card" id="os3-s1">
@@ -5767,20 +5898,22 @@ MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第4章</div><h1>中断和处理机调度</h1><p>本章是调度计算大题章：四算法手算必须闭卷过。</p></header>
         <nav class="route-nav" aria-label="中断和处理机调度学习路线"><div class="rn-links"><a href="#os4-s1">① 中断</a><a href="#os4-s2">② 三级调度</a><a href="#os4-s3">③ 四算法计算</a><a href="#os4-s4">④ 轮转反馈</a><a href="#os4-source">★ 补漏+原题</a><a href="#os4-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>调度就是排队规则：谁先用 CPU、平均等多久，四种算法各算一遍，大题就稳了。</b></div>
-          <p class="lead" style="margin-top:14px">本章先讲<b>中断</b>（调度发生的时机），再讲<b>三级调度</b>，最后四种算法<b>手算到平均周转时间</b>：FCFS、SJF、HRRN、剥夺式优先级。SRT 只考概念、不出计算（老师已明确）。</p>
           <p class="mnemonic"><b>口诀：先来先服务、短的优先、响应比最高、优先级剥夺。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：调度算法就是排队规则——规则不同，完成顺序和平均周转时间就不同，大题就是按规则排一遍。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：调度算法就是排队规则——规则不同，完成顺序和平均周转时间就不同，大题就是按规则排一遍。"><defs><marker id="figArrowos4f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">就绪队列</text><text class="f-s" x="79" y="82" text-anchor="middle">排队等 CPU</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos4f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">调度算法</text><text class="f-s" x="280" y="82" text-anchor="middle">排队规则</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos4f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">CPU</text><text class="f-s" x="481" y="82" text-anchor="middle">一次服务一个</text></svg></button><figcaption><b>看图记：</b>调度算法就是<b>排队规则</b>——规则不同，完成顺序和平均周转时间就不同，大题就是按规则排一遍。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章先讲<b>中断</b>（调度发生的时机），再讲<b>三级调度</b>，最后四种算法<b>手算到平均周转时间</b>：FCFS、SJF、HRRN、剥夺式优先级。SRT 只考概念、不出计算（老师已明确）。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>计算大题</td><td>FCFS / SJF / HRRN / 剥夺优先级：完成时间、周转时间、平均周转时间</td><td>③</td></tr><tr><td>选择/判断</td><td>中断分类、三级调度、时间片轮转、多级反馈、SRT 概念</td><td>① ② ④</td></tr><tr><td>简答</td><td>调度方式（剥夺/非剥夺）、响应比公式与含义</td><td>② ③</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>中断</td><td>分类、处理过程、与调度的关系</td><td>①</td></tr><tr><td>三级调度</td><td>高级/中级/低级调度与调度方式</td><td>②</td></tr><tr><td>四算法计算</td><td>FCFS、SJF、HRRN、剥夺优先级手算</td><td>③</td></tr><tr><td>轮转与反馈</td><td>时间片、多级反馈队列、SRT 概念</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>给定到达/服务时间表，四算法都能闭卷算出完成顺序与平均周转时间；HRRN 平局按先来先服务。</div></details>
+          <div class="must"><b>过关标准：</b>给定到达/服务时间表，四算法都能闭卷算出完成顺序与平均周转时间；HRRN 平局按先来先服务。</div>
+          </details>
         </section>
         
         <section class="card" id="os4-s1">
@@ -5861,20 +5994,22 @@ HRRN 响应比 = (等待 + 服务) ÷ 服务 = 1 + 等待 ÷ 服务，
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第5章</div><h1>互斥、同步和通信</h1><p>本章是信号量 PV 伪代码大题章，模板背到能默写。</p></header>
         <nav class="route-nav" aria-label="互斥、同步和通信学习路线"><div class="rn-links"><a href="#os5-s1">① 临界区</a><a href="#os5-s2">② 信号量PV</a><a href="#os5-s3">③ 经典问题</a><a href="#os5-s4">④ 管程通信</a><a href="#os5-source">★ 补漏+原题</a><a href="#os5-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>PV 就是发钥匙和还钥匙：P 申请、V 释放，信号量数着还剩几把钥匙。</b></div>
-          <p class="lead" style="margin-top:14px">并发进程共用资源会出错，本章给解法：<b>临界区与互斥</b>、<b>信号量 PV</b>、<b>经典问题模板</b>（生产者消费者、读者写者、哲学家）、<b>管程与通信</b>认读。PV 大题按模板套，先分清互斥还是同步。</p>
           <p class="mnemonic"><b>口诀：互斥一把锁、同步看顺序；P 申请 V 释放，先 P 后 V 别写反。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：P 操作拿钥匙进临界区，V 操作还钥匙出来；钥匙数就是信号量值。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：P 操作拿钥匙进临界区，V 操作还钥匙出来；钥匙数就是信号量值。"><defs><marker id="figArrowos5f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">进程A</text><text class="f-s" x="79" y="82" text-anchor="middle">要进临界区</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos5f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">信号量</text><text class="f-s" x="280" y="82" text-anchor="middle">数钥匙</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos5f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">临界区</text><text class="f-s" x="481" y="82" text-anchor="middle">一次一个</text></svg></button><figcaption><b>看图记：</b><b>P 操作</b>拿钥匙进临界区，<b>V 操作</b>还钥匙出来；钥匙数就是信号量值。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">并发进程共用资源会出错，本章给解法：<b>临界区与互斥</b>、<b>信号量 PV</b>、<b>经典问题模板</b>（生产者消费者、读者写者、哲学家）、<b>管程与通信</b>认读。PV 大题按模板套，先分清互斥还是同步。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>伪代码大题</td><td>信号量 PV：生产者消费者变式、独木桥、练习8–12 同类题</td><td>② ③</td></tr><tr><td>选择/判断</td><td>临界区准则、互斥与同步区别、管程、通信方式</td><td>① ④</td></tr><tr><td>简答</td><td>PV 操作定义、信号量物理意义</td><td>②</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>临界区</td><td>互斥四准则、临界资源</td><td>①</td></tr><tr><td>信号量</td><td>P/V 定义、互斥与同步用法</td><td>②</td></tr><tr><td>经典问题</td><td>生产者消费者、读者写者、哲学家</td><td>③</td></tr><tr><td>管程通信</td><td>管程、消息传递、共享存储</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>生产者消费者模板闭卷默写、P 顺序（先同步后互斥）不写反、能分清互斥信号量初值 1 与同步信号量初值 0/资源数。</div></details>
+          <div class="must"><b>过关标准：</b>生产者消费者模板闭卷默写、P 顺序（先同步后互斥）不写反、能分清互斥信号量初值 1 与同步信号量初值 0/资源数。</div>
+          </details>
         </section>
         
         <section class="card" id="os5-s1">
@@ -5957,20 +6092,22 @@ consumer(){ while(1){
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第6章</div><h1>死锁</h1><p>本章是银行家算法大题章，安全序列手算必须过。</p></header>
         <nav class="route-nav" aria-label="死锁学习路线"><div class="rn-links"><a href="#os6-s1">① 四条件</a><a href="#os6-s2">② 处理方法</a><a href="#os6-s3">③ 银行家算法</a><a href="#os6-source">★ 补漏+原题</a><a href="#os6-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>死锁是互相等：你等我放、我等你放，谁也不先松手，全体僵住。</b></div>
-          <p class="lead" style="margin-top:14px">本章三件事：<b>死锁四条件</b>（判断题）、<b>四种处理方法</b>（预防/避免/检测/解除）、<b>银行家算法</b>（大题手算安全序列与请求判定）。死锁与饥饿的区别是讲评订正过的坑。</p>
           <p class="mnemonic"><b>口诀：互斥、占有等待、不可剥夺、循环等待——四条全中才可能死锁。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：A 占 1 等 2、B 占 2 等 1，循环等待成环——这就是死锁的样子。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：A 占 1 等 2、B 占 2 等 1，循环等待成环——这就是死锁的样子。"><defs><marker id="figArrowos6f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">进程A</text><text class="f-s" x="79" y="82" text-anchor="middle">占资源1 等2</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos6f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">循环等待</text><text class="f-s" x="280" y="82" text-anchor="middle">互相僵住</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos6f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">进程B</text><text class="f-s" x="481" y="82" text-anchor="middle">占资源2 等1</text></svg></button><figcaption><b>看图记：</b>A 占 1 等 2、B 占 2 等 1，<b>循环等待</b>成环——这就是死锁的样子。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章三件事：<b>死锁四条件</b>（判断题）、<b>四种处理方法</b>（预防/避免/检测/解除）、<b>银行家算法</b>（大题手算安全序列与请求判定）。死锁与饥饿的区别是讲评订正过的坑。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>计算大题</td><td>银行家算法：安全状态判定、安全序列、请求是否可分配</td><td>③</td></tr><tr><td>选择/判断</td><td>四条件、预防/避免/检测区别、死锁 vs 饥饿</td><td>① ②</td></tr><tr><td>简答</td><td>死锁定义、处理死锁四方法</td><td>① ②</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>死锁概念</td><td>定义、四必要条件、与饥饿区别</td><td>①</td></tr><tr><td>处理方法</td><td>预防、避免、检测与解除</td><td>②</td></tr><tr><td>银行家算法</td><td>安全序列、请求判定手算</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>银行家例题闭卷算出安全序列、请求判定三步不漏；四条件全中才可能死锁一句背死。</div></details>
+          <div class="must"><b>过关标准：</b>银行家例题闭卷算出安全序列、请求判定三步不漏；四条件全中才可能死锁一句背死。</div>
+          </details>
         </section>
         
         <section class="card" id="os6-s1">
@@ -6034,20 +6171,22 @@ consumer(){ while(1){
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第7章</div><h1>内存管理</h1><p>本章可能出地址转换与分区分配两道大题，按大题规格练。</p></header>
         <nav class="route-nav" aria-label="内存管理学习路线"><div class="rn-links"><a href="#os7-s1">① 重定位</a><a href="#os7-s2">② 分区分配</a><a href="#os7-s3">③ 分页转换</a><a href="#os7-s4">④ 分段</a><a href="#os7-source">★ 补漏+原题</a><a href="#os7-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>内存管理就三件事：把程序装进去、把逻辑地址翻译成物理地址、别让进程串门。</b></div>
-          <p class="lead" style="margin-top:14px">本章从<b>链接与重定位</b>讲起，到<b>分区分配算法</b>、<b>基本分页地址转换</b>、<b>基本分段</b>。地址转换手算和分区分配手算都可能单独成大题，数字必须算对。</p>
           <p class="mnemonic"><b>口诀：逻辑地址拆两半：页号查表、页内偏移照抄。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：地址转换只换前半截：页号→页框号查页表，页内偏移原样照抄。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：地址转换只换前半截：页号→页框号查页表，页内偏移原样照抄。"><defs><marker id="figArrowos7f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">逻辑地址</text><text class="f-s" x="79" y="82" text-anchor="middle">页号+偏移</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos7f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">页表</text><text class="f-s" x="280" y="82" text-anchor="middle">查页框号</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos7f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">物理地址</text><text class="f-s" x="481" y="82" text-anchor="middle">页框+偏移</text></svg></button><figcaption><b>看图记：</b>地址转换只换前半截：<b>页号→页框号</b>查页表，<b>页内偏移原样照抄</b>。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章从<b>链接与重定位</b>讲起，到<b>分区分配算法</b>、<b>基本分页地址转换</b>、<b>基本分段</b>。地址转换手算和分区分配手算都可能单独成大题，数字必须算对。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>计算大题</td><td>分页地址转换、分区分配（首次/最佳/最差适应）</td><td>② ③</td></tr><tr><td>选择/判断</td><td>重定位、内碎片与外碎片、分段与分页区别</td><td>① ② ④</td></tr><tr><td>简答</td><td>内存管理功能、分页与分段区别</td><td>① ④</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>链接加载</td><td>静态/动态重定位、逻辑与物理地址</td><td>①</td></tr><tr><td>连续分配</td><td>分区分配算法、碎片、紧凑</td><td>②</td></tr><tr><td>基本分页</td><td>页表、地址转换手算、快表</td><td>③</td></tr><tr><td>基本分段</td><td>段表、越界检查、与分页对比</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>分页地址转换（拆页号偏移→查表→拼物理地址）闭卷算对；三种适应算法分配结果能手推。</div></details>
+          <div class="must"><b>过关标准：</b>分页地址转换（拆页号偏移→查表→拼物理地址）闭卷算对；三种适应算法分配结果能手推。</div>
+          </details>
         </section>
         
         <section class="card" id="os7-s1">
@@ -6120,20 +6259,22 @@ consumer(){ while(1){
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第8章</div><h1>虚拟存储管理</h1><p>本章是页面置换计算大题章，缺页次数手算必须过。</p></header>
         <nav class="route-nav" aria-label="虚拟存储管理学习路线"><div class="rn-links"><a href="#os8-s1">① 虚存原理</a><a href="#os8-s2">② 缺页中断</a><a href="#os8-s3">③ 置换算法</a><a href="#os8-s4">④ 抖动工作集</a><a href="#os8-source">★ 补漏+原题</a><a href="#os8-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>虚存让程序以为内存无限大：用哪页调哪页，不用的换出去——置换算法决定换谁。</b></div>
-          <p class="lead" style="margin-top:14px">本章在分页基础上加「调入调出」：<b>虚存原理与局部性</b>、<b>请求分页与缺页</b>、<b>置换算法手算</b>（OPT/FIFO/LRU/CLOCK）、<b>抖动与工作集</b>。置换题按引用串一步步模拟，缺页次数别数错。</p>
           <p class="mnemonic"><b>口诀：OPT 看未来、LRU 看过去、FIFO 看先后、CLOCK 转圈给机会。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：页面平时躺外存，用到才调入内存；页框满了按置换算法踢一页出去。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：页面平时躺外存，用到才调入内存；页框满了按置换算法踢一页出去。"><defs><marker id="figArrowos8f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">外存</text><text class="f-s" x="79" y="82" text-anchor="middle">全部页面</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos8f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">缺页中断</text><text class="f-s" x="280" y="82" text-anchor="middle">用时调入</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos8f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">内存页框</text><text class="f-s" x="481" y="82" text-anchor="middle">只放常用页</text></svg></button><figcaption><b>看图记：</b>页面平时躺外存，<b>用到才调入</b>内存；页框满了按置换算法踢一页出去。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章在分页基础上加「调入调出」：<b>虚存原理与局部性</b>、<b>请求分页与缺页</b>、<b>置换算法手算</b>（OPT/FIFO/LRU/CLOCK）、<b>抖动与工作集</b>。置换题按引用串一步步模拟，缺页次数别数错。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>计算大题</td><td>页面置换：OPT/FIFO/LRU 缺页次数、置换过程表</td><td>③</td></tr><tr><td>选择/判断</td><td>虚存特征、局部性、Belady 异常、抖动</td><td>① ③ ④</td></tr><tr><td>简答</td><td>虚拟存储器定义、缺页中断处理过程</td><td>① ②</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>虚存原理</td><td>局部性、虚拟性、请求调入</td><td>①</td></tr><tr><td>请求分页</td><td>页表扩充、缺页中断</td><td>②</td></tr><tr><td>置换算法</td><td>OPT、FIFO、LRU、CLOCK 手算</td><td>③</td></tr><tr><td>抖动工作集</td><td>抖动成因、工作集模型</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>给定引用串与页框数，FIFO/LRU/OPT 缺页次数闭卷算对；Belady 异常只发生在 FIFO 一句背死。</div></details>
+          <div class="must"><b>过关标准：</b>给定引用串与页框数，FIFO/LRU/OPT 缺页次数闭卷算对；Belady 异常只发生在 FIFO 一句背死。</div>
+          </details>
         </section>
         
         <section class="card" id="os8-s1">
@@ -6212,20 +6353,22 @@ OPT 换将来最久不用的（理论最优，只作对照）。
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第9章</div><h1>设备管理</h1><p>本章磁盘调度只有小题，固态硬盘补充只出一道。</p></header>
         <nav class="route-nav" aria-label="设备管理学习路线"><div class="rn-links"><a href="#os9-s1">① 控制方式</a><a href="#os9-s2">② SPOOLing</a><a href="#os9-s3">③ 缓冲</a><a href="#os9-s4">④ 磁盘调度</a><a href="#os9-source">★ 补漏+原题</a><a href="#os9-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>设备管理管外设：让慢设备别拖住 CPU，让独占设备能共享——靠中断、DMA、缓冲、SPOOLing。</b></div>
-          <p class="lead" style="margin-top:14px">本章四块：<b>I/O 控制方式</b>（程序查询→中断→DMA→通道）、<b>设备分配与 SPOOLing</b>、<b>缓冲技术</b>、<b>磁盘调度小题</b>。磁盘调度只出小题，算总寻道距离即可。</p>
           <p class="mnemonic"><b>口诀：查询忙等、中断通知、DMA 直达、通道自治。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：控制方式进化就是CPU 越来越少插手：从逐字盯到整批直达。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：控制方式进化就是CPU 越来越少插手：从逐字盯到整批直达。"><defs><marker id="figArrowos9f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">CPU</text><text class="f-s" x="79" y="82" text-anchor="middle">发命令</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos9f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">DMA/通道</text><text class="f-s" x="280" y="82" text-anchor="middle">搬数据</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos9f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">设备</text><text class="f-s" x="481" y="82" text-anchor="middle">磁盘·打印机</text></svg></button><figcaption><b>看图记：</b>控制方式进化就是<b>CPU 越来越少插手</b>：从逐字盯到整批直达。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章四块：<b>I/O 控制方式</b>（程序查询→中断→DMA→通道）、<b>设备分配与 SPOOLing</b>、<b>缓冲技术</b>、<b>磁盘调度小题</b>。磁盘调度只出小题，算总寻道距离即可。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>选择/判断</td><td>I/O 控制方式、SPOOLing、缓冲、设备分配</td><td>① ② ③</td></tr><tr><td>小计算</td><td>磁盘调度寻道距离（FCFS/SSTF/SCAN）</td><td>④</td></tr><tr><td>简答</td><td>SPOOLing 原理、缓冲作用</td><td>② ③</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>控制方式</td><td>查询、中断、DMA、通道</td><td>①</td></tr><tr><td>分配与虚拟</td><td>独占/共享设备、SPOOLing</td><td>②</td></tr><tr><td>缓冲</td><td>单/双/循环缓冲、缓冲池</td><td>③</td></tr><tr><td>磁盘调度</td><td>FCFS、SSTF、SCAN、C-SCAN</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>四种控制方式 CPU 参与程度能排序；磁盘调度给定磁道序列能算总寻道距离。</div></details>
+          <div class="must"><b>过关标准：</b>四种控制方式 CPU 参与程度能排序；磁盘调度给定磁道序列能算总寻道距离。</div>
+          </details>
         </section>
         
         <section class="card" id="os9-s1">
@@ -6302,20 +6445,22 @@ OPT 换将来最久不用的（理论最优，只作对照）。
         <header class="ch3-head"><div class="eyebrow">操作系统 · 第10章</div><h1>文件管理</h1><p>本章以选择、判断、简答为主，物理结构与空间管理是重点。</p></header>
         <nav class="route-nav" aria-label="文件管理学习路线"><div class="rn-links"><a href="#os10-s1">① 文件概念</a><a href="#os10-s2">② 物理结构</a><a href="#os10-s3">③ 目录空间</a><a href="#os10-s4">④ 共享保护</a><a href="#os10-source">★ 补漏+原题</a><a href="#os10-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>文件管理管磁盘上的数据：怎么存（物理结构）、怎么找（目录）、空位怎么管（空间管理）。</b></div>
-          <p class="lead" style="margin-top:14px">本章四块：<b>文件概念与逻辑结构</b>、<b>物理结构</b>（连续/链接/索引）、<b>目录与存储空间管理</b>（位示图）、<b>共享与保护</b>。三种物理结构对比表是本章命门。</p>
           <p class="mnemonic"><b>口诀：连续快但碎、链接省但慢、索引兼得费空间。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：按名找文件走三步：文件名→目录项→物理块，目录就是名字到位置的地图。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：按名找文件走三步：文件名→目录项→物理块，目录就是名字到位置的地图。"><defs><marker id="figArrowos10f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">文件名</text><text class="f-s" x="79" y="82" text-anchor="middle">用户视角</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowos10f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">目录项</text><text class="f-s" x="280" y="82" text-anchor="middle">找 FCB</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowos10f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">物理块</text><text class="f-s" x="481" y="82" text-anchor="middle">磁盘位置</text></svg></button><figcaption><b>看图记：</b>按名找文件走三步：<b>文件名→目录项→物理块</b>，目录就是名字到位置的地图。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章四块：<b>文件概念与逻辑结构</b>、<b>物理结构</b>（连续/链接/索引）、<b>目录与存储空间管理</b>（位示图）、<b>共享与保护</b>。三种物理结构对比表是本章命门。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>选择/判断</td><td>物理结构对比、目录结构、位示图、文件共享方式</td><td>② ③ ④</td></tr><tr><td>小计算</td><td>位示图大小、索引块可寻址文件大小</td><td>② ③</td></tr><tr><td>简答</td><td>文件系统功能、三种物理结构优缺点</td><td>① ②</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>文件概念</td><td>逻辑结构、存取方法、FCB</td><td>①</td></tr><tr><td>物理结构</td><td>连续、链接、索引、FAT</td><td>②</td></tr><tr><td>目录空间</td><td>目录结构、位示图、空闲表/链</td><td>③</td></tr><tr><td>共享保护</td><td>硬链接/符号链接、存取控制</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>三种物理结构对比表能默写；位示图与索引寻址小计算算对。</div></details>
+          <div class="must"><b>过关标准：</b>三种物理结构对比表能默写；位示图与索引寻址小计算算对。</div>
+          </details>
         </section>
         
         <section class="card" id="os10-s1">
@@ -6446,20 +6591,22 @@ OPT 换将来最久不用的（理论最优，只作对照）。
         <header class="ch3-head"><div class="eyebrow">算法 · 第1章</div><h1>算法概述</h1><p>本章以单选为主，作业 1-1、1-6 同类判据先过。</p></header>
         <nav class="route-nav" aria-label="算法概述学习路线"><div class="rn-links"><a href="#al1-s1">① 四特性</a><a href="#al1-s2">② 渐近记号</a><a href="#al1-s3">③ 分析方法</a><a href="#al1-source">★ 补漏+原题</a><a href="#al1-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>算法是解决问题的有限步骤：有输入、有输出、每步确定、必然结束——四特性缺一不可。</b></div>
-          <p class="lead" style="margin-top:14px">本章是全科地基：<b>算法四特性</b>、<b>复杂度渐近记号</b>、<b>分析方法</b>（最好/最坏/平均）。单选 20 分就从这些判据里出，认词要准。</p>
           <p class="mnemonic"><b>口诀：输入输出确定有限；大 O 看增长最快的那项。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：算法把输入变成输出，中间步骤必须确定且有限——这就是四特性。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：算法把输入变成输出，中间步骤必须确定且有限——这就是四特性。"><defs><marker id="figArrowal1f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">输入</text><text class="f-s" x="79" y="82" text-anchor="middle">问题数据</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal1f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">算法</text><text class="f-s" x="280" y="82" text-anchor="middle">有限步骤</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal1f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">输出</text><text class="f-s" x="481" y="82" text-anchor="middle">问题答案</text></svg></button><figcaption><b>看图记：</b>算法把<b>输入</b>变成<b>输出</b>，中间步骤必须确定且有限——这就是四特性。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章是全科地基：<b>算法四特性</b>、<b>复杂度渐近记号</b>、<b>分析方法</b>（最好/最坏/平均）。单选 20 分就从这些判据里出，认词要准。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>单选</td><td>四特性、渐近记号大小、复杂度计算、最好/最坏/平均</td><td>① ② ③</td></tr><tr><td>程序填空/编程</td><td>本章不直接出，判据服务于后面各章代码</td><td>—</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>四特性</td><td>输入、输出、确定性、有限性</td><td>①</td></tr><tr><td>渐近记号</td><td>O、Ω、Θ 与增长排序</td><td>②</td></tr><tr><td>复杂度分析</td><td>循环计数、递归方程直观</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>四特性默写、常见复杂度排序背死、简单循环复杂度一眼报出。</div></details>
+          <div class="must"><b>过关标准：</b>四特性默写、常见复杂度排序背死、简单循环复杂度一眼报出。</div>
+          </details>
         </section>
         
         <section class="card" id="al1-s1">
@@ -6521,20 +6668,22 @@ OPT 换将来最久不用的（理论最优，只作对照）。
         <header class="ch3-head"><div class="eyebrow">算法 · 第2章</div><h1>递归与分治</h1><p>12 题清单本章三题：二分、快排、派（选作）；合并逆序对是保险变式。</p></header>
         <nav class="route-nav" aria-label="递归与分治学习路线"><div class="rn-links"><a href="#al2-s1">① 二分搜索</a><a href="#al2-s2">② 快速排序</a><a href="#al2-s3">③ 合并逆序对</a><a href="#al2-s4">④ 派与认读</a><a href="#al2-source">★ 补漏+原题</a><a href="#al2-memo">⑤ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>分治三步：<b>分解、递归求解、合并</b>；二分是减治，快排与合并排序是分治双子星。</b></div>
-          <p class="lead" style="margin-top:14px">本章 12 题清单里有<b>二分搜索</b>（大概率考）、<b>快速排序</b>、<b>派</b>（选作认读）；<b>合并排序与逆序对</b>不在 12 题原文内，只作保险变式。填空认王晓东书版变量名，编程套闭区间模板。</p>
           <p class="mnemonic"><b>口诀：二分闭区间 l≤r，mid 不是答案就跳过它。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：分治 = 分解→递归→合并；二分每步扔一半，是减治特例。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：分治 = 分解→递归→合并；二分每步扔一半，是减治特例。"><defs><marker id="figArrowal2f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">分解</text><text class="f-s" x="79" y="82" text-anchor="middle">拆成子问题</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal2f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">递归</text><text class="f-s" x="280" y="82" text-anchor="middle">逐个求解</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal2f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">合并</text><text class="f-s" x="481" y="82" text-anchor="middle">拼回答案</text></svg></button><figcaption><b>看图记：</b>分治 = <b>分解→递归→合并</b>；二分每步扔一半，是减治特例。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章 12 题清单里有<b>二分搜索</b>（大概率考）、<b>快速排序</b>、<b>派</b>（选作认读）；<b>合并排序与逆序对</b>不在 12 题原文内，只作保险变式。填空认王晓东书版变量名，编程套闭区间模板。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>编程/填空</td><td>二分搜索、快速排序；派为选作；合并逆序对为保险变式</td><td>① ② ④ · ③保险</td></tr><tr><td>单选</td><td>分治思想、复杂度、哈夫曼一道选择、2.9 低优先认读</td><td>① ④</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>二分搜索</td><td>闭区间模板、书版变量 left/right/middle</td><td>①</td></tr><tr><td>快速排序</td><td>划分 partition、复杂度</td><td>②</td></tr><tr><td>合并排序（保险变式）</td><td>归并、逆序对计数</td><td>③</td></tr><tr><td>派与认读</td><td>选作说明、哈夫曼、2.9</td><td>④</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>二分闭区间模板闭卷默写；快排划分手推一遍；逆序对合并计数说清。</div></details>
+          <div class="must"><b>过关标准：</b>二分闭区间模板闭卷默写；快排划分手推一遍；逆序对合并计数说清。</div>
+          </details>
         </section>
         
         <section class="card" id="al2-s1">
@@ -6765,20 +6914,22 @@ return 0;
         <header class="ch3-head"><div class="eyebrow">算法 · 第3章</div><h1>动态规划</h1><p>12 题清单本章三组：矩阵链、LCS、数字三角形。</p></header>
         <nav class="route-nav" aria-label="动态规划学习路线"><div class="rn-links"><a href="#al3-s1">① 矩阵链</a><a href="#al3-s2">② LCS</a><a href="#al3-s3">③ 数字三角形</a><a href="#al3-source">★ 补漏+原题</a><a href="#al3-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>动态规划 = 最优子结构 + 重叠子问题：算过的存表里，不重复算。</b></div>
-          <p class="lead" style="margin-top:14px">本章三道清单题：<b>矩阵链乘</b>（区间 DP）、<b>最长公共子序列</b>（二维 DP）、<b>数字三角形</b>（自底向上）。共同骨架：定义状态、写转移、定边界、按序填表。</p>
           <p class="mnemonic"><b>口诀：先定义 dp 是什么，再写它从哪来。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：DP 三步：定义状态→转移方程→填表顺序，顺序错了表就填不出来。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：DP 三步：定义状态→转移方程→填表顺序，顺序错了表就填不出来。"><defs><marker id="figArrowal3f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">定义状态</text><text class="f-s" x="79" y="82" text-anchor="middle">dp 含义</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal3f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">转移方程</text><text class="f-s" x="280" y="82" text-anchor="middle">从哪来</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal3f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">填表顺序</text><text class="f-s" x="481" y="82" text-anchor="middle">小到大</text></svg></button><figcaption><b>看图记：</b>DP 三步：<b>定义状态→转移方程→填表顺序</b>，顺序错了表就填不出来。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章三道清单题：<b>矩阵链乘</b>（区间 DP）、<b>最长公共子序列</b>（二维 DP）、<b>数字三角形</b>（自底向上）。共同骨架：定义状态、写转移、定边界、按序填表。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>编程/填空</td><td>矩阵链乘、LCS 长度、数字三角形</td><td>① ② ③</td></tr><tr><td>单选</td><td>DP 两要素、与分治/贪心区别、复杂度</td><td>①</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>DP 原理</td><td>最优子结构、重叠子问题、备忘录</td><td>①</td></tr><tr><td>矩阵链</td><td>区间 DP、括号化</td><td>①</td></tr><tr><td>LCS</td><td>二维 DP 转移</td><td>②</td></tr><tr><td>数字三角形</td><td>自底向上填表</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>三道题状态定义与转移方程闭卷默写；矩阵链例题数字算对。</div></details>
+          <div class="must"><b>过关标准：</b>三道题状态定义与转移方程闭卷默写；矩阵链例题数字算对。</div>
+          </details>
         </section>
         
         <section class="card" id="al3-s1">
@@ -6826,7 +6977,7 @@ else c[i][j] = max(c[i-1][j], c[i][j-1]);</pre><p class="code-cap"><b>关键行�
           <div><span class="badge b-star">★ 必看</span></div>
           <div class="oneline"><span class="ol-k">一句话</span>从底往上算：每格 = 自己 + <b>下面两格较大者</b>，塔顶就是最大路径和。</div>
           <div class="mem"><div class="mem-head"><span class="mem-k">★ 要背</span><span class="mem-type">编程 / 程序填空</span><b>数字三角形自底向上</b></div><p>⑤ 数字三角形：自底向上，dp[i][j] += max(dp[i+1][j], dp[i+1][j+1])，最后 dp[0][0] 就是最大路径和。</p></div>
-<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：数字三角形自底向上填表与最优路径"><svg viewBox="0 0 560 272" role="img" aria-label="数字三角形自底向上填表与最优路径"><defs><marker id="fga-al3-s3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><circle class="f-box f-warm" cx="280.0" cy="36" r="21"/><text class="f-mono" x="280.0" y="42" text-anchor="middle">7</text><circle class="f-box f-warm" cx="243.0" cy="82" r="21"/><text class="f-mono" x="243.0" y="88" text-anchor="middle">3</text><circle class="f-box" cx="317.0" cy="82" r="21"/><text class="f-mono" x="317.0" y="88" text-anchor="middle">8</text><circle class="f-box f-warm" cx="206.0" cy="128" r="21"/><text class="f-mono" x="206.0" y="134" text-anchor="middle">8</text><circle class="f-box" cx="280.0" cy="128" r="21"/><text class="f-mono" x="280.0" y="134" text-anchor="middle">1</text><circle class="f-box" cx="354.0" cy="128" r="21"/><text class="f-mono" x="354.0" y="134" text-anchor="middle">0</text><circle class="f-box" cx="169.0" cy="174" r="21"/><text class="f-mono" x="169.0" y="180" text-anchor="middle">2</text><circle class="f-box f-warm" cx="243.0" cy="174" r="21"/><text class="f-mono" x="243.0" y="180" text-anchor="middle">7</text><circle class="f-box" cx="317.0" cy="174" r="21"/><text class="f-mono" x="317.0" y="180" text-anchor="middle">4</text><circle class="f-box" cx="391.0" cy="174" r="21"/><text class="f-mono" x="391.0" y="180" text-anchor="middle">4</text><circle class="f-box" cx="132.0" cy="220" r="21"/><text class="f-mono" x="132.0" y="226" text-anchor="middle">4</text><circle class="f-box" cx="206.0" cy="220" r="21"/><text class="f-mono" x="206.0" y="226" text-anchor="middle">5</text><circle class="f-box f-warm" cx="280.0" cy="220" r="21"/><text class="f-mono" x="280.0" y="226" text-anchor="middle">2</text><circle class="f-box" cx="354.0" cy="220" r="21"/><text class="f-mono" x="354.0" y="226" text-anchor="middle">6</text><circle class="f-box" cx="428.0" cy="220" r="21"/><text class="f-mono" x="428.0" y="226" text-anchor="middle">5</text><text class="f-s" x="280" y="262" text-anchor="middle">自底向上：每格 = 自己 + 下面两格较大者；橙色路径和 = 30</text></svg></button><figcaption><b>看图记：</b>从底往上填，塔顶就是答案；<b>贪心每步选大格会错</b>，DP 看到底。</figcaption></figure>
+<figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：数字三角形自底向上填表与最优路径"><svg viewBox="0 0 560 272" role="img" aria-label="数字三角形自底向上填表与最优路径"><defs><marker id="fga-al3-s3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><circle class="f-box f-warm" cx="280.0" cy="36" r="21"/><text class="f-mono" x="280.0" y="42" text-anchor="middle">7</text><circle class="f-box f-warm" cx="243.0" cy="82" r="21"/><text class="f-mono" x="243.0" y="88" text-anchor="middle">3</text><circle class="f-box" cx="317.0" cy="82" r="21"/><text class="f-mono" x="317.0" y="88" text-anchor="middle">8</text><circle class="f-box f-warm" cx="206.0" cy="128" r="21"/><text class="f-mono" x="206.0" y="134" text-anchor="middle">8</text><circle class="f-box" cx="280.0" cy="128" r="21"/><text class="f-mono" x="280.0" y="134" text-anchor="middle">1</text><circle class="f-box" cx="354.0" cy="128" r="21"/><text class="f-mono" x="354.0" y="134" text-anchor="middle">0</text><circle class="f-box" cx="169.0" cy="174" r="21"/><text class="f-mono" x="169.0" y="180" text-anchor="middle">2</text><circle class="f-box f-warm" cx="243.0" cy="174" r="21"/><text class="f-mono" x="243.0" y="180" text-anchor="middle">7</text><circle class="f-box" cx="317.0" cy="174" r="21"/><text class="f-mono" x="317.0" y="180" text-anchor="middle">4</text><circle class="f-box" cx="391.0" cy="174" r="21"/><text class="f-mono" x="391.0" y="180" text-anchor="middle">4</text><circle class="f-box" cx="132.0" cy="220" r="21"/><text class="f-mono" x="132.0" y="226" text-anchor="middle">4</text><circle class="f-box" cx="206.0" cy="220" r="21"/><text class="f-mono" x="206.0" y="226" text-anchor="middle">5</text><circle class="f-box f-warm" cx="280.0" cy="220" r="21"/><text class="f-mono" x="280.0" y="226" text-anchor="middle">2</text><circle class="f-box" cx="354.0" cy="220" r="21"/><text class="f-mono" x="354.0" y="226" text-anchor="middle">6</text><circle class="f-box" cx="428.0" cy="220" r="21"/><text class="f-mono" x="428.0" y="226" text-anchor="middle">5</text><text class="f-s" x="280" y="262" text-anchor="middle">自底向上：每格 = 自己 + 下面两格较大者；蓝色路径和 = 30</text></svg></button><figcaption><b>看图记：</b>从底往上填，塔顶就是答案；<b>贪心每步选大格会错</b>，DP 看到底。</figcaption></figure>
           
           <div class="exam-box" aria-label="考试怎么考"><div class="exam-head"><b>★ 考试怎么考</b><span>编程/填空 ★</span></div><div class="exam-rows"><div class="exam-row"><span class="exam-k">题型</span><p><b>编程 + 填空</b>：数字三角形在 12 题清单内，书上无此题按通用写法。</p></div><div class="exam-row"><span class="exam-k">依据 · 出处</span><p>12 题清单第三章；变量名以题面为准。</p></div><div class="exam-row"><span class="exam-k">认词 · 套路</span><p>路径每步向<mark class="kw">左下或右下</mark>；自底向上避免重复。</p></div><div class="exam-row"><span class="exam-k">怎么答拿分</span><p>倒序双循环 + max 更新，输出塔顶；复杂度 O(n²)。</p></div><div class="exam-row trap"><span class="exam-k">易错点</span><p>自顶向下贪心选大格是错的——局部大不保证全局最优，必须 DP。</p></div></div></div>
           <h3>判据（背这几条）</h3>
@@ -6918,20 +7069,22 @@ return 0;
         <header class="ch3-head"><div class="eyebrow">算法 · 第4章</div><h1>贪心算法</h1><p>12 题清单本章三组：会议安排、背包、程序存储。</p></header>
         <nav class="route-nav" aria-label="贪心算法学习路线"><div class="rn-links"><a href="#al4-s1">① 会议安排</a><a href="#al4-s2">② 背包</a><a href="#al4-s3">③ 程序存储</a><a href="#al4-source">★ 补漏+原题</a><a href="#al4-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>贪心每步选当前最好且不反悔——能用贪心的前提是<b>贪心选择 + 最优子结构</b>。</b></div>
-          <p class="lead" style="margin-top:14px">本章三道清单题：<b>会议安排</b>（活动选择，按结束时间排序）、<b>背包问题</b>（分数背包按单位价值）、<b>程序存储</b>（短的先存）。先分清哪类背包能贪心、哪类必须 DP/回溯。</p>
           <p class="mnemonic"><b>口诀：会议按结束排、背包按性价比、存储短的先。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：贪心 = 先排序定次序，再逐个能选就选，选了不回头。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：贪心 = 先排序定次序，再逐个能选就选，选了不回头。"><defs><marker id="figArrowal4f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">排序</text><text class="f-s" x="79" y="82" text-anchor="middle">定贪心次序</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal4f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">逐个选</text><text class="f-s" x="280" y="82" text-anchor="middle">能选就选</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal4f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">不反悔</text><text class="f-s" x="481" y="82" text-anchor="middle">一次成型</text></svg></button><figcaption><b>看图记：</b>贪心 = <b>先排序定次序，再逐个能选就选</b>，选了不回头。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章三道清单题：<b>会议安排</b>（活动选择，按结束时间排序）、<b>背包问题</b>（分数背包按单位价值）、<b>程序存储</b>（短的先存）。先分清哪类背包能贪心、哪类必须 DP/回溯。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>编程/填空</td><td>会议安排、背包问题、程序存储</td><td>① ② ③</td></tr><tr><td>单选</td><td>贪心两要素、与 DP 区别、哈夫曼（贪心）</td><td>①</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>贪心原理</td><td>贪心选择性质、最优子结构</td><td>①</td></tr><tr><td>会议安排</td><td>活动选择、结束时间排序</td><td>①</td></tr><tr><td>背包</td><td>分数背包单位价值</td><td>②</td></tr><tr><td>程序存储</td><td>输出个数 cnt最小</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>三题贪心策略一句说清、排序键不选错；分数背包与 0-1 背包分清。</div></details>
+          <div class="must"><b>过关标准：</b>三题贪心策略一句说清、排序键不选错；分数背包与 0-1 背包分清。</div>
+          </details>
         </section>
         
         <section class="card" id="al4-s1">
@@ -7074,20 +7227,22 @@ return 0;
         <header class="ch3-head"><div class="eyebrow">算法 · 第5章</div><h1>回溯法</h1><p>12 题清单本章三组：0-1 背包、旅行售货员、n 后。</p></header>
         <nav class="route-nav" aria-label="回溯法学习路线"><div class="rn-links"><a href="#al5-s1">① 0-1背包回溯</a><a href="#al5-s2">② TSP</a><a href="#al5-s3">③ n后</a><a href="#al5-source">★ 补漏+原题</a><a href="#al5-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>回溯是带剪枝的深度优先搜索：<b>走不通就退回上一步换条路</b>，约束与限界函数负责剪枝。</b></div>
-          <p class="lead" style="margin-top:14px">本章三道清单题：<b>0-1 背包</b>（上界剪枝）、<b>旅行售货员 TSP</b>（下界剪枝）、<b>n 后问题</b>（约束剪枝）。共同骨架：递归试探、判约束、记最优、回退恢复。</p>
           <p class="mnemonic"><b>口诀：试一步、判约束、不行就退；剪枝靠上界下界。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：回溯三动作循环：试探→判约束→不行回退，遍历解空间树。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：回溯三动作循环：试探→判约束→不行回退，遍历解空间树。"><defs><marker id="figArrowal5f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">试探</text><text class="f-s" x="79" y="82" text-anchor="middle">选一个</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal5f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">判约束</text><text class="f-s" x="280" y="82" text-anchor="middle">行不行</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal5f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">回退</text><text class="f-s" x="481" y="82" text-anchor="middle">换一条</text></svg></button><figcaption><b>看图记：</b>回溯三动作循环：<b>试探→判约束→不行回退</b>，遍历解空间树。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章三道清单题：<b>0-1 背包</b>（上界剪枝）、<b>旅行售货员 TSP</b>（下界剪枝）、<b>n 后问题</b>（约束剪枝）。共同骨架：递归试探、判约束、记最优、回退恢复。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>编程/填空</td><td>0-1 背包回溯、TSP、n 后</td><td>① ② ③</td></tr><tr><td>单选</td><td>解空间树、约束/限界函数、与分支限界区别</td><td>①</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>回溯框架</td><td>解空间树、约束函数、限界函数</td><td>①</td></tr><tr><td>0-1 背包</td><td>上界 bound 剪枝</td><td>①</td></tr><tr><td>TSP</td><td>下界剪枝、排列树</td><td>②</td></tr><tr><td>n 后</td><td>冲突判定、子集/排列树</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>三题递归骨架默写；0-1 背包上界计算说清；n 后冲突判定三条件背死。</div></details>
+          <div class="must"><b>过关标准：</b>三题递归骨架默写；0-1 背包上界计算说清；n 后冲突判定三条件背死。</div>
+          </details>
         </section>
         
         <section class="card" id="al5-s1">
@@ -7266,20 +7421,22 @@ return 0;
         <header class="ch3-head"><div class="eyebrow">算法 · 第6章</div><h1>分支限界法</h1><p>本章只考 6.1/6.2，以单选判据为主。</p></header>
         <nav class="route-nav" aria-label="分支限界法学习路线"><div class="rn-links"><a href="#al6-s1">① 概念对比</a><a href="#al6-s2">② 6.2例题</a><a href="#al6-s3">③ 五方法对照</a><a href="#al6-source">★ 补漏+原题</a><a href="#al6-memo">④ 速记</a></div></nav>
         <section class="card">
-          <h2>先懂一句话，再往下走</h2>
+          <h2>本章一句话</h2>
           <div class="oneline"><span class="ol-k">一句话</span><b>分支限界是<b>广度优先 + 限界剪枝</b>：活结点排队扩展，找最优解不找全部解。</b></div>
-          <p class="lead" style="margin-top:14px">本章只考 6.1/6.2：<b>分支限界概念</b>（与回溯对比）、<b>6.2 例题</b>（认例题结论与限界方向）、<b>五方法总对照</b>。单选判据背准即可。</p>
           <p class="mnemonic"><b>口诀：回溯深搜找全解，分支限界广搜找最优。</b></p>
           <figure class="fig"><button type="button" class="fig-zoom" aria-label="放大看图：看图记：分支限界维护活结点表，按限界值优先扩展，先到叶常即最优。"><svg viewBox="0 0 560 132" role="img" aria-label="看图记：分支限界维护活结点表，按限界值优先扩展，先到叶常即最优。"><defs><marker id="figArrowal6f" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-arrowhead"/></marker></defs><rect class="f-box f-acc" x="20" y="34" width="118" height="58" rx="12"/><text class="f-t" x="79" y="60" text-anchor="middle">活结点表</text><text class="f-s" x="79" y="82" text-anchor="middle">排队待扩展</text><path class="f-arr" d="M140 63 L219 63" marker-end="url(#figArrowal6f)"/><rect class="f-box" x="221" y="34" width="118" height="58" rx="12"/><text class="f-t" x="280" y="60" text-anchor="middle">限界剪枝</text><text class="f-s" x="280" y="82" text-anchor="middle">砍无望分支</text><path class="f-arr" d="M341 63 L420 63" marker-end="url(#figArrowal6f)"/><rect class="f-box f-acc" x="422" y="34" width="118" height="58" rx="12"/><text class="f-t" x="481" y="60" text-anchor="middle">最优解</text><text class="f-s" x="481" y="82" text-anchor="middle">第一个叶</text></svg></button><figcaption><b>看图记：</b>分支限界维护<b>活结点表</b>，按限界值优先扩展，先到叶常即最优。</figcaption></figure>
+          <details class="more intro-fold"><summary>本章说明 · 范围、题型与过关标准</summary>
+          <p class="lead" style="margin-top:14px">本章只考 6.1/6.2：<b>分支限界概念</b>（与回溯对比）、<b>6.2 例题</b>（认例题结论与限界方向）、<b>五方法总对照</b>。单选判据背准即可。</p>
           <h3>考试地图</h3>
           <div class="tbl-wrap"><table class="cmp exam-map">
             <tr><th>题型</th><th>考什么</th><th>在哪学</th></tr><tr><td>单选</td><td>分支限界与回溯区别、队列式/优先队列式、6.2 例题结论</td><td>① ②</td></tr><tr><td>编程/填空</td><td>本章不在 12 题清单内，不出编程大题</td><td>—</td></tr>
           </table></div>
-          <details class="more"><summary>覆盖核对：本章考点对照 · 过关标准</summary>
+          <h3 class="intro-fold-h">覆盖核对：本章考点对照 · 过关标准</h3>
           <div class="tbl-wrap"><table class="cmp">
             <tr><th>考点</th><th>内容</th><th>在哪</th></tr><tr><td>基本概念</td><td>活结点、扩展结点、限界函数</td><td>①</td></tr><tr><td>6.2 例题</td><td>例题结论、限界方向</td><td>②</td></tr><tr><td>五方法对照</td><td>分治/DP/贪心/回溯/分支限界</td><td>③</td></tr>
           </table></div>
-          <div class="must"><b>过关标准：</b>回溯 vs 分支限界三区别默写；五方法总对照表能复述。</div></details>
+          <div class="must"><b>过关标准：</b>回溯 vs 分支限界三区别默写；五方法总对照表能复述。</div>
+          </details>
         </section>
         
         <section class="card" id="al6-s1">
@@ -7335,7 +7492,7 @@ return 0;
 
       <div id="osToolWrap" hidden>
         <h1 class="tools-h">OS 工具</h1>
-        <p class="goal">两个大题模拟器：页面置换一步步换、调度四算法一键算。数字可改，改完重算。</p>
+        
         <section class="card">
           <h2>页面置换步进</h2>
           <div class="oneline"><span class="ol-k">一句话</span>FIFO 踢最早进的、LRU 踢最久没用的、OPT 踢最晚再用的——步进看每一步踢谁。</div>
@@ -9869,7 +10026,7 @@ return 0;
       })();
       var INTENTS = [
         { keys: ["游戏", "闯关", "边玩边", "玩一局", "打游戏"], mode: "game", name: "游戏闯关", say: "好，进游戏闯关：一局 10 题全是站内题目，选择竞速或闪卡闯关，连对加分、错题回炉。" },
-        { keys: ["先背", "主干", "速背", "必背", "拿分", "要背"], mode: "jizu", name: "计组（要背点在各节金框里）", say: "要背的点都穿插在各知识点里了：进任意一章，每节一句话下面的金框就是要背的范文、骨架或模板，框头标了题型。学到哪节背哪节，再做可能考题验证。" },
+        { keys: ["先背", "主干", "速背", "必背", "拿分", "要背"], mode: "jizu", name: "计组（要背点在各节蓝框里）", say: "要背的点都穿插在各知识点里了：进任意一章，每节一句话下面的蓝框就是要背的范文、骨架或模板，框头标了题型。学到哪节背哪节，再做可能考题验证。" },
         { keys: ["计组虚拟存储器", "计组虚存"], mode: "ch6", anchor: "ch6-s4", name: "计组第6章 · Cache 与虚拟存储器", say: "计组这里考名词：虚拟存储器是主存与辅存构成的逻辑地址空间，扩容量。带你去第6章④。" },
         { keys: ["os虚拟存储器", "操作系统虚拟存储器", "os虚存"], mode: "os8", name: "OS 第8章 · 虚拟存储", say: "OS 这里考页面置换和缺页处理：FIFO、LRU、OPT 三种换法。带你去第8章。" },
         { keys: ["计组中断", "计组屏蔽字"], mode: "ch7", anchor: "ch7-s3", name: "计组第7章 · 中断与屏蔽字", say: "计组这里考屏蔽字和中断轨迹：先分响应优先级与处理优先级。带你去第7章③。" },
@@ -10908,7 +11065,7 @@ return 0;
 
     <script>
       /* v55 重点主干上色 + 速背主干链（什么+什么+什么）
-         加粗按词义分四色；要背金框与名词卡的范文里抽主干词串成速背链。 */
+         加粗按词义分四色；要背蓝框与名词卡的范文里抽主干词串成速背链。 */
       (function () {
         var LABELS = ["要写", "要背", "判据", "主干", "速记", "口诀", "标准答案",
           "必背范文", "背这副骨架", "关键行", "过关标准", "答题顺序", "填空认书版",
@@ -10989,7 +11146,7 @@ return 0;
           });
           return box;
         }
-        /* 要背金框：链放框头下面，先背这串再读范文 */
+        /* 要背蓝框：链放框头下面，先背这串再读范文 */
         document.querySelectorAll(".mem").forEach(function (mem) {
           if (mem.querySelector(":scope > .backbone")) return;
           var chips = chipsFrom(mem);
