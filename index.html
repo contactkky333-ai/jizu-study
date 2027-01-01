@@ -4895,6 +4895,32 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         .tool-card{transition:none}
       }
     </style>
+
+    <style id="v86-desktop-balance">
+      /* ===== v86 电脑版右空修复（只动 >=1024px，手机版一字不动）=====
+         病根：v85 把版心拉到 1320/1440，卡片跟着变宽，但正文限宽 54em
+         左对齐，卡内右边空一大块；小例题题面/要背框/例子框又各限各的宽，
+         右边缘参差不齐，看着像没排完。
+         解法不是拉长文字、也不是放大图，而是反过来：
+         ①版心收回 1180，章节阅读栏（章头+路线导航+卡片）统一 1020 居中，
+           空白回到卡片外左右对称，像留白而不是缺口；
+         ②卡内取消各块自己的限宽，正文/例子/小例题/要背/深讲全部顶到
+           同一条右边缘。卡内宽 1020-96=924px，正文 17px 约 54 字一行，
+           和之前限宽的行长一样，好读程度不变，只是不再空右边；
+         ③图恢复 660 合适尺寸居中，不为填空专门放大。 */
+      @media (min-width:1024px){
+        .wrap{max-width:1180px;padding:34px 40px 104px}
+        .ch3,.ch-wrap{max-width:1020px;margin-left:auto;margin-right:auto}
+        section.card,.card{padding:40px 48px}
+        .card p,.intro-plain,.oneline,.lead,.deep p,
+        .mini-steps,.walk p,.walk-steps,.focus-text{max-width:none}
+        .ch3-head p{max-width:52em}
+        .fig,.svg-wrap{max-width:660px}
+      }
+      @media (min-width:1680px){
+        .wrap{max-width:1180px}
+      }
+    </style>
   </head>
   <body>
     <div class="wrap">
