@@ -2592,7 +2592,90 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
       @media (prefers-reduced-motion:reduce){.g-pop,.g-shake,.g-particle{animation:none}
         .game-entry,.g-mode,.g-opt,.g-btn,.g-start{transition:none}}
     </style>
-</style></head>
+</style>
+    <style id="v55-backbone-color">
+      /* v55 重点主干颜色区分（全站统一语义色）：
+         紫＝主干词（定义骨架、必须写出的词） 青＝关系/流程（对应、组成、→）
+         橙＝数字/公式/限定条件（必、只、至少、=） 红＝易错否定（不是、不能、别）
+         金＝要背/要写框与速背主干链。加粗不再是白色一片。 */
+      :root{
+        --k-main:#5b4bc4; --k-main-bg:#eeebff;
+        --k-rel:#0b7285;  --k-rel-bg:#e0f2f5;
+        --k-num:#b45f06;  --k-num-bg:#fdf0dd;
+        --k-trap:#c0392b; --k-trap-bg:#fdecea;
+        --k-gold:#8a5a00; --k-gold-solid:#d9a441; --k-gold-bg:#fdf6e0;
+      }
+      @media (prefers-color-scheme:dark){
+        :root{
+          --k-main:#b3a6ff; --k-main-bg:rgba(139,124,246,.16);
+          --k-rel:#5fd4de;  --k-rel-bg:rgba(95,212,222,.13);
+          --k-num:#f2b544;  --k-num-bg:rgba(242,181,68,.13);
+          --k-trap:#ff8a7a; --k-trap-bg:rgba(255,138,122,.13);
+          --k-gold:#f3c96b; --k-gold-solid:#d9a441; --k-gold-bg:rgba(217,164,65,.10);
+        }
+      }
+      /* 学习区加粗＝主干，默认紫；语义类由脚本按词义打标 */
+      .card b,.mem b,.term b,.oneline b,.must b,.exam-row b,.ex .a b,
+      .tk-std b,.tk-noun b,.goal b,.mnemonic b,.judge b,.vs-cell b,
+      .part-detail b,.subj-note b,figcaption b,table.cmp td b{
+        color:var(--k-main);font-weight:800;
+        text-decoration:underline;text-decoration-thickness:2px;
+        text-underline-offset:3px;text-decoration-color:var(--k-main-bg);
+      }
+      .card b.k-rel,.mem b.k-rel,.term b.k-rel,.oneline b.k-rel,.must b.k-rel,
+      .exam-row b.k-rel,.ex .a b.k-rel,.tk-std b.k-rel,.tk-noun b.k-rel,
+      .goal b.k-rel,.mnemonic b.k-rel,.judge b.k-rel,.vs-cell b.k-rel,
+      .part-detail b.k-rel,figcaption b.k-rel,table.cmp td b.k-rel{
+        color:var(--k-rel);text-decoration-color:var(--k-rel-bg)}
+      .card b.k-num,.mem b.k-num,.term b.k-num,.oneline b.k-num,.must b.k-num,
+      .exam-row b.k-num,.ex .a b.k-num,.tk-std b.k-num,.tk-noun b.k-num,
+      .goal b.k-num,.mnemonic b.k-num,.judge b.k-num,.vs-cell b.k-num,
+      .part-detail b.k-num,figcaption b.k-num,table.cmp td b.k-num{
+        color:var(--k-num);text-decoration-color:var(--k-num-bg)}
+      .card b.k-trap,.mem b.k-trap,.term b.k-trap,.oneline b.k-trap,.must b.k-trap,
+      .exam-row b.k-trap,.ex .a b.k-trap,.tk-std b.k-trap,.tk-noun b.k-trap,
+      .goal b.k-trap,.mnemonic b.k-trap,.judge b.k-trap,.vs-cell b.k-trap,
+      .part-detail b.k-trap,figcaption b.k-trap,table.cmp td b.k-trap{
+        color:var(--k-trap);text-decoration-color:var(--k-trap-bg)}
+      /* 标签词（要写/判据/主干…）金色，不带下划线 */
+      b.k-label,.k-label{color:var(--k-gold)!important;text-decoration:none!important;font-weight:900}
+      /* 标题、按钮、框头里的加粗保持原样，不抢正文主干 */
+      .card h2 b,.card h3 b,.card h4 b,.mem-head b,.term h3 b,
+      button b,.exam-head b,.sec-head b{color:inherit;text-decoration:none}
+      .mem-head b{color:var(--ink)}
+      /* 点线认词＝青（关系/套路词），易错行里仍红 */
+      mark.kw{background:var(--k-rel-bg);color:var(--k-rel);font-weight:800;
+        border-radius:4px;padding:0 4px}
+      .trap mark.kw,.exam-row.trap mark.kw{background:var(--k-trap-bg);color:var(--k-trap)}
+      .exam-row.trap b{color:var(--k-trap);text-decoration-color:var(--k-trap-bg)}
+      /* 要背金框：金边金底，和普通紫框分开 */
+      .mem{border:2px solid var(--k-gold-solid);background:var(--k-gold-bg)}
+      .mem-k{background:var(--k-gold-solid);color:#1d1503}
+      .mem-type{border-color:var(--k-gold-solid);color:var(--k-gold)}
+      .b-mem{background:var(--k-gold-solid);color:#1d1503}
+      .tk-std .tk-k{color:var(--k-gold)}
+      /* 速背主干链：什么 + 什么 + 什么，先背这串再读范文 */
+      .backbone{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+        margin:10px 0 12px;padding:10px 12px;border:1.5px dashed var(--k-gold-solid);
+        border-radius:12px;background:var(--panel)}
+      .term .backbone{margin:10px 0}
+      .bb-k{flex:none;font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--k-gold)}
+      .bb-chip{font-weight:800;font-size:calc(14.5px * var(--read-scale,1));line-height:1.45;
+        padding:3px 10px;border-radius:999px;border:1.5px solid currentColor;overflow-wrap:anywhere}
+      .bb-main{color:var(--k-main);background:var(--k-main-bg)}
+      .bb-rel{color:var(--k-rel);background:var(--k-rel-bg)}
+      .bb-num{color:var(--k-num);background:var(--k-num-bg)}
+      .bb-trap{color:var(--k-trap);background:var(--k-trap-bg)}
+      .bb-plus{flex:none;color:var(--muted);font-weight:900}
+      /* 首页图例色字 */
+      .lg-main{color:var(--k-main);font-weight:800}
+      .lg-rel{color:var(--k-rel);font-weight:800}
+      .lg-num{color:var(--k-num);font-weight:800}
+      .lg-trap{color:var(--k-trap);font-weight:800}
+      .lg-gold{color:var(--k-gold);font-weight:800}
+      @media print{.backbone,.bb-chip,.mem,mark.kw{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    </style>
+  </head>
   <body>
     <div class="wrap">
       <nav class="crumb" id="crumb" hidden aria-label="当前位置">
@@ -2633,6 +2716,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
           </button>
           <div class="subj-note" style="text-align:left">
             <p><b>要背的点直接标在各知识点里</b>：每节「一句话」下面的金框就是这一节要背的范文 / 骨架 / 模板，框头标了题型——名词解释照范文默、问答背骨架、大题背模板、选择只认判据。学到哪一节，就背哪一节的金框，再做下面的可能考题验证。</p>
+            <p>颜色这样看：<span class="lg-main">紫＝主干词</span>（定义骨架、必须写出的词）、<span class="lg-rel">青＝关系 / 流程</span>（对应、组成、→）、<span class="lg-num">橙＝数字 / 公式 / 限定</span>（必、只、至少、＝）、<span class="lg-trap">红＝易错否定</span>（不是、不能、别）。<span class="lg-gold">金框</span>顶部先背「速背主干」那串什么＋什么＋什么，再读下面的范文。</p>
             <p><b>从 0 开始，只看这里够用。</b>计组、OS 同在 1 月 4 日考，算法 1 月 7 日下午机试；先学哪科自己定，进一科就按菜单顺序走。</p>
             <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。金底是大题章。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-mem">★ 要背</span> 金框，标题型，学到这节就背它；
@@ -10299,5 +10383,111 @@ return 0;
         refreshCounts(); refreshXp();
       })();
     </script>
-</body>
+
+    <script>
+      /* v55 重点主干上色 + 速背主干链（什么+什么+什么）
+         加粗按词义分四色；要背金框与名词卡的范文里抽主干词串成速背链。 */
+      (function () {
+        var LABELS = ["要写", "要背", "判据", "主干", "速记", "口诀", "标准答案",
+          "必背范文", "背这副骨架", "关键行", "过关标准", "答题顺序", "填空认书版",
+          "说人话", "说清楚版", "先背", "速背主干"];
+        var TRAP = /(不是|不能|不要|别把|别混|别写|别叠|不考|没有|不等于|禁止|切勿|不对应|不属于|不可|不得|不会|不选|不写|不混|不叠|不占|不超|不借|不比|不保留|不直接|不要写反|写反|易错|坑)/;
+        var REL = /(→|⇒|对应|组成|构成|顺序|导致|决定|相连|连接|传送|传递|先.+后)/;
+        var NUM = /([0-9０-９]|＝|=|≤|≥|×|÷|%|必须|必有|必考|必背|至少|最多|最少|每条|每个|每步|只|仅|全部|所有|恰好|固定|一组|一个|一条)/;
+        function classify(t) {
+          if (TRAP.test(t)) return "trap";
+          if (REL.test(t)) return "rel";
+          if (NUM.test(t)) return "num";
+          return "main";
+        }
+        function clean(t) {
+          return (t || "").replace(/\s+/g, " ").trim()
+            .replace(/^[「『（(【\s]+/, "").replace(/[」』）)】。；;，,：:\s]+$/, "");
+        }
+        function isLabel(t) {
+          var c = clean(t).replace(/[：:]$/, "");
+          return LABELS.indexOf(c) >= 0 || (/^[^\s]{1,8}[：:]$/.test(t.trim()) && c.length <= 8);
+        }
+        /* 1) 全站学习区加粗按语义上色；「主干：…」这类把标签拆出来单独金色 */
+        var scope = ".card b,.mem b,.term b,.oneline b,.must b,.exam-row b,.ex .a b," +
+          ".tk-std b,.tk-noun b,.goal b,.mnemonic b,.judge b,.vs-cell b,figcaption b,table.cmp td b";
+        document.querySelectorAll(scope).forEach(function (b) {
+          if (b.closest("h2,h3,h4,button,.mem-head,.exam-head,.sec-head,.tk-tpl,.source-code,pre,code")) return;
+          var t = b.textContent.trim();
+          if (!t) return;
+          var m = t.match(/^([^：:]{1,10}[：:])([\s\S]+)$/);
+          if (m && LABELS.indexOf(clean(m[1]).replace(/[：:]$/, "")) >= 0 && b.children.length === 0) {
+            var lab = document.createElement("span");
+            lab.className = "k-label"; lab.textContent = m[1];
+            b.textContent = m[2];
+            b.parentNode.insertBefore(lab, b);
+            t = m[2].trim();
+            if (!t) { b.remove(); return; }
+          } else if (isLabel(t)) {
+            b.classList.add("k-label"); return;
+          }
+          b.classList.add("k-" + classify(t));
+        });
+        /* 2) 从范文/骨架的加粗里抽主干词，串成速背链 */
+        function chipsFrom(root) {
+          var out = [], seen = {};
+          root.querySelectorAll("b").forEach(function (b) {
+            if (b.closest(".mem-head,.tk-tpl,.source-code,pre,code,button,h3")) return;
+            var t = clean(b.textContent);
+            if (!t || isLabel(t) || t.length < 2) return;
+            var pieces = t.length > 22 ? t.split(/[、，；;]/) : [t];
+            pieces.forEach(function (pc) {
+              pc = clean(pc);
+              if (pc.length < 2 || pc.length > 26 || isLabel(pc)) return;
+              if (/^(例|坑|注意|其中|即|也就是)$/.test(pc)) return;
+              if (seen[pc]) return;
+              seen[pc] = 1; out.push(pc);
+            });
+          });
+          return out.slice(0, 8);
+        }
+        function makeChain(chips) {
+          var box = document.createElement("div");
+          box.className = "backbone";
+          box.setAttribute("aria-label", "速背主干：" + chips.join("加"));
+          var k = document.createElement("span");
+          k.className = "bb-k"; k.textContent = "速背主干";
+          box.appendChild(k);
+          chips.forEach(function (c, i) {
+            if (i > 0) {
+              var plus = document.createElement("span");
+              plus.className = "bb-plus"; plus.textContent = "+";
+              plus.setAttribute("aria-hidden", "true");
+              box.appendChild(plus);
+            }
+            var chip = document.createElement("span");
+            chip.className = "bb-chip bb-" + classify(c);
+            chip.textContent = c;
+            box.appendChild(chip);
+          });
+          return box;
+        }
+        /* 要背金框：链放框头下面，先背这串再读范文 */
+        document.querySelectorAll(".mem").forEach(function (mem) {
+          if (mem.querySelector(":scope > .backbone")) return;
+          var chips = chipsFrom(mem);
+          if (chips.length < 3) return;
+          var head = mem.querySelector(":scope > .mem-head");
+          var chain = makeChain(chips);
+          if (head && head.nextSibling) mem.insertBefore(chain, head.nextSibling);
+          else if (head) mem.appendChild(chain);
+          else mem.insertBefore(chain, mem.firstChild);
+        });
+        /* 名词卡（微命令/微指令/微程序这类）：链放在「要写」范文前面 */
+        document.querySelectorAll(".term").forEach(function (term) {
+          if (term.querySelector(".backbone")) return;
+          var say = term.querySelector(".say");
+          if (!say) return;
+          var chips = chipsFrom(say);
+          if (chips.length < 2) return;
+          term.insertBefore(makeChain(chips), say);
+        });
+      })();
+    </script>
+  </body>
 </html>
