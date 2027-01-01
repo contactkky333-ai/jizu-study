@@ -2440,6 +2440,40 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
 .source-tbl table.bank-tbl{width:100%;table-layout:auto}
 .source-tbl th,.source-tbl td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
 @media (max-width:560px){.source-card .source-drill .ex{box-shadow:3px 3px 0 var(--accent-soft);padding:14px}.source-code{font-size:12.5px}}
+</style>
+    <style id="trunk-main">
+      /* 先背这个 · 能拿分的主干 */
+      .tk-hero{background:var(--amber-bg);border:2px solid var(--amber);border-radius:18px;padding:20px 18px;margin-top:12px}
+      .tk-hero h1{margin:0;font-size:28px;line-height:1.3}
+      .tk-hero p{margin:8px 0 0;font-size:16px;line-height:1.7}
+      .tk-order{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .tk-order button{border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:999px;
+        font:inherit;font-weight:800;font-size:15px;padding:8px 18px;cursor:pointer;min-height:48px}
+      .tk-sec{margin-top:26px;scroll-margin-top:90px}
+      .tk-sec>h2{margin:0 0 4px;font-size:24px}
+      .tk-sec>.tk-sub{margin:0 0 12px;color:var(--muted);font-size:15.5px;line-height:1.65}
+      .tk-card{background:var(--panel);border:2px solid var(--ink);border-radius:16px;
+        box-shadow:5px 5px 0 var(--accent-soft,rgba(14,124,134,.18));padding:16px 18px;margin-top:14px}
+      .tk-card h3{margin:0 0 8px;font-size:18px}
+      .tk-card p,.tk-card li{font-size:16px;line-height:1.72}
+      .tk-card p{margin:7px 0}
+      .tk-card ul,.tk-card ol{margin:7px 0;padding-left:1.35em}
+      .tk-card li{margin:5px 0}
+      .tk-std{background:var(--chip-bg);border-radius:12px;padding:12px 14px;margin:10px 0}
+      .tk-std .tk-k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+      .tk-std p{margin:4px 0}
+      .tk-tpl{font-family:var(--mono);font-size:14.5px;line-height:1.75;background:var(--board-bg);color:var(--board-ink);
+        border-radius:12px;padding:13px 15px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+      .tk-nouns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+      @media (max-width:720px){.tk-nouns{grid-template-columns:minmax(0,1fr)}}
+      .tk-noun{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
+      .tk-noun b{font-size:16.5px}
+      .tk-noun p{margin:5px 0 0;font-size:15.5px;line-height:1.68}
+      .tk-go{border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);
+        font:inherit;font-weight:800;font-size:14.5px;padding:9px 18px;cursor:pointer;min-height:44px;margin-top:10px}
+      .tk-scan{color:var(--muted)}
+      .tk-scan b{color:var(--ink)}
+    </style>
 </style></head>
   <body>
     <div class="wrap">
@@ -2473,8 +2507,9 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
             </button>
           </div>
           <hr class="ny-rule" />
-          <div class="ny-list"><button class="ny-item star-item" data-go="jizu"><span class="ny-no">计</span><span class="ny-name">计算机组成<small>六章 · 计算 · 连接 · IO</small></span><span class="ny-tag star">三大题章</span></button><button class="ny-item star-item" data-go="os"><span class="ny-no">OS</span><span class="ny-name">操作系统<small>九章 + 论述 · 第2章不考</small></span><span class="ny-tag star">五大题章</span></button><button class="ny-item star-item" data-go="algo"><span class="ny-no">算</span><span class="ny-name">算法分析与设计<small>六章 · 机试 12 题</small></span><span class="ny-tag star">机试编程</span></button></div>
+          <div class="ny-list"><button class="ny-item star-item" data-go="trunk"><span class="ny-no">背</span><span class="ny-name">先背这个 · 能拿分的主干<small>计组 / OS / 算法必背范文 + 大题模板，背完再进章做题</small></span><span class="ny-tag star">先背这个</span></button><button class="ny-item star-item" data-go="jizu"><span class="ny-no">计</span><span class="ny-name">计算机组成<small>六章 · 计算 · 连接 · IO</small></span><span class="ny-tag star">三大题章</span></button><button class="ny-item star-item" data-go="os"><span class="ny-no">OS</span><span class="ny-name">操作系统<small>九章 + 论述 · 第2章不考</small></span><span class="ny-tag star">五大题章</span></button><button class="ny-item star-item" data-go="algo"><span class="ny-no">算</span><span class="ny-name">算法分析与设计<small>六章 · 机试 12 题</small></span><span class="ny-tag star">机试编程</span></button></div>
           <div class="subj-note" style="text-align:left">
+            <p><b>时间紧先点第一行「先背这个」</b>：能拿分的主干（必背范文、大题模板、速算公式）全收在一页，先背完它，再进各章做可能考题验证。</p>
             <p><b>从 0 开始，只看这里够用。</b>计组、OS 同在 1 月 4 日考，算法 1 月 7 日下午机试；先学哪科自己定，进一科就按菜单顺序走。</p>
             <p>每章同一套排法：<b>先懂一句话 → 考试地图 → 分步学（判据后马上做题）→ 考前速记</b>。金底是大题章。</p>
             <p><span class="badge b-star">★ 必看 / 必做</span> 不能漏，先看先做；<span class="badge b-star">可能考</span> 老师划重点、作业小测原题，先练；<span class="badge b-write">要写</span> 考试亲手写的名词、简答、伪代码骨架；<span class="badge b-var">练思想·变式</span> 同考点换问法，只看关键行；<span class="badge b-ins">保险</span> 低概率，时间紧跳过。</p>
@@ -2499,7 +2534,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         <section class="ny-menu" aria-label="计组章节菜单">
           <div class="ny-head"><span class="ny-title">计组</span></div>
           <hr class="ny-rule" />
-          <div class="ny-list"><button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">概论<small>存储程序、五大部件</small></span><span class="ny-tag">选择·名词·问答</span></button><button class="ny-item star-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">信息表示与运算<small>补码、移位、乘除、CRC</small></span><span class="ny-tag star">计算大题</span></button><button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">CPU 怎么工作<small>取指→译码→执行七步</small></span><span class="ny-tag">问答·选择</span></button><button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">指令系统<small>指令格式、寻址、分段</small></span><span class="ny-tag">认读·计算</span></button><button class="ny-item star-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-tag star">连接大题</span></button><button class="ny-item star-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">I/O 系统<small>总线必背、仲裁、屏蔽字</small></span><span class="ny-tag star">IO 大题</span></button><button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>CRC · 除法 · BCD · 移位</small></span><span class="ny-tag">随开随算</span></button></div>
+          <div class="ny-list"><button class="ny-item star-item" data-go="trunk" data-anchor="trunk-jizu"><span class="ny-no">背</span><span class="ny-name">先背这个 · 计组主干<small>12 名词范文 · 问答骨架 · 三大题模板</small></span><span class="ny-tag star">先背这个</span></button><button class="ny-item" data-go="ch1"><span class="ny-no">01</span><span class="ny-name">概论<small>存储程序、五大部件</small></span><span class="ny-tag">选择·名词·问答</span></button><button class="ny-item star-item" data-go="ch2"><span class="ny-no">02</span><span class="ny-name">信息表示与运算<small>补码、移位、乘除、CRC</small></span><span class="ny-tag star">计算大题</span></button><button class="ny-item" data-go="ch3"><span class="ny-no">03</span><span class="ny-name">CPU 怎么工作<small>取指→译码→执行七步</small></span><span class="ny-tag">问答·选择</span></button><button class="ny-item" data-go="ch4"><span class="ny-no">04</span><span class="ny-name">指令系统<small>指令格式、寻址、分段</small></span><span class="ny-tag">认读·计算</span></button><button class="ny-item star-item" data-go="ch6"><span class="ny-no">06</span><span class="ny-name">存储系统<small>芯片扩展连线，往年题14</small></span><span class="ny-tag star">连接大题</span></button><button class="ny-item star-item" data-go="ch7"><span class="ny-no">07</span><span class="ny-name">I/O 系统<small>总线必背、仲裁、屏蔽字</small></span><span class="ny-tag star">IO 大题</span></button><button class="ny-item" data-go="tools"><span class="ny-no">✦</span><span class="ny-name">算式工具<small>CRC · 除法 · BCD · 移位</small></span><span class="ny-tag">随开随算</span></button></div>
           <p class="subj-note">第5章汇编语言层老师明确整章不考，不上菜单。时间紧先练第2、6、7章大题，再补第1、3、4章名词问答。</p>
         </section>
       </div>
@@ -2508,7 +2543,7 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         <section class="ny-menu" aria-label="操作系统章节菜单">
           <div class="ny-head"><span class="ny-title">操作系统</span></div>
           <hr class="ny-rule" />
-          <div class="ny-list"><button class="ny-item" data-go="os1"><span class="ny-no">01</span><span class="ny-name">操作系统概述<small>管家、三特征、批处理分时实时</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item" data-go="os3"><span class="ny-no">03</span><span class="ny-name">进程管理<small>进程 PCB、三态四边、线程</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os4"><span class="ny-no">04</span><span class="ny-name">中断和处理机调度<small>FCFS/SJF/HRRN/剥夺优先级</small></span><span class="ny-tag star">调度大题</span></button><button class="ny-item star-item" data-go="os5"><span class="ny-no">05</span><span class="ny-name">互斥、同步和通信<small>信号量 PV、生产者消费者</small></span><span class="ny-tag star">PV 大题</span></button><button class="ny-item star-item" data-go="os6"><span class="ny-no">06</span><span class="ny-name">死锁<small>四条件、银行家算法</small></span><span class="ny-tag star">银行家大题</span></button><button class="ny-item star-item" data-go="os7"><span class="ny-no">07</span><span class="ny-name">内存管理<small>分区分配、分页地址转换</small></span><span class="ny-tag star">地址大题</span></button><button class="ny-item star-item" data-go="os8"><span class="ny-no">08</span><span class="ny-name">虚拟存储管理<small>缺页、FIFO/LRU/OPT 置换</small></span><span class="ny-tag star">置换大题</span></button><button class="ny-item" data-go="os9"><span class="ny-no">09</span><span class="ny-name">设备管理<small>DMA、SPOOLing、磁盘调度</small></span><span class="ny-tag">选择·小题</span></button><button class="ny-item" data-go="os10"><span class="ny-no">10</span><span class="ny-name">文件管理<small>物理结构、目录、位示图</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os11"><span class="ny-no">论</span><span class="ny-name">论述题<small>前沿技术二选一 · 鸿蒙首选</small></span><span class="ny-tag star">论述二选一</span></button><button class="ny-item" data-go="osTool"><span class="ny-no">✦</span><span class="ny-name">OS 工具<small>页面置换步进 · 调度速算</small></span><span class="ny-tag">随开随算</span></button></div>
+          <div class="ny-list"><button class="ny-item star-item" data-go="trunk" data-anchor="trunk-os"><span class="ny-no">背</span><span class="ny-name">先背这个 · OS 主干<small>五大题模板 · 论述四论点 · 简答判据</small></span><span class="ny-tag star">先背这个</span></button><button class="ny-item" data-go="os1"><span class="ny-no">01</span><span class="ny-name">操作系统概述<small>管家、三特征、批处理分时实时</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item" data-go="os3"><span class="ny-no">03</span><span class="ny-name">进程管理<small>进程 PCB、三态四边、线程</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os4"><span class="ny-no">04</span><span class="ny-name">中断和处理机调度<small>FCFS/SJF/HRRN/剥夺优先级</small></span><span class="ny-tag star">调度大题</span></button><button class="ny-item star-item" data-go="os5"><span class="ny-no">05</span><span class="ny-name">互斥、同步和通信<small>信号量 PV、生产者消费者</small></span><span class="ny-tag star">PV 大题</span></button><button class="ny-item star-item" data-go="os6"><span class="ny-no">06</span><span class="ny-name">死锁<small>四条件、银行家算法</small></span><span class="ny-tag star">银行家大题</span></button><button class="ny-item star-item" data-go="os7"><span class="ny-no">07</span><span class="ny-name">内存管理<small>分区分配、分页地址转换</small></span><span class="ny-tag star">地址大题</span></button><button class="ny-item star-item" data-go="os8"><span class="ny-no">08</span><span class="ny-name">虚拟存储管理<small>缺页、FIFO/LRU/OPT 置换</small></span><span class="ny-tag star">置换大题</span></button><button class="ny-item" data-go="os9"><span class="ny-no">09</span><span class="ny-name">设备管理<small>DMA、SPOOLing、磁盘调度</small></span><span class="ny-tag">选择·小题</span></button><button class="ny-item" data-go="os10"><span class="ny-no">10</span><span class="ny-name">文件管理<small>物理结构、目录、位示图</small></span><span class="ny-tag">选择·简答</span></button><button class="ny-item star-item" data-go="os11"><span class="ny-no">论</span><span class="ny-name">论述题<small>前沿技术二选一 · 鸿蒙首选</small></span><span class="ny-tag star">论述二选一</span></button><button class="ny-item" data-go="osTool"><span class="ny-no">✦</span><span class="ny-name">OS 工具<small>页面置换步进 · 调度速算</small></span><span class="ny-tag">随开随算</span></button></div>
           <p class="subj-note">范围以黄老师资料 + 录音为准，<b>第2章明确不考</b>不上菜单。时间紧先练金底五章大题和论述，再补第1、3、9、10章选择简答。</p>
         </section>
       </div>
@@ -2517,8 +2552,301 @@ pre.code{white-space:pre-wrap;overflow-x:hidden;overflow-wrap:anywhere}
         <section class="ny-menu" aria-label="算法章节菜单">
           <div class="ny-head"><span class="ny-title">算法</span></div>
           <hr class="ny-rule" />
-          <div class="ny-list"><button class="ny-item" data-go="al1"><span class="ny-no">01</span><span class="ny-name">算法概述<small>四特性、复杂度记号</small></span><span class="ny-tag">单选</span></button><button class="ny-item star-item" data-go="al2"><span class="ny-no">02</span><span class="ny-name">递归与分治<small>二分、快排、合并逆序对</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al3"><span class="ny-no">03</span><span class="ny-name">动态规划<small>矩阵链、LCS、数字三角形</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al4"><span class="ny-no">04</span><span class="ny-name">贪心算法<small>会议安排、背包、程序存储</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al5"><span class="ny-no">05</span><span class="ny-name">回溯法<small>0-1 背包、TSP、n 后</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item" data-go="al6"><span class="ny-no">06</span><span class="ny-name">分支限界法<small>只考 6.1/6.2、五方法对照</small></span><span class="ny-tag">单选</span></button><button class="ny-item" data-go="algoTool"><span class="ny-no">✦</span><span class="ny-name">算法工具<small>二分查找步进演示</small></span><span class="ny-tag">随开随算</span></button></div>
+          <div class="ny-list"><button class="ny-item star-item" data-go="trunk" data-anchor="trunk-algo"><span class="ny-no">背</span><span class="ny-name">先背这个 · 算法主干<small>12 题骨架关键行 · 单选判据</small></span><span class="ny-tag star">先背这个</span></button><button class="ny-item" data-go="al1"><span class="ny-no">01</span><span class="ny-name">算法概述<small>四特性、复杂度记号</small></span><span class="ny-tag">单选</span></button><button class="ny-item star-item" data-go="al2"><span class="ny-no">02</span><span class="ny-name">递归与分治<small>二分、快排、合并逆序对</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al3"><span class="ny-no">03</span><span class="ny-name">动态规划<small>矩阵链、LCS、数字三角形</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al4"><span class="ny-no">04</span><span class="ny-name">贪心算法<small>会议安排、背包、程序存储</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item star-item" data-go="al5"><span class="ny-no">05</span><span class="ny-name">回溯法<small>0-1 背包、TSP、n 后</small></span><span class="ny-tag star">编程·填空</span></button><button class="ny-item" data-go="al6"><span class="ny-no">06</span><span class="ny-name">分支限界法<small>只考 6.1/6.2、五方法对照</small></span><span class="ny-tag">单选</span></button><button class="ny-item" data-go="algoTool"><span class="ny-no">✦</span><span class="ny-name">算法工具<small>二分查找步进演示</small></span><span class="ny-tag">随开随算</span></button></div>
           <p class="subj-note">机试 2027-01-07 下午：单选 20 分、程序填空 40 分、编程 40 分，<b>12 题抽 4–5 道换题面、思想不变</b>。填空认王晓东书版写法，编程套骨架。时间紧先默写 12 题骨架，再扫单选判据。</p>
+        </section>
+      </div>
+
+
+      <!-- ============ 先背这个 · 能拿分的主干 ============ -->
+      <div id="trunkWrap" hidden>
+        <section class="tk-hero">
+          <h1>先背这个 · 能拿分的主干</h1>
+          <p>像计算机英语的必背组：每条先一句<b>中文主干</b>，再给<b>【标准答案 / 模板】</b>——照着默写，考场直接写。只收能拿分的：必背名词范文、问答骨架、大题模板、速算公式；细节和练题回各章。</p>
+          <p><b>背的顺序：</b>计组 + OS 同在 1 月 4 日考，先背这两科；算法 1 月 7 日下午机试，后背。背完一科，回各章只做「可能考」题验证，错哪条回这里补哪条。</p>
+          <div class="tk-order">
+            <button type="button" data-go="trunk" data-anchor="trunk-jizu">① 计组主干</button>
+            <button type="button" data-go="trunk" data-anchor="trunk-os">② OS 主干</button>
+            <button type="button" data-go="trunk" data-anchor="trunk-algo">③ 算法主干</button>
+          </div>
+        </section>
+
+        <section class="tk-sec" id="trunk-jizu">
+          <h2>计组主干（1 月 4 日考）</h2>
+          <p class="tk-sub">卷面：选择 20 题 × 2 分 + 名词解释 5–6 题 + 问答 + 大题 3 道（第 2 章计算、第 6 章 CPU 连接、第 7 章 I/O）。下面三块正好对上：12 个名词池、问答骨架、三大题模板。</p>
+
+          <h3 style="margin:16px 0 0;font-size:19px">A · 必背名词 12 词（名词解释就从这里出，逐条默写）</h3>
+          <div class="tk-nouns">
+            <div class="tk-noun"><b>机器字长</b><p>计算机能直接并行处理的二进制数据位数，通常与寄存器、ALU 的位数一致。字长越长，数的表示范围和精度越高。</p></div>
+            <div class="tk-noun"><b>主频</b><p>CPU 的时钟频率，即每秒的时钟周期数，单位 Hz（常用 GHz）。时钟周期 = 1 ÷ 主频。主频高不等于速度快，还要看每条指令耗几个时钟。</p></div>
+            <div class="tk-noun"><b>运算速度</b><p>单位时间内执行的指令条数，常用 MIPS（每秒百万条指令）表示。MIPS = 主频 ÷ 每指令平均时钟数（CPI），主频先换成 MHz 再除。</p></div>
+            <div class="tk-noun"><b>微命令与微操作</b><p>微命令是控制器发出的控制信号；微操作是微命令控制下完成的最基本操作。记法：微命令是信号（名词），微操作是动作（动词），一条微命令对应一个微操作。</p></div>
+            <div class="tk-noun"><b>微指令</b><p>一组微命令的集合，含控制字段和下条微指令地址字段，以二进制形式存放在控制器内的控制存储器中，一个微周期执行一条。</p></div>
+            <div class="tk-noun"><b>微程序</b><p>解释执行一条机器指令的有序微指令序列，存放在控制存储器中。一条机器指令对应一段微程序，一段微程序由多条微指令组成——别写反。</p></div>
+            <div class="tk-noun"><b>高速缓存（Cache）</b><p>位于 CPU 与主存之间、速度接近 CPU 的小容量高速存储器，存放当前最活跃的程序和数据，解决 CPU 与主存的速度不匹配，对程序员透明。平均访存时间 = 命中时间 + 缺失率 × 缺失开销。</p></div>
+            <div class="tk-noun"><b>随机存储器（RAM）</b><p>可随机读写、存取时间与存储地址无关的半导体存储器，易失性：断电信息丢失。SRAM 不需刷新、快而贵；DRAM 靠电容存电、需要刷新。</p></div>
+            <div class="tk-noun"><b>虚拟存储器</b><p>由主存与辅存构成、软硬件共同管理的逻辑地址空间，扩大可用容量，对应用程序员透明。记对照：Cache—主存补速度，主存—辅存扩容量。</p></div>
+            <div class="tk-noun"><b>存储器带宽</b><p>单位时间内存储器能传送的数据量（字节/秒或位/秒），等于数据宽度 × 传送频率。带宽越大，每秒搬的数据越多。</p></div>
+            <div class="tk-noun"><b>I/O 接口</b><p>连接 CPU 与外设的逻辑电路，负责数据缓冲、信号格式与电平转换、状态与控制信息传递、设备地址译码，协调 CPU 与外设的速度与时序差异。</p></div>
+            <div class="tk-noun"><b>I/O 端口</b><p>I/O 接口中可被 CPU 直接访问的寄存器，包括数据端口、状态端口和控制端口，CPU 通过端口地址对它们进行读写。端口是寄存器，不是物理插口；一个接口可有多个端口。</p></div>
+          </div>
+
+          <div class="tk-card">
+            <h3>B1 · 速算模板：GHz 算 MIPS（先换单位再除）</h3>
+            <div class="tk-tpl">时钟周期 = 1 ÷ 主频
+MIPS = 主频(MHz) ÷ CPI（每指令平均时钟数）
+例：主频 2GHz = 2000MHz，CPI = 2 → MIPS = 2000 ÷ 2 = 1000
+例：主频 4MHz，指令周期 8 个时钟 → 时钟周期 0.25μs，
+    指令时间 2μs → 速度 = 1 ÷ 2μs = 0.5 MIPS
+判据：比速度看 MIPS 不看主频——主频翻倍、CPI 涨更多，照样更慢。</div>
+          </div>
+
+          <div class="tk-card">
+            <h3>B2 · 问答骨架：存储程序 + 冯·诺依曼八点</h3>
+            <div class="tk-std"><span class="tk-k">标准答案 · 先写核心句再列八点</span>
+            <p>核心：程序和数据都以二进制形式先装入主存，CPU 按取指—译码—执行自动取出指令执行，人不用中途插手——这就是存储程序原理。指令与数据同存主存、长相相同，靠时间区分：取指周期按 PC 取出的是指令，取操作数周期按有效地址取出的是数据。</p>
+            <p>八点：① 单一处理部件完成计算、存储、通信；② 存储单元是定长的线性组织；③ 存储空间的单元直接寻址；④ 使用低级机器语言，指令通过操作码完成简单操作；⑤ 对计算进行集中的顺序控制；⑥ 硬件由运算器、存储器、控制器、输入、输出五大部件组成；⑦ 数据和指令都用二进制表示；⑧ 执行前程序和数据必须从外存装入主存，工作时自动取出指令执行。</p></div>
+            <p>层次 1–5 级自下而上：微程序机器级 → 一般机器级 → 操作系统级 → 汇编语言级 → 高级语言级；软件实现的机器叫虚拟机器。主机 = CPU + 主存，外存不在主机内。</p>
+          </div>
+
+          <div class="tk-card">
+            <h3>B3 · 问答骨架：CPU 四部分 + 取指模板（PC / IR）</h3>
+            <div class="tk-std"><span class="tk-k">标准答案 · 四个动词写全</span>
+            <p>典型 CPU 四部分：<b>寄存器组</b>——暂存指令、指令地址、操作数及运算结果；<b>ALU</b>——执行算术、逻辑和移位操作（只算不存）；<b>控制器 CU</b>——产生微命令序列，控制取指、译码、执行（指令译码器在控制器里面）；<b>内部总线</b>——在各部件之间传送数据。</p>
+            <p>两套分法别叠着数：粗分 CPU = 运算器 + 控制器（运算器 = ALU + 服务运算的寄存器）；细分才是上面四部分。PC、IR、MAR、MDR 都是寄存器、归寄存器组，不是第五部分；存储器（主存 + 外存）在 CPU 外面。三态门只是开关，开哪个由控制器信号决定。</p></div>
+            <div class="tk-tpl">取指模板（每条指令都一样，先背这串）：
+(PC) → MAR        PC 指下一条，先把地址送 MAR
+PC + 1 → PC       PC 指向再下一条
+主存[MAR] → MDR   按地址把指令取进 MDR
+(MDR) → IR        指令进 IR，译码器认操作码
+单总线分拍版：PC+1 的结果先放暂存器 C，再 (C) → PC。
+PC 存下一条指令地址，IR 存当前正在执行的指令。</div>
+            <div class="tk-tpl">SUB R2, R3 六步（被减数 R2 先入 A）：
+① (PC) → MAR，PC+1 先放 C   ② (C) → PC，主存[MAR] → MDR
+③ (MDR) → IR，译码           ④ (R2) → A（被减数先入 A）
+⑤ (A) − (R3) → C（ALU 算，结果落 C）  ⑥ (C) → R2（写回）
+MOV 这类传送指令一拍直达，不用进 A / C。</div>
+          </div>
+
+          <div class="tk-card">
+            <h3>B4 · 问答骨架：六个工作周期 + 三级时序</h3>
+            <div class="tk-std"><span class="tk-k">标准答案</span>
+            <p>六个工作周期：FT 取指、ST 取源操作数、DT 取目的操作数、ET 执行、IT 中断、DMAT DMA 传送。其中<b>取指 FT 和执行 ET 每条指令必有</b>，其余按需出现（寄存器寻址不用 ST/DT；IT 结束后回 FT 取中断服务程序；DMAT 由 DMA 请求触发插入）。</p>
+            <p>三级时序：<b>工作周期 → 节拍 → 脉冲</b>；节拍就是时钟周期。指令周期 = 取一条指令并执行完的全部时间。</p>
+            <p>访存信号认字母：带 # 是低电平有效——MREQ# = 0 才访存，= 1 不访存；再看 RD# / WR# 分读写。</p></div>
+          </div>
+
+          <div class="tk-card">
+            <h3>B5 · 问答必背：总线定义用途 + 总线仲裁（老师点名必考）</h3>
+            <div class="tk-std"><span class="tk-k">标准答案 · 原样默写</span>
+            <p>总线是连接多个部件、为它们提供共享信息传送通路的一组公共信号线。用途：在各部件之间传送地址、数据和控制信号，使部件间能协调工作；采用总线结构可简化系统设计、便于扩充。系统总线分地址总线（单向，CPU 发出）、数据总线（双向）、控制总线三组。</p></div>
+            <ul>
+              <li><b>链式查询</b>：批准信号沿链传递，离仲裁器近的优先——线少简单，优先级固定，链上故障影响全线。</li>
+              <li><b>计数器定时查询</b>：计数器轮流报号，号对上的获权——优先级可变，线数居中。</li>
+              <li><b>独立请求</b>：每部件一对请求/批准线，仲裁器直接选——响应最快，线最多。</li>
+              <li>三根线：BR 总线请求、BG 总线批准、BS 总线忙。总线带宽 = 总线宽度（字节）× 总线频率。</li>
+            </ul>
+          </div>
+
+          <div class="tk-card">
+            <h3>C1 · 大题模板：第 2 章计算（补码是主攻）</h3>
+            <div class="tk-std"><span class="tk-k">必考句</span><p>计算机没有减法器：<b>减法运算转化为补码的二进制加法实现</b>，A − B = A + [−B]补，符号位一起参加运算。</p></div>
+            <div class="tk-tpl">补码加减四步：
+① 写各数补码（负数：符号位 1、数值位取反 + 1；正数三码相同）
+② 减法变加法：对 [B]补 连符号位取反 + 1 得 [−B]补
+③ 逐位相加，最高位进位舍去
+④ 判溢出：同号相加结果变号 = 溢出；异号相加永不溢出；
+   变形补码双符号位 00/11 正常、01 正溢、10 负溢。最后用真值验算。
+8 位范围：无符号 0~255；原码/反码 −127~+127；补码 −128~+127（0 唯一）。</div>
+            <ul>
+              <li><b>移位考具体数</b>：算术右移补符号位（≈除 2），逻辑右移补 0；算术左移符号跟着移、变号即溢出（≈乘 2）；左移两种最低位都补 0。例：10011100 算术右移 1 位 → 11001110。</li>
+              <li><b>原码一位乘</b>：符号单独异或，数值位乘；乘数最低位为 1 加被乘数、为 0 加 0，每步右移，共 n 次（含加 0），双写别漏。补码一位乘以教材校正法为主答。</li>
+              <li><b>BCD 加法</b>：哪一位超过 9，哪一位加 0110 校正。组合型一个字节放两位 BCD，非组合型放一位。</li>
+              <li><b>CRC</b>：模 2 除法只看最高位，是 1 就异或（不借位、不比大小），余数就是校验位。</li>
+              <li><b>浮点</b>：规格化看尾数最高数值位为 1；阶码决定范围、尾数决定精度。</li>
+            </ul>
+            <button type="button" class="tk-go" data-go="ch2">去第 2 章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>C2 · 大题模板：第 4 章寻址（认方式 + 算 EA）</h3>
+            <div class="tk-tpl">三步写全：① 方式全称（带括号写「存储器寻址的××寻址」）
+② EA 公式代数  ③ 物理地址 = 段基址 × 16 + EA
+[0100H] 直接 EA=0100H；[BX] 寄存器间接 EA=(BX)
+[BX+0100H] 寄存器相对 EA=(BX)+0100H
+[BX+SI] 基址变址 EA=(BX)+(SI)
+[BX+SI+0100H] 相对基址变址 EA=(BX)+(SI)+0100H
+没括号的数 = 立即数（不访存）；寄存器寻址操作数在寄存器里。
+默认段：BX/SI/DI → DS，BP/SP → SS；段最大 64KB。</div>
+            <button type="button" class="tk-go" data-go="ch4">去第 4 章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>C3 · 大题模板：第 6 章连接（例 6.1 + 往年题 14）</h3>
+            <div class="tk-tpl">连接四步：① 芯片数 = 总容量 ÷ 单片容量
+② 分组：位扩展拼宽（同组片选接一起、同时选中），
+        字扩展拼深（各组片选互斥、轮流选中）
+③ 低位地址进片内共用（片内线数 = log₂ 片内字数），高位做片选
+④ 逐组写地址范围：固定片选位，片内位全 0 → 全 1</div>
+            <div class="tk-std"><span class="tk-k">往年题 14 · 前面几届都考，闭卷默写</span>
+            <p>1K×4 组成 2K×8：芯片数 = (2K×8) ÷ (1K×4) = 4 片。先 2 片位扩展成 1K×8 一组，共 2 组字扩展。A0–A9 片内共用（1K = 2¹⁰）；A10 做组选：第 1 组 CS# = A10，A10 = 0 选、范围 000H–3FFH；第 2 组 CS# = ¬A10（经非门），A10 = 1 选、范围 400H–7FFH。同组两片各管 4 位数据（D3–D0 / D7–D4）。</p></div>
+            <div class="tk-std"><span class="tk-k">课件例 6.1 · 连接例框架</span>
+            <p>A0–A12 片内共用，A13 / A14 进译码器组选，使能 G# = MREQ# OR A15（访存且 A15 = 0 才使能，MREQ# = 1 全不选）。两组 RAM 范围 2000H–3FFFH / 4000H–5FFFH；组内低片接 D0–D3、高片接 D4–D7，字位同时扩展必考。</p></div>
+            <button type="button" class="tk-go" data-go="ch6">去第 6 章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>C4 · 大题模板：第 7 章 I/O（屏蔽字 + 轨迹）</h3>
+            <div class="tk-tpl">屏蔽字填法三步（位序按源号排，1 = 拦住，0 = 放行）：
+① 先定处理次序  ② 排在它前面的源填 0（能打断它）
+③ 它自己和排在后面的源填 1
+例 7.1 处理次序 4→1→3→2：
+源1 = 1110，源2 = 0100，源3 = 0110，源4 = 1111
+轨迹四步：① 列屏蔽表 ② 按请求时刻排序
+③ 高处理优先级且未被屏蔽者可嵌套打断 ④ 后进先出、逐层返回</div>
+            <ul>
+              <li>响应优先级硬件排队定死（同时请求先理谁）；处理优先级靠屏蔽字改（谁能打断谁）。被屏蔽的请求挂起不丢，解除后再响应；响应时机是当前指令执行完。</li>
+              <li>中断过程：请求 → 判优 → 响应（关中断、保存断点、转服务程序）→ 服务 → 返回。</li>
+              <li>四种传送：程序查询（CPU 一直等）、中断（就绪才打断）、DMA（成块直达主存、CPU 只设地址字数和收尾）、通道（有自己的通道指令；三类：字节多路、选择、成组多路）。</li>
+              <li>端口编址：统一编址与存储器同一地址空间、用访存指令；独立编址单独地址空间、用专用 I/O 指令（IN/OUT、IOR/IOW）。</li>
+            </ul>
+            <button type="button" class="tk-go" data-go="ch7">去第 7 章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card tk-scan">
+            <h3>扫认（选择题认脸，不用默写）</h3>
+            <p><b>Cache 四问题</b>：映像规则、查找算法、替换算法、写策略（原理不考，只记四词）。<b>降低平均访存三要素</b>：降低缺失率、减少缺失开销、减少命中时间。<b>两种控制器</b>：组合逻辑 = 硬连线，快但不灵活；微程序 = 存储逻辑型，规整易改但较慢。<b>字段编码位数</b> = 信号数 + 1 取 log₂ 向上取整（7 个信号 → 3 位，8 个 → 4 位）。<b>系统总线三组</b>地址/数据/控制，别和 CPU 内部总线混。<b>第 5 章整章不考</b>，具体指令不考。</p>
+          </div>
+        </section>
+
+        <section class="tk-sec" id="trunk-os">
+          <h2>OS 主干（1 月 4 日考）</h2>
+          <p class="tk-sub">范围就是黄老师资料 + 录音，第 2 章不考。拿分大头：五章大题（调度、PV、银行家、地址转换、页面置换）+ 论述二选一；其余是选择/简答判据。</p>
+
+          <div class="tk-card">
+            <h3>A1 · 大题模板：处理机调度四算法</h3>
+            <div class="tk-tpl">每题先写三公式，再排顺序：
+周转时间 = 完成时间 − 到达时间
+带权周转时间 = 周转时间 ÷ 服务时间
+平均周转 = 各周转之和 ÷ 进程数
+FCFS 按到达先后；SJF 非剥夺、选已到达中服务最短的；
+HRRN 响应比 = (等待 + 服务) ÷ 服务 = 1 + 等待 ÷ 服务，
+     每次选响应比最高，平局按先来先服务；
+剥夺优先级：新进程到达时重选，优先级高者抢 CPU（数字小优先，
+     以题面表为准）。SRT 只考概念、不出计算。</div>
+            <button type="button" class="tk-go" data-go="os4">去调度章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>A2 · 大题模板：信号量 PV（生产者—消费者当母版）</h3>
+            <div class="tk-tpl">P(S)：S − 1，S &lt; 0 则阻塞排队（申请）
+V(S)：S + 1，S ≤ 0 则唤醒一个等待进程（释放）
+S &lt; 0 时 |S| = 等待进程数（如 S = −3：3 个在等）
+
+semaphore empty = n, full = 0, mutex = 1;
+生产者：P(empty); P(mutex); 放产品; V(mutex); V(full);
+消费者：P(full);  P(mutex); 取产品; V(mutex); V(empty);
+铁律：先 P 同步（等条件）再 P 互斥（上锁），顺序反了死锁。</div>
+            <p>互斥信号量初值 1、同进程 P/V 成对；同步信号量初值 0 或资源数、跨进程成对。换场景（读者—写者、独木桥、哲学家）只换信号量名字和个数，骨架不变：先想清「等什么」和「锁什么」。</p>
+            <button type="button" class="tk-go" data-go="os5">去 PV 章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>A3 · 大题模板：银行家算法（死锁避免）</h3>
+            <div class="tk-tpl">Need = Max − Allocation（还差多少）
+找安全序列：Work = Available，反复找 Need ≤ Work 的进程，
+  假装让它跑完，Work += 它的 Allocation，直到全部排完；
+  排得完 = 安全，排不完 = 不安全。
+请求判定三查：① 请求 ≤ Need？② 请求 ≤ Available？
+  ③ 试分配后还能找到安全序列？三查全过才真分配，否则等待。</div>
+            <div class="tk-std"><span class="tk-k">简答判据 · 死锁</span>
+            <p>死锁四必要条件：互斥、请求和保持（占有等待）、不可剥夺、循环等待——<b>四条全满足才可能死锁</b>（必要非充分），破坏任一条件可预防（有序分配破循环等待、一次申请全部破请求和保持）。处理四法：预防（事先破坏条件）、避免（银行家，运行时查安全）、检测与解除。饥饿 ≠ 死锁：饥饿进程可能仍在运行，「死锁必然饥饿」不成立。</p></div>
+            <button type="button" class="tk-go" data-go="os6">去死锁章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>A4 · 大题模板：内存地址转换 + 分区分配</h3>
+            <div class="tk-tpl">分页：页号 = 逻辑地址 ÷ 页大小（整数部分），偏移 = 余数
+      查页表得页框号，物理地址 = 页框号 × 页大小 + 偏移
+分段：段号 + 段内偏移，查段表先比段长（越界报错），
+      物理地址 = 段基址 + 段内偏移
+分区分配三算法：首次适应（第一个够大的）、
+      最佳适应（够大中最小的）、最坏适应（最大的）</div>
+            <p>重定位：逻辑地址变物理地址；静态重定位装入时定死，动态重定位运行时靠重定位寄存器。快表（TLB）存常用页表项，命中就不查内存页表。</p>
+            <button type="button" class="tk-go" data-go="os7">去内存章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>A5 · 大题模板：页面置换 + 缺页</h3>
+            <div class="tk-tpl">逐个引用数：页在框内 = 命中；不在 = 缺页，调入；
+框满先置换：FIFO 换最早进的，LRU 换最久没用的，
+OPT 换将来最久不用的（理论最优，只作对照）。
+缺页率 = 缺页次数 ÷ 总引用次数
+有效访问时间 = (1 − 缺页率) × 内存访问时间
+             + 缺页率 × 缺页处理时间，缺页率是关键。</div>
+            <p>缺页处理四步：查页表发现不在 → 缺页中断（强迫性异常）→ 调入（框满先置换，改过的页先写回）→ 改页表、重新执行该指令。请求分页页表扩充四字段：状态位、访问字段、修改位、外存地址。抖动 = 页框太少、刚换出又调入，CPU 全耗在换页上。</p>
+            <button type="button" class="tk-go" data-go="os8">去虚拟存储章练可能考题 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>A6 · 论述二选一：鸿蒙四论点（首选背这个）</h3>
+            <div class="tk-std"><span class="tk-k">标准骨架 · 定义一段 → 四论点各一段 → 收尾</span>
+            <p>鸿蒙是面向万物互联的分布式操作系统。① <b>分布式软总线</b>：把多台设备连成一个逻辑整体，像在同一台机器上发现、连接、传输，解决多设备协同；② <b>微内核</b>：内核只留调度、内存、通信等基本机制，服务移出内核、故障隔离；③ <b>分布式任务调度</b>：任务跨设备分配到最合适的设备执行；④ <b>一次开发多端部署</b>：同一套代码适配手机、手表、车机等多种终端。收尾联系课程：管理对象从一台机器扩到多台设备，核心仍是资源管理。</p></div>
+            <p>只列四个名词不展开丢分，每条配一句「解决什么问题」。AI 与云计算只记提纲兜底。</p>
+            <button type="button" class="tk-go" data-go="os11">去论述章看范文骨架 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>B · 简答 / 选择判据（逐条能说出为什么）</h3>
+            <ul>
+              <li><b>OS 是什么</b>：控制和管理计算机软硬件资源、合理组织工作流程、方便用户使用的程序集合——资源管理者 + 用户与硬件的接口。三特征：并发、共享、异步（并发是时间间隔内交替、单 CPU 也能；并行是同一时刻真同时、要多 CPU）。批处理重吞吐、分时重响应（响应时间 T = Nq）、实时重截止时间。</li>
+              <li><b>进程与 PCB</b>：进程是程序的一次执行过程，是资源分配的基本单位；PCB（进程控制块）是进程存在的唯一标志。三态四边：就绪→运行（调度）、运行→就绪（时间片完）、运行→阻塞（主动等事件）、阻塞→就绪（被唤醒）；阻塞→运行、就绪→阻塞不存在。就绪计数：<b>有就绪必有运行（单 CPU）</b>，10 个进程就绪最多 9 个、最少 0 个（全阻塞时 CPU 空闲）。</li>
+              <li><b>线程</b>：比进程更轻的执行单位，是 CPU 调度的基本单位；同进程线程共享地址空间和打开文件，各自私有栈、寄存器和程序计数器。</li>
+              <li><b>中断</b>：外中断来自 CPU 外（时钟、I/O、硬件故障），内中断是当前指令引起的异常（非法指令、越界、缺页、访管）。访管是自愿性异常，缺页是强迫性异常。没有中断就没有进程切换，时钟中断是时间片轮转的地基。</li>
+              <li><b>设备管理</b>：I/O 控制方式 CPU 逐步放手（程序查询 → 中断 → DMA → 通道）；SPOOLing 用磁盘缓冲把独占设备改造成共享设备；缓冲解决快慢不匹配；磁盘调度小题算寻道距离：FCFS 按来序、SSTF 选最近、SCAN 像电梯来回扫、C-SCAN 单向扫到底回头。</li>
+              <li><b>文件管理</b>：文件是相关信息的集合，FCB 是文件控制块，目录是文件名到物理位置的地图。三种物理结构：连续（快但有外部碎片）、链接（省空间但随机访问慢，FAT 是链接的变体）、索引（兼得但费索引块空间）。位示图一位管一个盘块，位数 = 盘块总数。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tk-sec" id="trunk-algo">
+          <h2>算法主干（1 月 7 日下午机试）</h2>
+          <p class="tk-sub">单选 20 分 + 程序填空 40 分 + 编程 40 分；12 题抽 4–5 道换题面、思想不变。填空认王晓东书版写法（变量名、下标），编程套下面骨架。先默写 12 题关键行，再扫单选判据。</p>
+
+          <div class="tk-card">
+            <h3>A · 12 题骨架关键行（逐题闭卷默写）</h3>
+            <div class="tk-tpl">① 二分搜索（只记闭区间一套）：
+l = 0, r = n - 1;
+while (l &lt;= r) { mid = (l + r) / 2;
+  if (a[mid] == x) return mid;
+  else if (x &gt; a[mid]) l = mid + 1; else r = mid - 1; }
+mid 不是答案就跳过它；书版变量 left / right / middle。</div>
+            <ul>
+              <li><b>② 快速排序</b>：划分 partition 把枢轴放到最终位置、左边都 ≤ 它、右边都 ≥ 它，再递归排左右。平均 O(n log n)，最坏 O(n²)（已有序时），不稳定。</li>
+              <li><b>③ 矩阵链乘</b>（区间 DP 母版）：m[i][j] = min over k（m[i][k] + m[k+1][j] + p[i-1]·p[k]·p[j]），按链长从小到大填表。</li>
+              <li><b>④ 最长公共子序列</b>：字符相等 dp[i][j] = dp[i-1][j-1] + 1；不等 dp[i][j] = max(dp[i-1][j], dp[i][j-1])。</li>
+              <li><b>⑤ 数字三角形</b>：自底向上，dp[i][j] += max(dp[i+1][j], dp[i+1][j+1])，最后 dp[0][0] 就是最大路径和。</li>
+              <li><b>⑥ 会议安排</b>（活动选择）：按<b>结束时间</b>从早到晚排序，开始时间 ≥ 上一个已选会议的结束时间就选。</li>
+              <li><b>⑦ 背包问题</b>：分数背包按单位价值（价值÷重量）从高到低装，装不下就装一部分——能贪心；0-1 背包不能贪心，走 DP 或回溯。</li>
+              <li><b>⑧ 程序存储</b>：短的先存，平均等待（检索）时间最小。</li>
+              <li><b>⑨ 0-1 背包回溯</b>：逐件试装/不装，上界 bound = 当前价值 + 剩余物品按分数背包估的上限，bound ≤ 已知最优就剪枝。</li>
+              <li><b>⑩ 旅行售货员 TSP</b>：排列树逐城试探，下界剪枝——当前路程已 ≥ 已知最优路线就退回。</li>
+              <li><b>⑪ n 后问题</b>：逐行放皇后，冲突三条件：同列、两条对角线（|行差| = |列差|），冲突就换列/回退。</li>
+              <li><b>⑫ 派</b>：选作题，大概不考，认读即可，不占必背时间。合并排序与逆序对是保险变式：合并时左半元素大于右半，逆序对数 += 左半剩余个数。</li>
+            </ul>
+            <button type="button" class="tk-go" data-go="al2">去分治章练骨架 →</button>
+          </div>
+
+          <div class="tk-card">
+            <h3>B · 单选判据（20 分就靠这几条）</h3>
+            <ul>
+              <li><b>算法四特性</b>：输入、输出、确定性、有限性。</li>
+              <li><b>增长排序</b>：O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)。数循环层数、看递归式判复杂度。</li>
+              <li><b>五方法别混</b>：分治子问题不重叠、分开递归（快排、归并、二分）；动态规划 = 最优子结构 + 重叠子问题，填表存结果复用（矩阵链、LCS）；贪心 = 贪心选择性质 + 最优子结构，每步选当前最好不反悔（会议安排、哈夫曼）；回溯 = 深搜 + 剪枝、找全部解；分支限界 = 广搜（活结点表）+ 限界剪枝、找最优解，只考 6.1 / 6.2。</li>
+              <li><b>哈夫曼</b>一般考一道选择：每次合并两个最小权值，WPL = 各次合并值之和 = 叶权值 × 深度之和。</li>
+              <li><b>机试保底</b>：编程按步骤给分，写不出完整代码就把思想和伪代码写成注释；先做会的、最后攻难题，填空核心步骤的空先抢。</li>
+            </ul>
+          </div>
         </section>
       </div>
 
@@ -7046,10 +7374,10 @@ return 0;
         return sim.steps.map(function (st) { return divStepExplain(st, state.div.genBits, state.mode); });
       }
 
-      var MODE_NAMES = { jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
+      var MODE_NAMES = { trunk: "先背这个·主干", jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
       function render() {
         var mode = state.mode;
-        ["home","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
+        ["home","trunk","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
           "os1","os3","os4","os5","os6","os7","os8","os9","os10","os11",
           "al1","al2","al3","al4","al5","al6","osTool","algoTool"].forEach(function (m) {
           $(m + "Wrap").hidden = mode !== m;
@@ -8882,6 +9210,7 @@ return 0;
         }, 3600);
       })();
       var INTENTS = [
+        { keys: ["先背", "主干", "速背", "必背", "拿分"], mode: "trunk", name: "先背这个 · 能拿分的主干", say: "主干都在这一页：计组 12 名词范文、问答骨架、三大题模板，OS 五大题模板和论述四论点，算法 12 题骨架关键行。先背它，再回各章做可能考题。" },
         { keys: ["计组虚拟存储器", "计组虚存"], mode: "ch6", anchor: "ch6-s4", name: "计组第6章 · Cache 与虚拟存储器", say: "计组这里考名词：虚拟存储器是主存与辅存构成的逻辑地址空间，扩容量。带你去第6章④。" },
         { keys: ["os虚拟存储器", "操作系统虚拟存储器", "os虚存"], mode: "os8", name: "OS 第8章 · 虚拟存储", say: "OS 这里考页面置换和缺页处理：FIFO、LRU、OPT 三种换法。带你去第8章。" },
         { keys: ["计组中断", "计组屏蔽字"], mode: "ch7", anchor: "ch7-s3", name: "计组第7章 · 中断与屏蔽字", say: "计组这里考屏蔽字和中断轨迹：先分响应优先级与处理优先级。带你去第7章③。" },
