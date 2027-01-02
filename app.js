@@ -7324,3 +7324,39 @@
     }, 120);
   });
 })();
+/* v119 考前半天：答案默认隐藏，点「显示答案」展开/收起；顶部全部显示/隐藏 */
+(function () {
+  function syncAll(wrap) {
+    var all = wrap.querySelector(".hd-all-btn");
+    if (!all) return;
+    var anyHidden = wrap.querySelector(".hd-ans[hidden]");
+    all.textContent = anyHidden ? "全部显示" : "全部隐藏";
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var btn = e.target.closest(".hd-ans-btn");
+    if (btn) {
+      var box = btn.nextElementSibling;
+      if (!box || !box.classList.contains("hd-ans")) return;
+      var show = box.hidden;
+      box.hidden = !show;
+      btn.setAttribute("aria-expanded", show ? "true" : "false");
+      btn.textContent = show ? "隐藏答案" : "显示答案";
+      var wrap = btn.closest("#halfJizuWrap,#halfOsWrap");
+      if (wrap) syncAll(wrap);
+      return;
+    }
+    var all = e.target.closest(".hd-all-btn");
+    if (all) {
+      var w = all.closest("#halfJizuWrap,#halfOsWrap");
+      if (!w) return;
+      var showAll = !!w.querySelector(".hd-ans[hidden]");
+      w.querySelectorAll(".hd-ans").forEach(function (b) { b.hidden = !showAll; });
+      w.querySelectorAll(".hd-ans-btn").forEach(function (b) {
+        b.setAttribute("aria-expanded", showAll ? "true" : "false");
+        b.textContent = showAll ? "隐藏答案" : "显示答案";
+      });
+      all.textContent = showAll ? "全部隐藏" : "全部显示";
+    }
+  });
+})();

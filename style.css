@@ -39,3 +39,34 @@ img{max-width:100%;height:auto}
 #halfJizuWrap:not([hidden]),#halfOsWrap:not([hidden]){display:block;position:relative;z-index:1}
 .halfday{position:relative;z-index:1}
 .halfday-links button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* v119 考前半天：答案默认隐藏，点按钮显示 */
+.hd-ans-btn{display:block;width:100%;min-height:44px;margin:8px 0 12px;padding:9px 14px;border:1.5px dashed var(--line,#cbd5e1);border-radius:10px;background:var(--chip-bg,#f1f5f9);color:var(--muted,#475569);font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hd-ans-btn:active{transform:scale(.995)}
+.hd-ans-btn[aria-expanded="true"]{border-style:solid;color:var(--ink,#17222e)}
+.hd-ans[hidden]{display:none!important}
+.hd-img{padding:6px;border:1px solid var(--line,#e2e8f0);box-sizing:border-box}
+
+/* v119 考前半天深色模式：答案框改深底，内联深色字提亮 */
+@media (prefers-color-scheme:dark){
+#halfJizuWrap .hd-blue,#halfOsWrap .hd-blue{background:#152a42;border-left-color:#5b9bd5;color:#e8eef5}
+#halfJizuWrap .hd-gray,#halfOsWrap .hd-gray{background:#1b2431;border-left-color:#71859c;color:#cdd9e5}
+#halfJizuWrap .hd-yellow,#halfOsWrap .hd-yellow{background:#2f280f;border-left-color:#d4a017;color:#f3e5b5}
+#halfJizuWrap .hd-pink,#halfOsWrap .hd-pink{background:#331a20;border-left-color:#e06c7a;color:#f3d7db}
+#halfJizuWrap span[style*="color:#000000"],#halfOsWrap span[style*="color:#000000"],
+#halfJizuWrap span[style*="color:#404040"],#halfOsWrap span[style*="color:#404040"]{color:#e8eef5!important}
+#halfJizuWrap span[style*="color:#595959"],#halfOsWrap span[style*="color:#595959"],
+#halfJizuWrap span[style*="color:#808080"],#halfOsWrap span[style*="color:#808080"]{color:#a9bccd!important}
+#halfJizuWrap span[style*="color:#1F4E79"],#halfOsWrap span[style*="color:#1F4E79"]{color:#9fc3e8!important}
+#halfJizuWrap span[style*="color:#0040C0"],#halfOsWrap span[style*="color:#0040C0"],
+#halfJizuWrap span[style*="color:#0070C0"],#halfOsWrap span[style*="color:#0070C0"]{color:#7ab8ff!important}
+#halfJizuWrap span[style*="color:#C00000"],#halfOsWrap span[style*="color:#C00000"]{color:#ff9a8a!important}
+#halfJizuWrap span[style*="color:#BF8F00"],#halfOsWrap span[style*="color:#BF8F00"]{color:#f2c94c!important}
+#halfJizuWrap span[style*="background:#fff176"],#halfOsWrap span[style*="background:#fff176"]{background:#f7d154!important;color:#3a2b00!important}
+}
+
+/* v120 考前半天 UI 重叠修复：面包屑吸顶 top:8px(z46)，题型目录原 top:0 与它同排重叠；
+   目录改吸在面包屑下方（与 route-nav 的 top:62px 同口径），锚点跳转预留两行高度 */
+.hd-toc{top:60px;z-index:44;padding:8px 2px;border-bottom:1px solid var(--hair,transparent);scrollbar-width:none}
+.hd-toc::-webkit-scrollbar{display:none}
+.hd-sec{scroll-margin-top:128px}

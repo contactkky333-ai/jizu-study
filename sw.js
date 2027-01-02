@@ -1,7 +1,7 @@
-// v118: network-first for page/js/css so a new index.html never mixes with a
+// v120: network-first for page/js/css so a new index.html never mixes with a
 // stale cached app.js (that mix made the 考前半天 subpage open blank).
 // Cache is only an offline fallback now. Address unchanged.
-var CACHE='jizu-v118';
+var CACHE='jizu-v120';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(
   caches.keys().then(function(ks){return Promise.all(ks.map(function(k){
