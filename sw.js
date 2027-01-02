@@ -1,6 +1,6 @@
-// v114: stale-while-revalidate — repeat visits open instantly from cache,
+// v116: stale-while-revalidate — repeat visits open instantly from cache,
 // fresh copy downloads in background for next visit. Address unchanged.
-var CACHE='jizu-v114';
+var CACHE='jizu-v116';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(
   caches.keys().then(function(ks){return Promise.all(ks.map(function(k){
