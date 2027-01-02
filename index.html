@@ -15343,10 +15343,15 @@ return 0;
         width:48px;height:48px;-webkit-tap-highlight-color:transparent}
       #mascotBtn{width:48px;height:48px;min-height:0;border:0;padding:0;background:transparent;
         cursor:grab;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.16));
+        -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+        -webkit-user-drag:none;
         transition:transform .5s cubic-bezier(.22,1.5,.36,1)}
       #mascotWrap.dragging #mascotBtn{cursor:grabbing;transform:scale(1.07)}
       #mascotBtn:active{transform:scale(.88)}
-      #mascotBtn svg{display:block;width:48px;height:48px;overflow:visible}
+      #mascotBtn svg{display:block;width:48px;height:48px;overflow:visible;
+        pointer-events:none}
+      /* 拖动时气泡让路：半透明不挡顶部隐藏区和正文 */
+      #mascotWrap.dragging #mascotBubble{opacity:.3;pointer-events:none}
       .mascot-bob{animation:mascotBob 3.2s cubic-bezier(.45,0,.25,1) infinite;transform-origin:50% 90%}
       @keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
       .mascot-eye{animation:mascotBlink 4.6s infinite;transform-origin:center;transform-box:fill-box}
@@ -15508,8 +15513,9 @@ return 0;
         var bubbleK = wrap.querySelector(".mb-k");
         var bubbleT = wrap.querySelector(".mb-t");
         var bubbleMore = wrap.querySelector(".mb-more");
-        var bubbleFull = "", bubbleExpanded = false;
+        var bubbleFull = "", bubbleKicker = "", bubbleExpanded = false;
         var hideTimer = 0, pointTimer = 0, userHidden = false, bubbleOn = false;
+        var hoverShown = false, restoreTimer = 0;
         var bubbleMutedUntil = 0; /* 长按收起后静默, 免得一滚又弹回来 */
         var hovering = false, dragging = false, suppressClick = false;
         var currentAnchor = null, currentPoint = null;
@@ -15562,8 +15568,9 @@ return 0;
         function armHide(ms) {
           clearTimeout(hideTimer);
           hideTimer = setTimeout(function () {
-            /* 正看着气泡/拖着/弹层开着时不收，稍后再查 */
-            if (hovering || dragging || sheetOpen()) { armHide(1400); return; }
+            /* 正看着气泡/拖着时不收；弹层开着时等关掉后再给几秒看 */
+            if (sheetOpen()) { armHide(4000); return; }
+            if (hovering || dragging) { armHide(1400); return; }
             hush();
           }, ms);
         }
@@ -15578,6 +15585,7 @@ return 0;
           bubbleMore.setAttribute("aria-expanded",
             bubbleExpanded ? "true" : "false");
           bubbleEl.classList.toggle("expanded", bubbleExpanded && long);
+          updateBubbleSide(); /* 展开/收起后按可用宽度重新限宽 */
         }
         bubbleMore.addEventListener("click", function (e) {
           e.preventDefault();
@@ -15593,9 +15601,11 @@ return 0;
           }
           armHide(bubbleExpanded ? 20000 : 8000);
         });
-        function say(kicker, text, holdMs) {
-          if (userHidden || sheetOpen()) return;
-          if (Date.now() < bubbleMutedUntil) return;
+        function say(kicker, text, holdMs, fromHover) {
+          if (userHidden || sheetOpen()) return false;
+          if (Date.now() < bubbleMutedUntil) return false;
+          hoverShown = !!fromHover;
+          bubbleKicker = String(kicker || "");
           bubbleK.innerHTML = wrapBubbleNouns(kicker);
           bubbleFull = String(text || "");
           bubbleExpanded = false;
@@ -15610,8 +15620,10 @@ return 0;
             wrap.classList.add("wave");
           }
           armHide(holdMs || 8000);
+          return true;
         }
         function hush() {
+          hoverShown = false;
           bubbleExpanded = false;
           bubbleEl.classList.remove("expanded");
           wrap.classList.remove("show-bubble");
@@ -15786,22 +15798,48 @@ return 0;
           }
           return { kicker: st + " · point", text: clip(cleanText(el), 460) };
         }
-        function sayCurrent() {
+        function sayCurrent(fromHover) {
+          if (userHidden) return;
+          if (sheetOpen()) {
+            /* 弹层开着时先记下恢复请求，关掉后自动把对话框带回来，
+               不再出现点了没反应、对话框再也不回来的情况 */
+            clearTimeout(restoreTimer);
+            restoreTimer = setTimeout(function () {
+              restoreTimer = 0; sayCurrent(fromHover);
+            }, 700);
+            return;
+          }
           if (currentPoint) {
-            say(currentPoint.kicker, currentPoint.text, 9000);
+            say(currentPoint.kicker, currentPoint.text, 9000, fromHover);
           } else {
             say("小助手",
               "滚到哪我报哪的易错点和概念，点显示全部看全；短按我随机彩蛋（会丢纸飞机），长按0.5秒收起对话框，收起后点我或再长按就恢复；按住拖到顶部中间隐藏我，点顶部「小助手」再显示。",
-              9000);
+              9000, fromHover);
           }
         }
+        /* 短按：对话框不在就先把对话框叫回来（顺带彩蛋），
+           对话框在时短按才是纯彩蛋；收起状态点一下恢复 */
+        function tapMascot() {
+          if (Date.now() < bubbleMutedUntil) {
+            bubbleMutedUntil = 0; sayCurrent();
+          } else if (!bubbleOn) {
+            sayCurrent();
+            if (window.__mascotEgg) window.__mascotEgg();
+          } else if (window.__mascotEgg) window.__mascotEgg();
+        }
+        /* 电脑悬停小助手：只显示对话框，不触发彩蛋；移开只收
+           悬停打开的这一份，滚动报的 point 不受影响 */
+        document.addEventListener("mascot-hover-show", function () {
+          if (userHidden || bubbleOn ||
+              Date.now() < bubbleMutedUntil) return;
+          sayCurrent(true);
+        });
+        document.addEventListener("mascot-hover-hide", function () {
+          if (hoverShown && !bubbleExpanded && !dragging) hush();
+        });
         mascotBtn.addEventListener("click", function (e) {
           if (suppressClick) return; /* 拖完/长按/短按已处理的那一下不重复 */
-          if (e.detail === 0 && e.isTrusted) {
-            if (Date.now() < bubbleMutedUntil) {
-              bubbleMutedUntil = 0; sayCurrent(); /* 对话框收起时点我恢复 */
-            } else if (window.__mascotEgg) window.__mascotEgg();
-          }
+          if (e.detail === 0 && e.isTrusted) tapMascot();
         });
         mascotBtn.addEventListener("contextmenu", function (e) {
           e.preventDefault(); /* 长按不弹系统菜单 */
@@ -15809,6 +15847,7 @@ return 0;
         /* 隐藏小助手：拖到顶部中间松手；恢复入口也在顶部中间 */
         function hideMascot() {
           userHidden = true;
+          clearTimeout(restoreTimer); restoreTimer = 0;
           hush();
           dropZone.classList.remove("show", "hot");
           dropZone.textContent = "拖到此处隐藏";
@@ -15829,12 +15868,16 @@ return 0;
           updateBubbleSide();
           sayCurrent();
         });
-        /* 鼠标停在气泡上读/点名词时不收气泡，也不换 point */
-        wrap.addEventListener("mouseenter", function () {
+        /* 鼠标停在气泡上读/点名词时不收气泡，也不换 point。
+           只认真鼠标/笔：手机点按后浏览器补发的 mouse 事件会让
+           hovering 永远卡住，气泡不收、point 也不再更新 */
+        wrap.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "touch") return;
           hovering = true;
           clearTimeout(hideTimer);
         });
-        wrap.addEventListener("mouseleave", function () {
+        wrap.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "touch") return;
           hovering = false;
           if (bubbleOn) armHide(bubbleExpanded ? 10000 : 3600);
           schedulePoint();
@@ -15858,49 +15901,79 @@ return 0;
         }
         function updateBubbleSide() {
           var r = wrap.getBoundingClientRect();
-          var spaceLeft = r.left, spaceRight = window.innerWidth - r.right;
-          wrap.classList.toggle("bubble-flip-x",
-            spaceLeft < 320 && spaceRight > spaceLeft);
+          /* 气泡在小助手一侧 8px 外展开：两侧可用宽度都要算，
+             拖到屏幕中间时按更宽的一侧开并限宽，不冲出屏幕 */
+          var availLeft = r.left - 16;
+          var availRight = window.innerWidth - r.right - 16;
+          var flip = availLeft < 240 && availRight > availLeft;
+          wrap.classList.toggle("bubble-flip-x", flip);
           wrap.classList.toggle("bubble-top",
             r.top < window.innerHeight * 0.45);
+          var avail = flip ? availRight : availLeft;
+          var cap = bubbleExpanded ? 348 : 300;
+          bubbleEl.style.maxWidth =
+            Math.max(140, Math.min(cap, avail)) + "px";
         }
         var drag0 = null;
+        /* 长按切换对话框：收起立刻收（小药丸给反馈，不再先弹一句
+           「已收起」占着对话框 1.8 秒）；恢复立刻报当前 point */
+        function toggleBubble() {
+          wrap.classList.add("press-long");
+          if (Date.now() < bubbleMutedUntil) {
+            bubbleMutedUntil = 0; /* 已收起: 再长按恢复对话框 */
+            sayCurrent();
+            document.dispatchEvent(new CustomEvent("mascot-longpress",
+              { detail: { hidden: false } }));
+          } else {
+            clearTimeout(restoreTimer); restoreTimer = 0;
+            bubbleMutedUntil = Infinity; /* 不自动弹回, 等点我/再长按 */
+            hush();
+            document.dispatchEvent(new CustomEvent("mascot-longpress",
+              { detail: { hidden: true } }));
+          }
+          if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
+        }
         mascotBtn.addEventListener("pointerdown", function (e) {
           if (e.button !== undefined && e.button > 0) return;
+          if (drag0 || e.isPrimary === false) return; /* 第二根手指不抢 */
           var r = wrap.getBoundingClientRect();
           drag0 = { x: e.clientX, y: e.clientY, left: r.left, top: r.top,
             id: e.pointerId, moved: false, t0: performance.now(),
-            longFired: false, longTimer: 0, raf: 0, px: 0, py: 0 };
+            longFired: false, longTimer: 0, raf: 0, px: 0, py: 0,
+            prev: { muted: bubbleMutedUntil, on: bubbleOn,
+              kicker: bubbleKicker, full: bubbleFull,
+              expanded: bubbleExpanded } };
           try { mascotBtn.setPointerCapture(e.pointerId); } catch (err) {}
           wrap.classList.add("pressing");
-          drag0.longTimer = setTimeout(function () {
-            if (!drag0 || drag0.moved) return;
-            drag0.longFired = true; /* 长按: 切换对话框显隐 */
-            wrap.classList.add("press-long");
-            if (Date.now() < bubbleMutedUntil) {
-              bubbleMutedUntil = 0; /* 已收起: 再长按恢复对话框 */
-              sayCurrent();
-              document.dispatchEvent(new CustomEvent("mascot-longpress",
-                { detail: { hidden: false } }));
-            } else {
-              /* 先给一句可见反馈再静默：对话框本来就没显示时，
-                 长按收起也要看得出反应，免得以为没生效 */
-              bubbleMutedUntil = 0;
-              say("小助手", "对话框已收起，点我或再长按0.5秒就恢复。", 1800);
-              bubbleMutedUntil = Infinity; /* 收起后不自动弹回, 等点我/再长按恢复 */
-              document.dispatchEvent(new CustomEvent("mascot-longpress",
-                { detail: { hidden: true } }));
-            }
-            if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
-          }, 500); /* 长按0.5秒隐藏对话框 */
+          var d0 = drag0;
+          d0.longTimer = setTimeout(function () {
+            if (drag0 !== d0 || d0.moved) return;
+            d0.longFired = true; /* 长按0.5秒: 切换对话框显隐 */
+            toggleBubble();
+          }, 500);
         });
         mascotBtn.addEventListener("pointermove", function (e) {
           if (!drag0 || e.pointerId !== drag0.id) return;
           var dx = e.clientX - drag0.x, dy = e.clientY - drag0.y;
-          if (!drag0.moved && Math.hypot(dx, dy) < 14) return; /* 触摸按住的自然抖动不算拖动，长按不被误取消 */
+          if (!drag0.moved && Math.hypot(dx, dy) < 9) return; /* 按住的自然抖动不算拖动，长按不被误取消；阈值小起拖不跳 */
           if (!drag0.moved) { /* 开始拖动: 取消长按/短按 */
             clearTimeout(drag0.longTimer);
             wrap.classList.remove("pressing", "press-long");
+            if (drag0.longFired) {
+              /* 按住想拖、停顿够了0.5秒先触发了长按：真正拖起来
+                 就把对话框状态退回按住之前，拖动不顺带开关对话框 */
+              var pv = drag0.prev;
+              bubbleMutedUntil = pv.muted;
+              if (pv.on && pv.full) {
+                say(pv.kicker, pv.full, 8000);
+                bubbleExpanded = pv.expanded;
+                renderBubble();
+                armHide(pv.expanded ? 20000 : 8000);
+              } else hush();
+              document.dispatchEvent(new CustomEvent("mascot-longpress",
+                { detail: { hidden: pv.muted > Date.now(),
+                  silent: true } }));
+            }
           }
           drag0.moved = true;
           dragging = true;
@@ -15951,20 +16024,16 @@ return 0;
           } else if (e.type === "pointerup") {
             suppressClick = true;
             setTimeout(function () { suppressClick = false; }, 400);
-            if (!longFired && dt < 500) {
-              if (Date.now() < bubbleMutedUntil) {
-                bubbleMutedUntil = 0; /* 对话框收起时点我恢复, 这一下不放彩蛋 */
-                sayCurrent();
-              } else if (window.__mascotEgg) {
-                window.__mascotEgg(); /* 短按: 随机彩蛋 */
-              }
-            }
+            if (!longFired && dt < 500) tapMascot();
+            else if (!longFired) toggleBubble();
+            /* 主线程卡顿让长按定时器迟到、松手时还没触发：
+               按住已够0.5秒就按长按算，不做死按 */
           }
         }
         mascotBtn.addEventListener("pointerup", endDrag);
         mascotBtn.addEventListener("pointercancel", endDrag);
         mascotBtn.addEventListener("click", function (e) {
-          if (!suppressClick) return;
+          if (!suppressClick || e.detail === 0) return; /* 键盘回车不误吞 */
           suppressClick = false;
           e.preventDefault();
           e.stopPropagation();
@@ -16026,8 +16095,9 @@ return 0;
           clearTimeout(pointTimer);
           pointTimer = setTimeout(function () {
             if (userHidden) return;
-            if (hovering || dragging || sheetOpen()) {
-              schedulePointRetry();
+            if (hovering || dragging || sheetOpen() ||
+                (bubbleOn && bubbleExpanded)) {
+              schedulePointRetry(); /* 展开看全时不被新 point 顶掉 */
               return;
             }
             var el = pickAnchor();
@@ -16049,7 +16119,12 @@ return 0;
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
               if (en.isIntersecting) inBand.add(en.target);
-              else inBand.delete(en.target);
+              else {
+                inBand.delete(en.target);
+                /* 当前块离开阅读带就忘掉它：滚回来时重新报，
+                   不再因为「还是同一块」对话框永远不回来 */
+                if (en.target === currentAnchor) currentAnchor = null;
+              }
             });
             schedulePoint();
           }, { rootMargin: "-30% 0px -56% 0px", threshold: 0 });
@@ -16318,6 +16393,9 @@ return 0;
             case "qpop":
               synthClick(document.getElementById("qSheetClose"));
               break;
+            case "mascot":
+              document.dispatchEvent(new CustomEvent("mascot-hover-hide"));
+              break;
             default:
               closing.push({ el: sess.el, type: sess.type,
                 surface: sess.surface, at: Date.now() });
@@ -16359,7 +16437,11 @@ return 0;
             cur.el.classList.remove("hover-dwell");
             if (suppressed.indexOf(cur.el) >= 0 || isOpen(cur)) return;
             if (!inRect(lastX, lastY, rectOf(cur.el), 8)) return;
-            synthClick(cur.el);
+            /* 小助手悬停只亮对话框：合成 click 会被当键盘短按放彩蛋 */
+            if (cur.type === "mascot") {
+              document.dispatchEvent(
+                new CustomEvent("mascot-hover-show"));
+            } else synthClick(cur.el);
             if (!isOpen(cur)) return;
             sessions.push({ el: cur.el, type: cur.type,
               surface: surfaceFor(cur), closeTimer: 0 });
@@ -16534,7 +16616,7 @@ return 0;
       #mascotBubble .mb-more:hover{transform:scale(1.07)}
       #mascotBubble .mb-more:active{transform:scale(.92)}
       #mascotBubble.expanded{max-width:min(348px,74vw);
-        max-height:min(52dvh,470px);overflow-y:auto;
+        max-height:min(44dvh,470px);overflow-y:auto;
         overscroll-behavior:contain}
       /* 彩蛋小提示：贴在小助手旁的小药丸，几秒自己收 */
       #mascotEggTip{position:absolute;right:0;top:calc(100% + 9px);z-index:4;
@@ -16547,6 +16629,11 @@ return 0;
       #mascotWrap:not(.bubble-top) #mascotEggTip{top:auto;
         bottom:calc(100% + 9px);transform-origin:90% 100%}
       #mascotEggTip.show{opacity:1;transform:scale(1) translateY(0)}
+      /* 小助手在左半边时小药丸改向右展开，不冲出屏幕 */
+      #mascotWrap.bubble-flip-x #mascotEggTip{left:0;right:auto;
+        transform-origin:10% 0}
+      #mascotWrap.bubble-flip-x:not(.bubble-top) #mascotEggTip{
+        transform-origin:10% 100%}
       .egg-glyph{position:absolute;z-index:3;pointer-events:none;
         font-size:15px;line-height:1;opacity:0;
         animation:eggGlyph 1.5s cubic-bezier(.22,1,.36,1) forwards}
@@ -16610,7 +16697,9 @@ return 0;
         eggTip.setAttribute("role", "status");
         wrap.appendChild(eggTip);
         document.addEventListener("mascot-longpress", function (e) {
-          if (e.detail && e.detail.hidden) {
+          if (e.detail && e.detail.silent) {
+            eggTip.classList.remove("show"); /* 拖动撤销长按，不再提示 */
+          } else if (e.detail && e.detail.hidden) {
             showTip("对话框收起啦，点我或再长按恢复");
           } else {
             eggTip.classList.remove("show");
@@ -16654,6 +16743,9 @@ return 0;
         }
         var tipTimer = 0;
         function showTip(text) {
+          /* 对话框正开着时不再叠小药丸，两层字会互相压住；
+             长按收起的提示在对话框收掉后才发，不受影响 */
+          if (wrap.classList.contains("show-bubble")) return;
           eggTip.textContent = text;
           eggTip.classList.add("show");
           clearTimeout(tipTimer);
