@@ -681,10 +681,10 @@
         return sim.steps.map(function (st) { return divStepExplain(st, state.div.genBits, state.mode); });
       }
 
-      var MODE_NAMES = { drill: "刷题", jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
+      var MODE_NAMES = { drill: "刷题", halfJizu: "计组-考前半天", halfOs: "OS-考前半天", jizu: "计组", os: "操作系统", algo: "算法", ch1: "计组第1章", ch2: "计组第2章", ch3: "计组第3章", ch4: "计组第4章", ch6: "计组第6章", ch7: "计组第7章", os1: "OS第1章", os3: "OS第3章", os4: "OS第4章", os5: "OS第5章", os6: "OS第6章", os7: "OS第7章", os8: "OS第8章", os9: "OS第9章", os10: "OS第10章", os11: "OS论述题", al1: "算法第1章", al2: "算法第2章", al3: "算法第3章", al4: "算法第4章", al5: "算法第5章", al6: "算法第6章", tools: "算式工具", osTool: "OS 工具", algoTool: "算法工具", crc: "CRC 模2除法", normal: "正常二进制除法", bcd: "BCD 加法校正", shift: "移位" };
       function render() {
         var mode = state.mode;
-        ["home","drill","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
+        ["home","drill","halfJizu","halfOs","jizu","os","algo","tools","ch1","ch2","ch3","ch4","ch6","ch7",
           "os1","os3","os4","os5","os6","os7","os8","os9","os10","os11",
           "al1","al2","al3","al4","al5","al6","osTool","algoTool"].forEach(function (m) {
           $(m + "Wrap").hidden = mode !== m;

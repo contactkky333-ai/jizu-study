@@ -16,3 +16,20 @@ img{max-width:100%;height:auto}
 .halfday-links a{display:grid;place-items:center;min-height:48px;padding:10px 8px;border-radius:12px;background:var(--panel);border:1.5px solid var(--amber,#e8a100);color:var(--ink);font-weight:800;text-decoration:none;text-align:center}
 .halfday-links a:active{transform:scale(.98)}
 @media(max-width:640px){.halfday{padding:14px}.halfday-links{grid-template-columns:1fr 1fr;gap:8px}.halfday-links a{font-size:14px}}
+
+/* 考前半天站内版 */
+.halfday-links button{flex:1;min-height:52px;border:0;border-radius:14px;background:var(--accent,#2563eb);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.hd-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 4px}
+.hd-switch{display:flex;gap:8px}.hd-switch button{min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--panel,#fff);color:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.hd-toc{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:var(--bg,#fff)}
+.hd-toc a{flex:none;padding:8px 14px;border-radius:999px;background:var(--chip-bg,#f1f5f9);color:inherit;text-decoration:none;font-weight:700;font-size:14.5px}
+.hd-doc{max-width:860px;margin:0 auto;padding-bottom:60px}
+.hd-title{font-size:28px;text-align:center;margin:14px 0}
+.hd-sec{font-size:22px;margin:34px 0 12px;padding-top:10px;scroll-margin-top:64px}
+.hd-p{line-height:1.75;font-size:16px;margin:7px 0;overflow-wrap:anywhere}
+.hd-blue,.hd-gray,.hd-yellow,.hd-pink{border-radius:10px;padding:10px 13px;color:#111}
+.hd-blue{background:#deebf7;border-left:4px solid #2e75b6}
+.hd-gray{background:#f2f2f2;border-left:4px solid #a6a6a6;color:#333}
+.hd-yellow{background:#fff2cc;border-left:4px solid #bf8f00}
+.hd-pink{background:#fce4ec;border-left:4px solid #c00000}
+.hd-img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px;background:#fff}
