@@ -4,13 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="build-version" content="v120-halfday-toc-overlap" />
+<meta name="build-version" content="v121-halfday-hide-inline" />
 <link rel="icon" href="data:," />
 <title>期末复习</title>
 
 </style>
 
-<link rel="stylesheet" href="style.css?v=2027010306" /><script src="app.js?v=2027010306" defer></script></head>
+<link rel="stylesheet" href="style.css?v=2027010307" /><style id="hd-critical">/* v121 内嵌关键样式：即使 style.css 是旧缓存，答案也默认隐藏、目录不重叠 */
+.hd-ans[hidden]{display:none!important}
+.hd-ans-btn{display:block;width:100%;min-height:44px;margin:8px 0 12px;padding:9px 14px;border:1.5px dashed #94a3b8;border-radius:10px;background:rgba(148,163,184,.14);color:inherit;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+#halfJizuWrap .hd-toc,#halfOsWrap .hd-toc{position:sticky!important;top:64px!important;z-index:40!important;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:var(--bg,#fff);scrollbar-width:none}
+#halfJizuWrap .hd-toc::-webkit-scrollbar,#halfOsWrap .hd-toc::-webkit-scrollbar{display:none}
+.hd-sec{scroll-margin-top:144px!important}
+.crumb{position:sticky!important;top:8px!important;z-index:60!important;max-width:100%}
+@media (prefers-color-scheme:dark){#halfJizuWrap .hd-toc,#halfOsWrap .hd-toc{background:var(--bg,#0b1220)}}
+</style><script src="app.js?v=2027010307" defer></script></head>
 <body><div class="wrap"><nav class="crumb" id="crumb" hidden aria-label="当前位置"><button id="crumbHome">← 首页</button><span class="crumb-sep" id="crumbSep1" hidden>/</span><button id="crumbMid" hidden>算式工具</button><span class="crumb-sep">/</span>
 <span class="crumb-now" id="crumbNow"></span></nav><button type="button" class="back-fab" id="backFab" hidden aria-label="返回上一页"><span class="bf-arrow" aria-hidden="true">←</span>返回</button><div class="relax-widget" id="relaxWidget"><div class="rx-panel" id="relaxPanel" role="group" aria-label="解压小按钮" hidden><div class="rx-head" id="relaxHead">
 <span class="rx-title">捏两下，缓一缓</span><button type="button" id="relaxSound" aria-pressed="true">音效开</button><button type="button" id="relaxCollapse">收起</button><button type="button" id="relaxHide">隐藏</button></div><div class="rx-hint"><span>左右换玩具 · 拖圆钮放左/右</span><button type="button" class="rx-side-btn" id="relaxSide">放右边 ›</button></div><div class="rx-carousel"><button type="button" class="rx-nav" id="relaxPrev" aria-label="上一个解压玩具">‹</button><div class="rx-viewport" id="relaxGrid"></div><button type="button" class="rx-nav" id="relaxNext" aria-label="下一个解压玩具">›</button></div><div class="rx-dots" id="relaxDots" aria-hidden="true"><span class="rx-count" id="relaxCount">1 / 14</span></div></div><button type="button" class="rx-fab" id="relaxFab" aria-expanded="false" aria-controls="relaxPanel" aria-label="解压浮窗，点开捏两下；按住拖动可放到右边" title="解压 · 点开捏两下，按住拖可放左右"><span class="rx-dot" aria-hidden="true"></span></button></div><button type="button" class="rx-tab" id="relaxTab" hidden aria-label="把解压浮窗叫回来">解压</button><div class="sheet-backdrop" id="partSheetBackdrop" hidden></div><div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="概念讲解" hidden><div class="sheet-grip" aria-hidden="true"></div><button class="sheet-close" id="partSheetClose" type="button" aria-label="关闭讲解">✕ 关闭</button><div class="part-detail" id="partDetail"></div></div><div class="sheet-backdrop q-backdrop" id="qSheetBackdrop" hidden></div><div class="part-sheet q-sheet" id="qSheet" role="dialog" aria-modal="true" aria-label="原题" hidden><div class="sheet-grip" aria-hidden="true"></div><button class="sheet-close" id="qSheetClose" type="button" aria-label="关闭题目">✕ 关闭</button><div class="part-detail" id="qDetail"></div></div>
@@ -1028,8 +1036,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!hadController)return;
     try{
-      if(sessionStorage.getItem('swReloadedV118'))return;
-      sessionStorage.setItem('swReloadedV118','1');
+      if(sessionStorage.getItem('swReloadedV121'))return;
+      sessionStorage.setItem('swReloadedV121','1');
     }catch(e){}
     location.reload();
   });
@@ -1037,5 +1045,45 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
     navigator.serviceWorker.register('sw.js').then(function(reg){reg.update();}).catch(function(){});
   });
 }
-</script></body>
+</script><script>
+/* v121 内嵌答案开关：捕获阶段处理并阻止冒泡，避免与 app.js 里的同名监听重复触发（点一次开关两次）；
+   即使 app.js 是旧缓存，显示/隐藏答案也能用。 */
+(function(){
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var btn=e.target.closest('.hd-ans-btn');
+    var all=e.target.closest('.hd-all-btn');
+    if(!btn&&!all)return;
+    e.stopPropagation();
+    if(btn){
+      var box=btn.nextElementSibling;
+      if(!box||!box.classList.contains('hd-ans'))return;
+      var show=box.hidden; box.hidden=!show;
+      btn.setAttribute('aria-expanded',show?'true':'false');
+      btn.textContent=show?'隐藏答案':'显示答案';
+      var wrap=btn.closest('#halfJizuWrap,#halfOsWrap');
+      if(wrap){var a=wrap.querySelector('.hd-all-btn'); if(a)a.textContent=wrap.querySelector('.hd-ans[hidden]')?'全部显示':'全部隐藏';}
+      return;
+    }
+    var w=all.closest('#halfJizuWrap,#halfOsWrap'); if(!w)return;
+    var showAll=!!w.querySelector('.hd-ans[hidden]');
+    w.querySelectorAll('.hd-ans').forEach(function(b){b.hidden=!showAll;});
+    w.querySelectorAll('.hd-ans-btn').forEach(function(b){b.setAttribute('aria-expanded',showAll?'true':'false');b.textContent=showAll?'隐藏答案':'显示答案';});
+    all.textContent=showAll?'全部隐藏':'全部显示';
+  },true);
+  /* 保险：进考前半天时若有答案组没藏好（旧缓存混版），当场藏回，除非用户已点全部显示 */
+  document.addEventListener('click',function(e){
+    var go=e.target.closest?e.target.closest('[data-go="halfJizu"],[data-go="halfOs"]'):null;
+    if(!go)return;
+    setTimeout(function(){
+      var wrap=document.getElementById(go.getAttribute('data-go')+'Wrap'); if(!wrap)return;
+      wrap.querySelectorAll('.hd-ans-btn').forEach(function(b){
+        var box=b.nextElementSibling;
+        if(box&&b.getAttribute('aria-expanded')!=='true'){box.hidden=true;b.textContent='显示答案';}
+      });
+    },200);
+  },true);
+})();
+</script>
+</body>
 </html>

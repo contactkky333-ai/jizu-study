@@ -70,3 +70,8 @@ img{max-width:100%;height:auto}
 .hd-toc{top:60px;z-index:44;padding:8px 2px;border-bottom:1px solid var(--hair,transparent);scrollbar-width:none}
 .hd-toc::-webkit-scrollbar{display:none}
 .hd-sec{scroll-margin-top:128px}
+
+/* v121 考前半天：答案隐藏+目录不重叠（与 index 内嵌关键样式同口径） */
+.hd-ans[hidden]{display:none!important}
+#halfJizuWrap .hd-toc,#halfOsWrap .hd-toc{top:64px!important;z-index:40!important}
+.hd-sec{scroll-margin-top:144px!important}
