@@ -15111,21 +15111,44 @@ return 0;
         var GLIDE = "cubic-bezier(.32,.72,0,1)";
         var SPRING = "cubic-bezier(.3,1.28,.36,1)";
 
+        /* v111 去掉帧：只滑高度(+margin)，不再叠 opacity——大块答案
+           （含 SVG 图）每帧整块重绘合成是掉帧主因；滚动补偿改用动画
+           自身的缓动进度推算，不再每帧读 getBoundingClientRect 强制
+           同步布局；时长收进 270–350ms；动画期间给元素加 containment、
+           给 html 加 acc-animating（CSS 关毛玻璃/弹层阴影），结束移除。
+           中途反向仍从当前高度接着滑，不跳变。 */
+        var accCount = 0;
         function animateHeight(el, from, to, done) {
-          /* 中途反向（收起中又点开/鼠标回来）：从当前高度接着滑，不跳回全高 */
           if (el._v100anim) {
             from = el.getBoundingClientRect().height;
             el._v100anim.cancel(); el._v100anim = null;
           }
           if (reduced || !el.animate || Math.abs(to - from) < 1) {
+            /* 刚取消过旧动画又走直达：把旧动画留下的样式收干净 */
+            if (el._accPrevOverflow != null) {
+              el.style.overflow = el._accPrevOverflow;
+              el.style.minHeight = el._accPrevMinH;
+              el._accPrevOverflow = null;
+              el._accPrevMinH = null;
+              el.classList.remove("acc-anim");
+            }
             if (done) done();
             return;
           }
-          var dur = Math.min(430, Math.max(230, Math.abs(to - from) * 0.38));
-          var prevOverflow = el.style.overflow;
-          var prevMinH = el.style.minHeight;
+          var dur = Math.min(350, Math.max(270, Math.abs(to - from) * 0.34));
+          /* 中途反向时旧动画已把 overflow 改成 hidden：恢复值沿用
+             第一段动画开始前存的那份，不把 hidden 永久留下来 */
+          var prevOverflow = el._accPrevOverflow != null ?
+            el._accPrevOverflow : el.style.overflow;
+          var prevMinH = el._accPrevMinH != null ?
+            el._accPrevMinH : el.style.minHeight;
+          el._accPrevOverflow = prevOverflow;
+          el._accPrevMinH = prevMinH;
           el.style.overflow = "hidden";
           el.style.minHeight = "0px"; /* flex 子项默认不肯缩到内容以下 */
+          el.classList.add("acc-anim");
+          accCount++;
+          document.documentElement.classList.add("acc-animating");
           var opening = to > from;
           /* 答案块的 margin-top 一起滑到 0，免得播完 display:none 再 snap 一截 */
           var mt = 0;
@@ -15136,53 +15159,62 @@ return 0;
           }
           var mtFrom = opening ? 0 : mt, mtTo = opening ? mt : 0;
           /* 滚动锚定：展开区顶边已在视口（或弹层可视区）上方时，
-             高度变化多少就补偿多少滚动，下方正在读的内容纹丝不动 */
+             高度变化多少就补偿多少滚动，下方正在读的内容纹丝不动。
+             进度取动画的缓动进度推算高度，全程不读布局。 */
           var sheet = el.closest ? el.closest(".part-sheet") : null;
           var anchorTop = el.getBoundingClientRect().top;
           var viewTop = sheet ? sheet.getBoundingClientRect().top : 0;
           var compensate = anchorTop < viewTop - 4;
           var lastH = from + mtFrom;
-          /* 只滑高度+透明度：大块内容再叠 transform 会整块重绘，是卡顿主因 */
           var anim = el.animate([
-            { height: from + "px", marginTop: mtFrom + "px",
-              opacity: opening ? 0.3 : 1 },
-            { height: (from + (to - from) * 0.74) + "px",
-              marginTop: (mtFrom + (mtTo - mtFrom) * 0.74) + "px",
-              opacity: 1, offset: 0.58 },
-            { height: to + "px", marginTop: mtTo + "px",
-              opacity: opening ? 1 : 0.25 }
+            { height: from + "px", marginTop: mtFrom + "px" },
+            { height: to + "px", marginTop: mtTo + "px" }
           ], { duration: dur, easing: GLIDE });
           el._v100anim = anim;
           if (compensate && window.requestAnimationFrame) {
             (function tick() {
               if (el._v100anim !== anim) return;
-              var rh = el.getBoundingClientRect().height;
-              var prog = (to - from) ? (rh - from) / (to - from) : 1;
-              prog = Math.max(0, Math.min(1, prog));
-              var h = rh + mtFrom + (mtTo - mtFrom) * prog;
+              var prog = null;
+              if (anim.effect && anim.effect.getComputedTiming) {
+                prog = anim.effect.getComputedTiming().progress;
+              }
+              if (prog == null) {
+                prog = Math.min(1, (anim.currentTime || 0) / dur);
+              }
+              var h = from + (to - from) * prog +
+                mtFrom + (mtTo - mtFrom) * prog;
               var d = h - lastH;
               lastH = h;
               if (Math.abs(d) > 0.1) {
                 if (sheet) sheet.scrollTop += d;
                 else window.scrollBy({ top: d, behavior: "instant" });
               }
-              window.requestAnimationFrame(tick);
+              if (prog < 1) window.requestAnimationFrame(tick);
             })();
           }
-          function restore() {
-            el.style.overflow = prevOverflow;
-            el.style.minHeight = prevMinH;
+          var settled = false;
+          function settle(callDone) {
+            if (settled) return;
+            settled = true;
+            /* 只有当前动画收尾才恢复样式/摘 containment：被反向
+               取消的旧动画 oncancel 是异步的，不能摘新动画的类 */
+            if (el._v100anim === anim) {
+              el._v100anim = null;
+              el.style.overflow = prevOverflow;
+              el.style.minHeight = prevMinH;
+              el._accPrevOverflow = null;
+              el._accPrevMinH = null;
+              el.classList.remove("acc-anim");
+            }
+            accCount--;
+            if (accCount <= 0) {
+              accCount = 0;
+              document.documentElement.classList.remove("acc-animating");
+            }
+            if (callDone && done) done();
           }
-          function finish() {
-            if (el._v100anim === anim) el._v100anim = null;
-            restore();
-            if (done) done();
-          }
-          anim.onfinish = finish;
-          anim.oncancel = function () {
-            if (el._v100anim === anim) el._v100anim = null;
-            restore();
-          };
+          anim.onfinish = function () { settle(true); };
+          anim.oncancel = function () { settle(false); };
         }
 
         /* 弹层内展开前钉顶边（与原 pinSheet 同逻辑）：只向下长高占满下方，
@@ -15201,15 +15233,23 @@ return 0;
         }
         function revealInSheetLocal(sheet, el) {
           if (!sheet || !el) return;
-          setTimeout(function () {
+          /* 等高度动画播完再量再滚：固定延时会在动画尾巴上叠一层
+             smooth 滚动，两边抢主线程就是一顿一顿的来源之一 */
+          var tries = 0;
+          (function wait() {
             if (sheet.hidden || el.hidden) return;
+            if (el._v100anim && tries++ < 40 &&
+                window.requestAnimationFrame) {
+              window.requestAnimationFrame(wait);
+              return;
+            }
             var sr = sheet.getBoundingClientRect();
             var er = el.getBoundingClientRect();
             var visible = sr.bottom - er.top;
             if (visible >= 150) return;
             sheet.scrollBy({ top: 230 - visible,
               behavior: reduced ? "auto" : "smooth" });
-          }, 440);
+          })();
         }
 
         /* 答案展开/收起：高度滑行，内容不瞬间跳出来 */
@@ -17166,7 +17206,12 @@ details.deep[open]>*:not(summary){animation:none}
     if (!sheet._sheetDragging) {
       sheet.style.transform = "translate(-50%," + ty + "px)";
     }
-    sheet.style.setProperty("--sheet-ty", ty + "px");
+    /* CSS 变量只在关闭动画里用：变化超过 4px 才写，免得每帧
+       写变量让弹层子树样式失效重算 */
+    if (s._tyWritten == null || Math.abs(ty - s._tyWritten) > 4) {
+      sheet.style.setProperty("--sheet-ty", ty + "px");
+      s._tyWritten = ty;
+    }
     sheet._sheetTy = ty;
     s.applied = true;
   }
@@ -17178,13 +17223,19 @@ details.deep[open]>*:not(summary){animation:none}
     if (reduced) {
       s.up = s.upT; s.down = s.downT;
     } else {
-      /* 时间常数约 170ms：跟得上滚动，又比手指慢半拍，显得缓慢占领 */
+      /* 时间常数：上滑占领约 170ms 缓慢跟随；展开向下 95ms 更快落定，
+         不再在答案动画结束后还拖几百毫秒每帧改弹层高度重排。
+         剩余距离不足 2px 直接吸附停帧，不空转 rAF。 */
       var kUp = 1 - Math.exp(-dt / 170);
-      var kDown = 1 - Math.exp(-dt / 130);
+      var kDown = 1 - Math.exp(-dt / 95);
       s.up += (s.upT - s.up) * kUp;
       s.down += (s.downT - s.down) * kDown;
-      if (Math.abs(s.upT - s.up) < 0.0015) s.up = s.upT;
-      if (Math.abs(s.downT - s.down) < 0.0015) s.down = s.downT;
+      var remUp = Math.abs(s.upT - s.up) *
+        Math.max(0, s.baseTop - TOP_GAP);
+      var remDown = Math.abs(s.downT - s.down) *
+        Math.max(0, (s.vh - BOT_GAP) - s.baseBottom);
+      if (remUp < 2) s.up = s.upT;
+      if (remDown < 2) s.down = s.downT;
     }
     apply(sheet, s);
     if (s.up !== s.upT || s.down !== s.downT) {
@@ -17213,8 +17264,13 @@ details.deep[open]>*:not(summary){animation:none}
     sheet.addEventListener("scroll", function () {
       if (sheet.hidden) return;
       if (!s.applied && !capture(sheet, s)) return;
-      /* 滚动约 140–300px 占满：内容越短越早占满，长内容慢慢来 */
-      var maxBase = sheet.scrollHeight - s.baseH;
+      /* 滚动约 140–300px 占满：内容越短越早占满，长内容慢慢来。
+         scrollHeight 150ms 内复用缓存，滚动事件里不每帧强制布局 */
+      var nowMs = Date.now();
+      if (!s._shAt || nowMs - s._shAt > 150) {
+        s._sh = sheet.scrollHeight; s._shAt = nowMs;
+      }
+      var maxBase = s._sh - s.baseH;
       var range = Math.max(140, Math.min(300, maxBase * 0.8));
       s.upT = clamp01(sheet.scrollTop / range);
       if (sheet.scrollTop < 8 && s.pendingRelease && !expandedCount(sheet)) {
@@ -17303,5 +17359,23 @@ details.deep[open]>*:not(summary){animation:none}
   });
 })();
 </script>
+<style id="v111-acc-perf">
+/* v111 展开/收起去掉帧（只动性能，不动内容与布局逻辑）：
+   1) 离屏题目卡 content-visibility:auto——高度动画把下方内容顶移时，
+      视口外的卡片（带 SVG 图）跳过布局与绘制，不再整页重绘；
+      contain-intrinsic-size 的 auto 会记住真实高度，滚过一次即准。
+   2) 正在动画的元素加 containment，内部重排不外溢。
+   3) 动画期间关掉毛玻璃与弹层大阴影：内容在动时 backdrop blur
+      每帧整块重算是最贵的绘制，停了再恢复原样。 */
+.ex,.sheet-ex{content-visibility:auto;contain-intrinsic-size:auto 240px}
+details.deep,details.trunk-low,details.exam-more{
+  content-visibility:auto;contain-intrinsic-size:auto 64px}
+.acc-anim{contain:layout paint}
+html.acc-animating .crumb,html.acc-animating .route-nav,
+html.acc-animating .back-fab,html.acc-animating .part-sheet,
+html.acc-animating .sheet-backdrop{
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+html.acc-animating .part-sheet{box-shadow:0 4px 14px rgba(0,0,0,.14)}
+</style>
 </body>
 </html>
