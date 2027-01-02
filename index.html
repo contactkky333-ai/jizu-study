@@ -10597,7 +10597,9 @@ return 0;
          当前位置，只向下长高占满下方——概念和按钮不被重新居中顶上去。
          收起不缩回（免得来回弹），关掉或重开时 unpin 恢复居中。 */
       function pinSheet(sheet){
-        if(!sheet || sheet.classList.contains("sheet-pinned")) return;
+        if(!sheet) return;
+        if(window.__sheetExpandDown && window.__sheetExpandDown(sheet)) return;
+        if(sheet.classList.contains("sheet-pinned")) return;
         var r = sheet.getBoundingClientRect();
         sheet.style.top = r.top + "px";
         sheet.style.height = r.height + "px";
@@ -10608,6 +10610,7 @@ return 0;
       }
       function unpinSheet(sheet){
         if(!sheet) return;
+        if(window.__sheetReset) window.__sheetReset(sheet);
         sheet.classList.remove("sheet-pinned");
         sheet.style.top = ""; sheet.style.height = ""; sheet.style.transform = "";
       }
@@ -10623,7 +10626,7 @@ return 0;
           var reduce = window.matchMedia &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           sheet.scrollBy({ top: 230 - visible, behavior: reduce ? "auto" : "smooth" });
-        }, 500);
+        }, 440);
       }
       var partLeaveTimer = 0;
       function closePartSheet() {
@@ -10682,25 +10685,27 @@ return 0;
       (function(){
         var grip = document.querySelector(".sheet-grip"), y0 = null;
         if (!grip) return;
-        grip.addEventListener("pointerdown", function(e){ y0 = e.clientY; $("partSheet").style.transition = "none"; grip.setPointerCapture(e.pointerId); });
+        grip.addEventListener("pointerdown", function(e){ y0 = e.clientY; $("partSheet")._sheetDragging = true; $("partSheet").style.transition = "none"; grip.setPointerCapture(e.pointerId); });
         grip.addEventListener("pointermove", function(e){
           if (y0 === null) return;
           var dy = Math.max(0, e.clientY - y0);
-          $("partSheet").style.transform = $("partSheet").classList.contains("sheet-pinned")
+          var sh = $("partSheet");
+          sh.style.transform = sh.classList.contains("sheet-pinned")
             ? "translate(-50%," + dy + "px)"
-            : "translate(-50%, calc(-50% + " + dy + "px))";
+            : "translate(-50%, calc(" + (sh._sheetTy != null ? sh._sheetTy + "px" : "-50%") + " + " + dy + "px))";
         });
         function end(e){
           if (y0 === null) return;
           var dy = e.clientY - y0; y0 = null;
-          var sheet = $("partSheet");
+          var sheet = $("partSheet"); sheet._sheetDragging = false;
           if (dy > 72) {
             sheet.style.transition = ""; sheet.style.transform = "";
             closePartSheet(); return;
           }
           /* 没拖够：弹簧弹回原位，像 iOS 弹层松手回弹 */
-          sheet.style.transition = "transform .5s cubic-bezier(.3,1.28,.36,1)";
-          sheet.style.transform = "";
+          sheet.style.transition = "transform .42s cubic-bezier(.3,1.28,.36,1)";
+          sheet.style.transform = sheet._sheetTy != null
+            ? "translate(-50%," + sheet._sheetTy + "px)" : "";
           setTimeout(function(){ sheet.style.transition = ""; }, 520);
         }
         grip.addEventListener("pointerup", end);
@@ -15116,7 +15121,7 @@ return 0;
             if (done) done();
             return;
           }
-          var dur = Math.min(620, Math.max(300, Math.abs(to - from) * 0.55));
+          var dur = Math.min(430, Math.max(230, Math.abs(to - from) * 0.38));
           var prevOverflow = el.style.overflow;
           var prevMinH = el.style.minHeight;
           el.style.overflow = "hidden";
@@ -15137,24 +15142,24 @@ return 0;
           var viewTop = sheet ? sheet.getBoundingClientRect().top : 0;
           var compensate = anchorTop < viewTop - 4;
           var lastH = from + mtFrom;
+          /* 只滑高度+透明度：大块内容再叠 transform 会整块重绘，是卡顿主因 */
           var anim = el.animate([
             { height: from + "px", marginTop: mtFrom + "px",
-              opacity: opening ? 0.25 : 1,
-              transform: opening ? "translateY(-8px)" : "none" },
-            { height: (from + (to - from) * 0.72) + "px",
-              marginTop: (mtFrom + (mtTo - mtFrom) * 0.72) + "px",
-              opacity: 1,
-              transform: opening ? "translateY(1px)" : "none", offset: 0.62 },
+              opacity: opening ? 0.3 : 1 },
+            { height: (from + (to - from) * 0.74) + "px",
+              marginTop: (mtFrom + (mtTo - mtFrom) * 0.74) + "px",
+              opacity: 1, offset: 0.58 },
             { height: to + "px", marginTop: mtTo + "px",
-              opacity: opening ? 1 : 0.2,
-              transform: "none" }
+              opacity: opening ? 1 : 0.25 }
           ], { duration: dur, easing: GLIDE });
           el._v100anim = anim;
           if (compensate && window.requestAnimationFrame) {
             (function tick() {
               if (el._v100anim !== anim) return;
-              var h = el.getBoundingClientRect().height +
-                (parseFloat(window.getComputedStyle(el).marginTop) || 0);
+              var rh = el.getBoundingClientRect().height;
+              var prog = (to - from) ? (rh - from) / (to - from) : 1;
+              prog = Math.max(0, Math.min(1, prog));
+              var h = rh + mtFrom + (mtTo - mtFrom) * prog;
               var d = h - lastH;
               lastH = h;
               if (Math.abs(d) > 0.1) {
@@ -15183,7 +15188,9 @@ return 0;
         /* 弹层内展开前钉顶边（与原 pinSheet 同逻辑）：只向下长高占满下方，
            概念/题目不被重新居中顶上去；收起不缩回，关掉重开才恢复居中 */
         function pinSheetLocal(sheet) {
-          if (!sheet || sheet.classList.contains("sheet-pinned")) return;
+          if (!sheet) return;
+          if (window.__sheetExpandDown && window.__sheetExpandDown(sheet)) return;
+          if (sheet.classList.contains("sheet-pinned")) return;
           var r = sheet.getBoundingClientRect();
           sheet.style.top = r.top + "px";
           sheet.style.height = r.height + "px";
@@ -15202,7 +15209,7 @@ return 0;
             if (visible >= 150) return;
             sheet.scrollBy({ top: 230 - visible,
               behavior: reduced ? "auto" : "smooth" });
-          }, 520);
+          }, 440);
         }
 
         /* 答案展开/收起：高度滑行，内容不瞬间跳出来 */
@@ -17064,6 +17071,236 @@ return 0;
     es.forEach(function(e){e.target.classList.toggle("anim-off",!e.isIntersecting);});
   },{rootMargin:"120px 0px"});
   document.querySelectorAll(".scene,figure.fig").forEach(function(el){io.observe(el);});
+})();
+</script>
+<style id="v110-sheet-grow-smooth">
+/* v110 二级界面占满上方 + 展开/收起去卡：
+   弹层在内部往上滑（scrollTop 变大）时，顶边缓慢上移到屏幕顶部、
+   底边同时落到底部，把上方空着的模糊区占满；滑回顶部再缓慢回原样。
+   几何由下方 JS 按滚动进度插值（rAF 平滑跟随），这里只管去卡：
+   背景不再全屏模糊（弹层变高时整屏重绘是卡顿大头），改深一点的遮罩；
+   内层答案已有高度滑行，不再叠一层淡入位移动画；阴影收小。 */
+.sheet-backdrop{background:rgba(9,9,15,.56);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.part-sheet{box-shadow:0 16px 44px rgba(0,0,0,.20);
+  overflow-anchor:none;scrollbar-gutter:stable}
+.part-sheet.sheet-pinned{transition:none}
+.sheet-ex-a:not([hidden]),.qpop-low-panel:not([hidden]){animation:none}
+details.exam-more[open]>*:not(summary),
+details.trunk-low[open]>*:not(summary),
+details.deep[open]>*:not(summary){animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .part-sheet{animation-duration:.42s}
+  .exam-direct>.sheet-ex{animation-duration:.3s}
+  .exam-direct>.sheet-ex:nth-of-type(2){animation-delay:.03s}
+  .exam-direct>.sheet-ex:nth-of-type(3){animation-delay:.06s}
+  .exam-direct>.sheet-ex:nth-of-type(4){animation-delay:.09s}
+  button{transition-duration:.38s}
+  details>summary{transition-duration:.38s}
+  /* 长高后关闭：从当前高度位置缩回淡出，不跳回居中再消失 */
+  .part-sheet.sheet-leaving{animation:sheetOutGrow .26s cubic-bezier(.5,0,.75,0) forwards}
+  @keyframes sheetOutGrow{
+    from{transform:translate(-50%,var(--sheet-ty,-50%));opacity:1}
+    to{transform:translate(-50%,calc(var(--sheet-ty,-50%) + 24px)) scale(.96);opacity:0}}
+}
+</style>
+<script>
+(function () {
+  /* 二级界面（概念讲解 / 原题弹层）滚动占满：
+     up   = 往上滑的进度：顶边从原位缓慢移到屏幕顶，底边落到底；
+     down = 展开答案/低优先级题的进度：顶边不动、只向下占满下方
+            （概念和按钮不被顶走，老规矩不变）。
+     滑回顶部 up 回 0；答案全收起且回到顶部时 down 也回 0，恢复原样。
+     几何每帧只改弹层自身的 height/transform，内容宽度不变不重排内层；
+     平滑跟随用指数趋近，滚动停下后自己缓缓落定，不跟手抖。 */
+  var reduced = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TOP_GAP = 10, BOT_GAP = 12;
+  var sheets = [document.getElementById("partSheet"),
+                document.getElementById("qSheet")].filter(Boolean);
+  if (!sheets.length) return;
+
+  function st(sheet) {
+    if (!sheet._grow) sheet._grow = {
+      up: 0, upT: 0, down: 0, downT: 0, raf: 0, last: 0,
+      baseTop: 0, baseBottom: 0, baseH: 0, vh: 0,
+      captured: false, applied: false, pendingRelease: false
+    };
+    return sheet._grow;
+  }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function capture(sheet, s) {
+    var h = sheet.offsetHeight;
+    if (!h || sheet.hidden) return false;
+    s.vh = window.innerHeight;
+    s.baseH = h;
+    if (sheet.classList.contains("sheet-pinned")) {
+      s.baseTop = sheet.offsetTop;
+    } else {
+      /* top:50% + translateY(-50%)：布局顶边减半高才是看到的顶边 */
+      s.baseTop = sheet.offsetTop - h / 2;
+    }
+    s.baseBottom = s.baseTop + h;
+    s.captured = true;
+    return true;
+  }
+  function clearGeo(sheet, s) {
+    sheet.style.height = "";
+    sheet.style.maxHeight = "";
+    sheet.style.transform = "";
+    sheet.style.removeProperty("--sheet-ty");
+    sheet._sheetTy = null;
+    s.applied = false;
+  }
+  function apply(sheet, s) {
+    if (!s.captured) return;
+    if (s.up === 0 && s.down === 0) { clearGeo(sheet, s); return; }
+    var top = lerp(s.baseTop, TOP_GAP, s.up);
+    var bottom = lerp(s.baseBottom, s.vh - BOT_GAP, Math.max(s.down, s.up));
+    if (bottom - top < 220) bottom = top + 220;
+    var ty = top - s.vh / 2;
+    sheet.style.maxHeight = "none";
+    sheet.style.height = (bottom - top) + "px";
+    if (!sheet._sheetDragging) {
+      sheet.style.transform = "translate(-50%," + ty + "px)";
+    }
+    sheet.style.setProperty("--sheet-ty", ty + "px");
+    sheet._sheetTy = ty;
+    s.applied = true;
+  }
+  function tick(sheet, s, now) {
+    s.raf = 0;
+    if (sheet.hidden || sheet.classList.contains("sheet-leaving")) return;
+    var dt = s.last ? Math.min(50, now - s.last) : 16;
+    s.last = now;
+    if (reduced) {
+      s.up = s.upT; s.down = s.downT;
+    } else {
+      /* 时间常数约 170ms：跟得上滚动，又比手指慢半拍，显得缓慢占领 */
+      var kUp = 1 - Math.exp(-dt / 170);
+      var kDown = 1 - Math.exp(-dt / 130);
+      s.up += (s.upT - s.up) * kUp;
+      s.down += (s.downT - s.down) * kDown;
+      if (Math.abs(s.upT - s.up) < 0.0015) s.up = s.upT;
+      if (Math.abs(s.downT - s.down) < 0.0015) s.down = s.downT;
+    }
+    apply(sheet, s);
+    if (s.up !== s.upT || s.down !== s.downT) {
+      s.raf = requestAnimationFrame(function (t) { tick(sheet, s, t); });
+    } else {
+      s.last = 0;
+    }
+  }
+  function kick(sheet, s) {
+    if (!s.raf) {
+      s.last = 0;
+      s.raf = requestAnimationFrame(function (t) { tick(sheet, s, t); });
+    }
+  }
+  function expandedCount(sheet) {
+    var n = 0;
+    sheet.querySelectorAll(
+      ".sheet-ex-reveal,.qpop-low-btn,.ex button.reveal").forEach(function (b) {
+      if (b.getAttribute("aria-expanded") === "true") n++;
+    });
+    return n;
+  }
+
+  sheets.forEach(function (sheet) {
+    var s = st(sheet);
+    sheet.addEventListener("scroll", function () {
+      if (sheet.hidden) return;
+      if (!s.applied && !capture(sheet, s)) return;
+      /* 滚动约 140–300px 占满：内容越短越早占满，长内容慢慢来 */
+      var maxBase = sheet.scrollHeight - s.baseH;
+      var range = Math.max(140, Math.min(300, maxBase * 0.8));
+      s.upT = clamp01(sheet.scrollTop / range);
+      if (sheet.scrollTop < 8 && s.pendingRelease && !expandedCount(sheet)) {
+        s.pendingRelease = false;
+        s.downT = 0;
+      }
+      kick(sheet, s);
+    }, { passive: true });
+
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (sheet.hidden) {
+          if (s.raf) cancelAnimationFrame(s.raf);
+          s.raf = 0; s.up = s.upT = s.down = s.downT = 0;
+          s.pendingRelease = false; s.captured = false;
+          clearGeo(sheet, s);
+        } else {
+          s.up = s.upT = s.down = s.downT = 0;
+          s.pendingRelease = false; s.captured = false;
+          clearGeo(sheet, s);
+          requestAnimationFrame(function () { capture(sheet, s); });
+        }
+      }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+    }
+  });
+
+  /* 展开答案/低优先级题：顶边不动，只向下占满（替代旧的钉顶边+高度过渡，
+     旧法与内层高度动画同帧双重排版，是展开卡顿的一半来源） */
+  window.__sheetExpandDown = function (sheet) {
+    if (!sheet || sheets.indexOf(sheet) < 0) return false;
+    var s = st(sheet);
+    if (!s.applied && !capture(sheet, s)) return false;
+    s.pendingRelease = false;
+    s.downT = 1;
+    kick(sheet, s);
+    return true;
+  };
+  window.__sheetReset = function (sheet) {
+    if (!sheet || sheets.indexOf(sheet) < 0) return;
+    var s = st(sheet);
+    if (s.raf) cancelAnimationFrame(s.raf);
+    s.raf = 0; s.up = s.upT = s.down = s.downT = 0;
+    s.pendingRelease = false; s.captured = false;
+    clearGeo(sheet, s);
+  };
+
+  /* 收起最后一道展开题：已在顶部就直接回原样；在深处先记着，
+     滑回顶部再一起收缩，不把正在读的内容一把拽走 */
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var btn = e.target.closest(
+      ".sheet-ex-reveal,.qpop-low-btn,.ex button.reveal");
+    if (!btn) return;
+    var sheet = btn.closest(".part-sheet");
+    if (!sheet || sheets.indexOf(sheet) < 0) return;
+    /* 等展开/收起处理把 aria-expanded 切完再判断，不依赖监听先后 */
+    requestAnimationFrame(function () {
+      if (sheet.hidden || btn.getAttribute("aria-expanded") === "true") return;
+      var s = st(sheet);
+      if (expandedCount(sheet)) return;
+      if (sheet.scrollTop < 60) {
+        s.downT = 0;
+        kick(sheet, s);
+      } else {
+        s.pendingRelease = true;
+      }
+    });
+  }, true);
+
+  var resizeT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () {
+      sheets.forEach(function (sheet) {
+        if (sheet.hidden) return;
+        var s = st(sheet);
+        s.vh = window.innerHeight;
+        if (!s.applied) { capture(sheet, s); return; }
+        /* 基准按新屏高重新居中，当前进度不变，几何直接落到新位置 */
+        s.baseH = Math.min(s.baseH, s.vh - TOP_GAP - BOT_GAP);
+        s.baseTop = (s.vh - s.baseH) / 2;
+        s.baseBottom = s.baseTop + s.baseH;
+        apply(sheet, s);
+      });
+    }, 120);
+  });
 })();
 </script>
 </body>
