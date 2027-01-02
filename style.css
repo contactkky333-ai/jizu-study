@@ -33,3 +33,9 @@ img{max-width:100%;height:auto}
 .hd-yellow{background:#fff2cc;border-left:4px solid #bf8f00}
 .hd-pink{background:#fce4ec;border-left:4px solid #c00000}
 .hd-img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px;background:#fff}
+
+/* v118 考前半天子界面：hidden 必须真藏、显示时真显示，按钮可点 */
+#halfJizuWrap[hidden],#halfOsWrap[hidden]{display:none!important}
+#halfJizuWrap:not([hidden]),#halfOsWrap:not([hidden]){display:block;position:relative;z-index:1}
+.halfday{position:relative;z-index:1}
+.halfday-links button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="build-version" content="v117-halfday-inpage" />
+<meta name="build-version" content="v118-halfday-fix" />
 <link rel="icon" href="data:," />
 <title>期末复习</title>
 
 </style>
 
-<link rel="stylesheet" href="style.css?v=2027010303" /><script src="app.js?v=2027010303" defer></script></head>
+<link rel="stylesheet" href="style.css?v=2027010304" /><script src="app.js?v=2027010304" defer></script></head>
 <body><div class="wrap"><nav class="crumb" id="crumb" hidden aria-label="当前位置"><button id="crumbHome">← 首页</button><span class="crumb-sep" id="crumbSep1" hidden>/</span><button id="crumbMid" hidden>算式工具</button><span class="crumb-sep">/</span>
 <span class="crumb-now" id="crumbNow"></span></nav><button type="button" class="back-fab" id="backFab" hidden aria-label="返回上一页"><span class="bf-arrow" aria-hidden="true">←</span>返回</button><div class="relax-widget" id="relaxWidget"><div class="rx-panel" id="relaxPanel" role="group" aria-label="解压小按钮" hidden><div class="rx-head" id="relaxHead">
 <span class="rx-title">捏两下，缓一缓</span><button type="button" id="relaxSound" aria-pressed="true">音效开</button><button type="button" id="relaxCollapse">收起</button><button type="button" id="relaxHide">隐藏</button></div><div class="rx-hint"><span>左右换玩具 · 拖圆钮放左/右</span><button type="button" class="rx-side-btn" id="relaxSide">放右边 ›</button></div><div class="rx-carousel"><button type="button" class="rx-nav" id="relaxPrev" aria-label="上一个解压玩具">‹</button><div class="rx-viewport" id="relaxGrid"></div><button type="button" class="rx-nav" id="relaxNext" aria-label="下一个解压玩具">›</button></div><div class="rx-dots" id="relaxDots" aria-hidden="true"><span class="rx-count" id="relaxCount">1 / 14</span></div></div><button type="button" class="rx-fab" id="relaxFab" aria-expanded="false" aria-controls="relaxPanel" aria-label="解压浮窗，点开捏两下；按住拖动可放到右边" title="解压 · 点开捏两下，按住拖可放左右"><span class="rx-dot" aria-hidden="true"></span></button></div><button type="button" class="rx-tab" id="relaxTab" hidden aria-label="把解压浮窗叫回来">解压</button><div class="sheet-backdrop" id="partSheetBackdrop" hidden></div><div class="part-sheet" id="partSheet" role="dialog" aria-modal="true" aria-label="概念讲解" hidden><div class="sheet-grip" aria-hidden="true"></div><button class="sheet-close" id="partSheetClose" type="button" aria-label="关闭讲解">✕ 关闭</button><div class="part-detail" id="partDetail"></div></div><div class="sheet-backdrop q-backdrop" id="qSheetBackdrop" hidden></div><div class="part-sheet q-sheet" id="qSheet" role="dialog" aria-modal="true" aria-label="原题" hidden><div class="sheet-grip" aria-hidden="true"></div><button class="sheet-close" id="qSheetClose" type="button" aria-label="关闭题目">✕ 关闭</button><div class="part-detail" id="qDetail"></div></div>
@@ -981,5 +981,61 @@ return 0;
 
 </div>
 
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body>
+<script>
+/* v118 考前半天兜底：手机缓存可能把新 index.html 和旧 app.js 混在一起，
+   旧 app.js 的 render 名单里没有 halfJizu/halfOs，点了会把首页藏掉、子界面却不显示（空白）。
+   这里在点击后检查：子界面没显示就手动显示；新版 app.js 正常时什么都不做。 */
+(function(){
+  var NAMES={halfJizu:'计组-考前半天',halfOs:'OS-考前半天'};
+  var manual=false;
+  function showOnly(mode){
+    document.querySelectorAll('[id$="Wrap"]').forEach(function(el){if(el.id==='mascotWrap'||el.id==='shiftWrap'||el.id==='calcWrap')return;el.hidden=el.id!==mode+'Wrap';});
+    var crumb=document.getElementById('crumb'); if(crumb)crumb.hidden=(mode==='home');
+    var now=document.getElementById('crumbNow'); if(now&&NAMES[mode])now.textContent=NAMES[mode];
+    var mid=document.getElementById('crumbMid'); if(mid)mid.hidden=true;
+    var sep=document.getElementById('crumbSep1'); if(sep)sep.hidden=true;
+    var back=document.getElementById('backFab'); if(back)back.hidden=(mode==='home');
+    document.body.classList.toggle('in-subpage',mode!=='home');
+    window.scrollTo({top:0});
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('[data-go="halfJizu"],[data-go="halfOs"]'):null;
+    if(btn){
+      var mode=btn.getAttribute('data-go');
+      setTimeout(function(){
+        var wrap=document.getElementById(mode+'Wrap');
+        if(wrap&&wrap.hidden){manual=true;showOnly(mode);}
+      },150);
+      return;
+    }
+    if(!manual)return;
+    var home=e.target.closest?e.target.closest('#crumbHome,#backFab'):null;
+    if(home){
+      /* 先把考前半天藏掉，再让 app.js 自己的返回/回首页逻辑跑（旧版名单里没有它，不藏会叠在首页上） */
+      ['halfJizuWrap','halfOsWrap'].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
+      manual=false;
+      setTimeout(function(){
+        var hw=document.getElementById('homeWrap');
+        if(hw&&hw.hidden)showOnly('home');
+      },150);
+    }
+  },true);
+})();
+</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  var hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadController)return;
+    try{
+      if(sessionStorage.getItem('swReloadedV118'))return;
+      sessionStorage.setItem('swReloadedV118','1');
+    }catch(e){}
+    location.reload();
+  });
+  addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){reg.update();}).catch(function(){});
+  });
+}
+</script></body>
 </html>
