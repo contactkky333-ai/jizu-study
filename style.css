@@ -81,3 +81,14 @@ img{max-width:100%;height:auto}
 .hd-toc{transition:transform .52s var(--ios-glide,ease),opacity .36s ease;will-change:transform}
 body.nav-hidden .hd-toc{transform:translateY(calc(-100% - 76px));opacity:0;pointer-events:none}
 body.nav-hidden .hd-toc:focus-within{transform:none;opacity:1;pointer-events:auto}
+
+/* v123 性能：非线性动画保留（iOS 弹簧曲线），但只走 transform/opacity 合成层，
+   不触发重排重绘；离屏题目不渲染；隐藏页动画暂停；触屏关毛玻璃 */
+:root{--ios-glide:cubic-bezier(.32,.72,0,1)}
+.q{content-visibility:auto;contain-intrinsic-size:auto 180px}
+[hidden] *,[hidden]{animation-play-state:paused!important}
+.hd-toc{will-change:auto;transition:transform .52s var(--ios-glide),opacity .36s ease}
+.crumb,.route-nav,.back-fab{transition:transform .52s var(--ios-glide),opacity .36s ease}
+.mascot-bob,.mascot-eye{will-change:auto}
+@media (pointer:coarse){*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media (prefers-reduced-motion:reduce){.mascot-bob,.mascot-eye{animation:none}}
