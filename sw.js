@@ -1,6 +1,6 @@
-// v121: network-first + activate 时清旧缓存并把已打开页面导航到新版，
+// v122: network-first + activate 时清旧缓存并把已打开页面导航到新版，
 // 破手机旧 Service Worker 缓存混版（旧 index 答案直显/目录重叠）。地址不变。
-var CACHE='jizu-v121';
+var CACHE='jizu-v122';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(
   caches.keys().then(function(ks){return Promise.all(ks.map(function(k){
@@ -9,7 +9,7 @@ self.addEventListener('activate',function(e){e.waitUntil(
   .then(function(){return self.clients.matchAll({type:'window'})})
   .then(function(cs){cs.forEach(function(c){
     try{var u=new URL(c.url);
-      if(u.searchParams.get('hdv')!=='121'){u.searchParams.set('hdv','121');u.searchParams.set('v','2027010307');c.navigate(u.href);}
+      if(u.searchParams.get('hdv')!=='122'){u.searchParams.set('hdv','122');u.searchParams.set('v','2027010308');c.navigate(u.href);}
     }catch(err){}
   })})
 )});

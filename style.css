@@ -75,3 +75,9 @@ img{max-width:100%;height:auto}
 .hd-ans[hidden]{display:none!important}
 #halfJizuWrap .hd-toc,#halfOsWrap .hd-toc{top:64px!important;z-index:40!important}
 .hd-sec{scroll-margin-top:144px!important}
+
+/* v122 考前半天目录栏自动隐藏：与顶栏/面包屑同一套 body.nav-hidden
+   （下滑隐藏、上滑出现、回顶部出现、鼠标贴顶出现，逻辑在 app.js v16） */
+.hd-toc{transition:transform .52s var(--ios-glide,ease),opacity .36s ease;will-change:transform}
+body.nav-hidden .hd-toc{transform:translateY(calc(-100% - 76px));opacity:0;pointer-events:none}
+body.nav-hidden .hd-toc:focus-within{transform:none;opacity:1;pointer-events:auto}
